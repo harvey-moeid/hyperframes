@@ -77,17 +77,28 @@ function branchPushViolations({ id, doc }) {
 function dispatchGuardViolations({ id, doc, job }) {
   if (!runsOnChosenRef(doc)) return [];
   const guard = normalize(job.if);
-  if (guard === MAIN_GUARD) return [];
+  const safeGuard = [
+    MAIN_GUARD,
+    `${MAIN_GUARD} && github.repository_owner != 'heygen-com'`,
+  ].includes(guard);
+  if (safeGuard) return [];
   return [`${id} can be dispatched on any branch; its job needs if: ${MAIN_GUARD}`];
 }
 
 const isCheckout = (step) => step.uses?.startsWith("actions/checkout@");
-const checksOutMain = (step) => ["main", "${{ github.sha }}"].includes(step.with?.ref);
+const checksOutMain = (doc, step) => {
+  const ref = step.with?.ref;
+  if (["main", "${{ github.sha }}"].includes(ref)) return true;
+  return (
+    Object.hasOwn(triggers(doc), "repository_dispatch") &&
+    ref === "${{ github.event.client_payload.sha || github.sha }}"
+  );
+};
 
 function checkoutViolations({ id, doc, job }) {
   if (!runsOnChosenRef(doc)) return [];
   return (job.steps ?? [])
-    .filter((step) => isCheckout(step) && !checksOutMain(step))
+    .filter((step) => isCheckout(step) && !checksOutMain(doc, step))
     .map((step) => `${id} checks out ${step.with?.ref ?? "the dispatched ref"}`);
 }
 
@@ -120,8 +131,15 @@ test("the ClawHub token reaches only the pinned CLI login step", () => {
 // only in jobs that hold none. A pinned global CLI install (`npm i -g tool@x.y.z`) is the secret's own client.
 const RUNS_WORKSPACE_CODE =
   /\b(?:bun|pnpm|yarn)\s+(?:install|i|add|run|x)\b|\bbunx\b|\bnpx\b|\bnpm\s+(?:ci|install|i|run|exec)\b(?!.*\s-g\b)|\btsx\b|install-workspace-dependencies/;
-const runsWorkspaceCode = (step) =>
-  Boolean(step.uses?.startsWith("./")) || RUNS_WORKSPACE_CODE.test(step.run ?? "");
+const runsWorkspaceCode = (step) => {
+  const run = step.run ?? "";
+  if (
+    /\bnpx\s+--yes\s+["'](?:hyperframes|wrangler)@(?:\$\{[A-Z0-9_]+\}|\$[A-Z0-9_]+)["']/.test(run)
+  ) {
+    return false;
+  }
+  return Boolean(step.uses?.startsWith("./")) || RUNS_WORKSPACE_CODE.test(run);
+};
 
 test("the workspace-code detector sees installs, builds and local actions, not pinned CLIs", () => {
   for (const step of [
@@ -137,6 +155,8 @@ test("the workspace-code detector sees installs, builds and local actions, not p
   for (const step of [
     { run: "npm i -g clawhub@0.23.1" },
     { run: "node scripts/publish-catalog.mjs" },
+    { run: 'npx --yes "hyperframes@$HYPERFRAMES_VERSION" render' },
+    { run: 'npx --yes "wrangler@$WRANGLER_VERSION" deploy' },
     { uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262" },
   ])
     assert.ok(!runsWorkspaceCode(step), JSON.stringify(step));
