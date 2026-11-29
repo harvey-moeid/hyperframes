@@ -29,14 +29,16 @@ env:
 jobs:
   deploy:
     # Jangan jalan di repo upstream bila workflow ini ikut ter-merge ke sana.
-    if: github.repository_owner != 'heygen-com'
+    if: github.ref == 'refs/heads/main' && github.repository_owner != 'heygen-com'
     runs-on: ubuntu-latest
+    environment: cloudflare-free
     timeout-minutes: 10
     steps:
       # SHA action dipin, disalin dari workflow bawaan repo ini (ci.yml).
       - name: Checkout (hanya folder worker)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: main
           sparse-checkout: cloudflare-free/worker
           persist-credentials: false
 
