@@ -64,6 +64,7 @@ Nama folder harus cocok `^[a-zA-Z0-9_-]{1,64}$`.
 | `PUT /asset-large/:composition/:filename` | header `x-api-key` | Body biner mentah dengan `Content-Length`; simpan ke R2 `assets/<composition>/<filename>`. Ukuran >8 MiB sampai 90 MiB. Balas `201`.                                                                                                                            |
 | `GET /status/:id`                         | —                  | `200 {status:"done"}` bila MP4 ada di R2; `410 {status:"failed", reason, run_url?}` bila workflow menandai render gagal/dibatalkan; selain itu `404 {status:"not_ready"}` (antre/render/id tak dikenal tidak dibedakan).                                        |
 | `GET /video/:id`                          | —                  | Menyajikan MP4 (mendukung Range). `404` selama belum selesai.                                                                                                                                                                                                   |
+| `GET /renders`                            | header `x-api-key` | Daftar render dari R2 (terbaru dulu) untuk sinkronisasi riwayat lintas perangkat. Query `limit` (default 30, maks 40). Balas `200 {renders, truncated}`.                                                                                                        |
 
 Karena `/status` dan `/video` publik, pakai `id` yang sulit ditebak (biarkan UUID otomatis).
 
@@ -82,6 +83,25 @@ ke R2 (`{status, reason: "failure"|"cancelled", run_url, failed_at}`). Worker me
   sebelum step penanda jalan; dalam kasus itu `/status` tetap `404` dan halaman web menyerah setelah 35 menit.
 - Dispatch manual (_Run workflow_) tidak menghapus penanda lama; bila `id` yang sama pernah gagal, `/status`
   tetap `410` sampai MP4 baru ada. Pakai `id` baru untuk tes manual.
+
+### Daftar render (`GET /renders`)
+
+Mengembalikan render yang sudah selesai atau gagal, dibaca dari objek `renders/<id>.mp4`,
+`renders/<id>.failed.json`, dan `renders/<id>.meta.json` di R2. Dipakai halaman web untuk menyinkronkan
+riwayat antarperangkat.
+
+- Wajib header `x-api-key` karena daftar ini membuka semua ID render (tidak seperti `/status` dan `/video`).
+  Galat: `401 unauthorized`, `500 server_not_configured`, `405 method_not_allowed` (selain `GET`),
+  `500 internal_error`.
+- Query `limit`: bilangan bulat, default `30`, maks `40`. Nilai yang tidak valid memakai default.
+- Balasan `200`: `{renders: [...], truncated}`, diurutkan dari yang terbaru. Tiap item memuat `id`, `status`
+  (`done` atau `failed`), dan `uploaded` (waktu objek MP4 atau penanda gagal, format ISO).
+  - `done`: juga `size` (byte). `composition` dan `quality` ikut bila `meta.json` ada dan isinya valid.
+  - `failed`: juga `reason` (`failed` atau `cancelled`) dan `run_url` (hanya bila berbentuk tautan run GitHub).
+    `composition` dan `quality` ikut bila ada di `failed.json`.
+- Render yang masih berjalan atau antre tidak muncul, karena belum ada objeknya di R2.
+- `truncated: true` berarti listing R2 terpotong (maks 5 halaman × 1000 objek), jadi daftar bisa belum lengkap.
+- Batas Workers Free: maks 5 operasi list dan 40 pembacaan JSON per request, itu sebabnya `limit` dibatasi 40.
 
 ### Komposisi lewat `html`
 
@@ -153,8 +173,13 @@ Buka `https://hyperframes-render.<SUBDOMAIN-ANDA>.workers.dev/` di browser. Fung
 - Bila `/status` membalas `410`, halaman langsung menampilkan **Gagal** (atau **Dibatalkan**) dan tombol
   _Buka log di GitHub_. Tanpa penanda, halaman berhenti sendiri setelah 35 menit (workflow dibatasi 30 menit).
 - Riwayat 30 render terakhir (status: diproses, selesai, gagal, tidak selesai) disimpan di `localStorage`
-  perangkat itu saja. Halaman bisa dibuka langsung ke satu hasil lewat `/?id=<id>` (tanpa API key).
+  perangkat itu. Halaman bisa dibuka langsung ke satu hasil lewat `/?id=<id>` (tanpa API key).
   Isi textarea komposisi tidak disimpan.
+- Bila API key terisi, halaman juga menyinkronkan riwayat dari `GET /renders` (paling sering tiap 30 detik):
+  render selesai atau gagal di R2 yang belum ada di perangkat ditambahkan, status item yang belum final
+  diperbarui, dan field kosong (komposisi, kualitas) diisi. Data lokal tidak pernah ditimpa; render yang
+  dihapus pengguna atau sebelum _Hapus semua_ tidak diimpor ulang. Render yang belum selesai tidak ada di
+  R2, jadi hanya terlihat di perangkat yang memulainya.
 - **Pakai lagi**: di Render Center, tombol _Pakai lagi_ (ikon di tiap baris riwayat dan tombol di panel
   detail) mengisi form Buat video dengan komposisi dan kualitas dari render itu. Mode otomatis
   _yang sudah ada di repo_ (komposisi hasil _tulis baru_ sudah ter-commit, jadi tetap bisa dipakai) dan
@@ -221,6 +246,9 @@ curl -sS -w '\nHTTP %{http_code}\n' "$WORKER/status/<id>"
 
 # 3. unduh hasil
 curl -sS -o hasil.mp4 "$WORKER/video/<id>"
+
+# 4. daftar render yang sudah selesai atau gagal (terbaru dulu; limit opsional, maks 40)
+curl -sS "$WORKER/renders?limit=10" -H "x-api-key: $API_KEY"
 ```
 
 Atau cukup buka `$WORKER/` di browser (lihat _Halaman web_).
