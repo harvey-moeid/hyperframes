@@ -98,7 +98,7 @@ riwayat antarperangkat.
   (`done` atau `failed`), dan `uploaded` (waktu objek MP4 atau penanda gagal, format ISO).
   - `done`: juga `size` (byte). `composition` dan `quality` ikut bila `meta.json` ada dan isinya valid.
   - `failed`: juga `reason` (`failed` atau `cancelled`) dan `run_url` (hanya bila berbentuk tautan run GitHub).
-    `composition` dan `quality` ikut bila ada di `failed.json`.
+    `composition` dan `quality` ikut bila tersedia pada penanda kegagalan.
 - Render yang masih berjalan atau antre tidak muncul, karena belum ada objeknya di R2.
 - `truncated: true` berarti listing R2 terpotong (maks 5 halaman × 1000 objek), jadi daftar bisa belum lengkap.
 - Batas Workers Free: maks 5 operasi list dan 40 pembacaan JSON per request, itu sebabnya `limit` dibatasi 40.
