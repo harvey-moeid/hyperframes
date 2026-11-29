@@ -549,6 +549,13 @@ jobs:
           node-version: 22
       - uses: ./.github/actions/prepare-ffmpeg-bin
       - run: bash scripts/ci/install-workspace-dependencies.sh
+      - name: Emit canonical formatting for changed files
+        run: |
+          ./node_modules/.bin/oxfmt packages/lint/src/rules/composition.sizeLimit.test.ts scripts/publish-main-only-workflows.test.mjs
+          echo "=== FORMATTED composition.sizeLimit.test.ts ==="
+          cat packages/lint/src/rules/composition.sizeLimit.test.ts
+          echo "=== FORMATTED publish-main-only-workflows.test.mjs ==="
+          cat scripts/publish-main-only-workflows.test.mjs
       - run: bun run format:check
       - name: Report files rejected by the formatter
         if: failure()
