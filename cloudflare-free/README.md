@@ -155,6 +155,12 @@ Buka `https://hyperframes-render.<SUBDOMAIN-ANDA>.workers.dev/` di browser. Fung
 - Riwayat 12 render terakhir (status: diproses, selesai, gagal, tidak selesai) disimpan di `localStorage`
   perangkat itu saja. Halaman bisa dibuka langsung ke satu hasil lewat `/?id=<id>` (tanpa API key).
   Isi textarea komposisi tidak disimpan.
+- **Pakai lagi**: di Render Center, tombol _Pakai lagi_ (ikon di tiap baris riwayat dan tombol di panel
+  detail) mengisi form Buat video dengan komposisi dan kualitas dari render itu. Mode otomatis
+  _yang sudah ada di repo_ (komposisi hasil _tulis baru_ sudah ter-commit, jadi tetap bisa dipakai) dan
+  ID output dikosongkan. Render tidak dimulai otomatis; atur dulu lalu tekan _Mulai render_. Tombol
+  tidak muncul bila nama komposisi tidak diketahui (mis. riwayat dari tautan `/?id=<id>`). Beda dengan
+  _Coba lagi_, yang langsung merender ulang render yang gagal.
 - API key hanya dikirim sebagai header `x-api-key`. Opsi "ingat" memakai `sessionStorage` (hilang saat
   tab ditutup); tanpa opsi itu, key tidak disimpan sama sekali.
 - Satu file tanpa dependensi eksternal. Script dan style inline dilindungi CSP dengan nonce acak per
