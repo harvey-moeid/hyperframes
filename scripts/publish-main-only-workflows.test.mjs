@@ -134,7 +134,7 @@ const RUNS_WORKSPACE_CODE =
 const runsWorkspaceCode = (step) => {
   const run = step.run ?? "";
   if (
-    /\bnpx\s+--yes\s+["'](?:hyperframes|wrangler)@\$\{[A-Z0-9_]+\}["']/.test(run)
+    /\bnpx\s+--yes\s+["'](?:hyperframes|wrangler)@(?:\$\{[A-Z0-9_]+\}|\$[A-Z0-9_]+)["']/.test(run)
   ) {
     return false;
   }
@@ -155,6 +155,8 @@ test("the workspace-code detector sees installs, builds and local actions, not p
   for (const step of [
     { run: "npm i -g clawhub@0.23.1" },
     { run: "node scripts/publish-catalog.mjs" },
+    { run: 'npx --yes "hyperframes@$HYPERFRAMES_VERSION" render' },
+    { run: 'npx --yes "wrangler@$WRANGLER_VERSION" deploy' },
     { uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262" },
   ])
     assert.ok(!runsWorkspaceCode(step), JSON.stringify(step));
