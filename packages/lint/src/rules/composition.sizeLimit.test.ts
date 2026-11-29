@@ -1,10 +1,7 @@
 // fallow-ignore-file code-duplication
 import { describe, it, expect } from "vitest";
 import { lintHyperframeHtml } from "../hyperframeLinter.js";
-import {
-  MAX_COMPOSITION_HTML_BYTES,
-  MAX_EXPANDED_ELEMENTS,
-} from "../sizeLimits.js";
+import { MAX_COMPOSITION_HTML_BYTES, MAX_EXPANDED_ELEMENTS } from "../sizeLimits.js";
 
 // These four rules mirror the hard, render-time budgets enforced in
 // packages/core/src/compiler/compositionSizeLimit.ts, so Studio (or any
