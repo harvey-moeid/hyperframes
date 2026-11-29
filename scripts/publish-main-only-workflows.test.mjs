@@ -77,9 +77,10 @@ function branchPushViolations({ id, doc }) {
 function dispatchGuardViolations({ id, doc, job }) {
   if (!runsOnChosenRef(doc)) return [];
   const guard = normalize(job.if);
-  const safeGuard =
-    guard === MAIN_GUARD ||
-    guard === `${MAIN_GUARD} && github.repository_owner != 'heygen-com'`;
+  const safeGuard = [
+    MAIN_GUARD,
+    `${MAIN_GUARD} && github.repository_owner != 'heygen-com'`,
+  ].includes(guard);
   if (safeGuard) return [];
   return [`${id} can be dispatched on any branch; its job needs if: ${MAIN_GUARD}`];
 }
@@ -132,7 +133,9 @@ const RUNS_WORKSPACE_CODE =
   /\b(?:bun|pnpm|yarn)\s+(?:install|i|add|run|x)\b|\bbunx\b|\bnpx\b|\bnpm\s+(?:ci|install|i|run|exec)\b(?!.*\s-g\b)|\btsx\b|install-workspace-dependencies/;
 const runsWorkspaceCode = (step) => {
   const run = step.run ?? "";
-  if (/\bnpx\s+--yes\s+["'](?:hyperframes|wrangler)@\$\{[A-Z0-9_]+\}["']/.test(run)) {
+  if (
+    /\bnpx\s+--yes\s+["'](?:hyperframes|wrangler)@\$\{[A-Z0-9_]+\}["']/.test(run)
+  ) {
     return false;
   }
   return Boolean(step.uses?.startsWith("./")) || RUNS_WORKSPACE_CODE.test(run);
