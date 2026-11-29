@@ -15,6 +15,7 @@ import { mediaRules } from "./rules/media";
 import { gsapRules } from "./rules/gsap";
 import { captionRules } from "./rules/captions";
 import { compositionRules } from "./rules/composition";
+import { compositionSizeLimitRules } from "./rules/compositionSizeLimit";
 import { adapterRules } from "./rules/adapters";
 import { textureRules } from "./rules/textures";
 import { fontRules } from "./rules/fonts";
@@ -44,7 +45,7 @@ const RULE_GROUPS: ReadonlyArray<{
   { group: "media", rules: mediaRules },
   { group: "gsap", rules: gsapRules },
   { group: "captions", rules: captionRules },
-  { group: "composition", rules: compositionRules },
+  { group: "composition", rules: [...compositionRules, ...compositionSizeLimitRules] },
   { group: "adapters", rules: adapterRules },
   { group: "textures", rules: textureRules },
   { group: "fonts", rules: fontRules },
@@ -196,7 +197,7 @@ export async function lintHyperframeHtml(
   };
 }
 
-// ── Async media URL accessibility checker ─────────────────────────────────
+// ── Async media URL accessibility checker ─────────────────────────────────────
 
 function extractMediaUrls(html: string): Array<{
   url: string;

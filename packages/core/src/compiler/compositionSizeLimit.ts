@@ -15,12 +15,6 @@ const megabytes = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 
 const quotedForTerminalAndLogs = (file: string) => `"${terminalText(file)}"`;
 
-// MAX_COMPOSITION_MOUNTS and MAX_EXPANDED_ELEMENTS now live in
-// `@hyperframes/lint`'s browser-safe `sizeLimits.ts`, alongside the two byte
-// budgets above, so client-side tooling (packages/lint/src/rules/composition.ts,
-// and any editor built on `@hyperframes/lint/browser`) can warn about the same
-// numbers this file enforces, before a render is ever attempted.
-
 class CompositionTooLargeError extends Error {
   readonly code = COMPOSITION_TOO_LARGE;
   // The producer server reads these off the error for the wire envelope.
