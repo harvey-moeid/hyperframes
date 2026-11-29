@@ -30,6 +30,11 @@ import {
   resolveMediaDuration,
   type MediaTag,
 } from "@hyperframes/parsers/media-duration";
+import {
+  MAX_COMPOSITION_HTML_BYTES,
+  MAX_COMPOSITION_MOUNTS,
+  MAX_EXPANDED_ELEMENTS,
+} from "../sizeLimits";
 
 // Agent guidance thresholds: warning-only nudges for files/tracks that become hard
 // to inspect and revise reliably in a single composition.
@@ -40,6 +45,32 @@ const INSPECTION_VIEWPORT_CAP = 4096;
 
 const MAX_COMPOSITION_LINES = 300;
 const MAX_TIMED_ELEMENTS_PER_FILE = 3;
+
+// composition_file_approaching_byte_limit / composition_mount_count_heavy /
+// composition_element_count_heavy — "approaching the budget" warnings sit at
+// this fraction of the hard server-side limit, giving authors lead time
+// before a composition actually fails to render with COMPOSITION_TOO_LARGE.
+// 0.7 (not 0.5 or 0.9): low enough that an author editing in Studio sees the
+// warning well before the file is unworkably close to the ceiling, high
+// enough that it doesn't fire on merely large-but-fine compositions.
+const BUDGET_WARNING_FRACTION = 0.7;
+const COMPOSITION_FILE_BYTE_WARN_THRESHOLD = Math.floor(
+  MAX_COMPOSITION_HTML_BYTES * BUDGET_WARNING_FRACTION,
+);
+// A single file's own direct `data-composition-src` mounts. The hard
+// MAX_COMPOSITION_MOUNTS budget (10,000) is a render-wide total across every
+// mounted file, which one file in isolation can't see — so this is a much
+// lower, purely local authoring-smell threshold: a file naming this many
+// mounts directly is already hard to maintain, and contributes that many
+// mounts to whatever total the render adds up to.
+const LOCAL_MOUNT_COUNT_WARN_THRESHOLD = 200;
+// A single file's own non-root element count, as a fraction of the render-wide
+// MAX_EXPANDED_ELEMENTS budget. Every element this file contains is charged in
+// full the moment it is mounted as a sub-composition elsewhere (see
+// packages/core/src/compiler/compositionSizeLimit.ts chargeElements), so a
+// file already holding a large share of the whole budget by itself is worth
+// flagging even before anything mounts it.
+const ELEMENT_COUNT_WARN_THRESHOLD = Math.floor(MAX_EXPANDED_ELEMENTS * 0.5);
 const TRACK_DENSITY_EXEMPT_TAGS = new Set(["audio", "script", "style", "video"]);
 const CAPTION_CUE_TOKEN =
   /^(?:caption(?:[-_](?:group|word|line|block|cue|text))?|subtitle(?:[-_](?:group|line|cue|text))?|cg-.+)$/i;
@@ -100,6 +131,24 @@ function countPhysicalLines(source: string): number {
 
 function countStructuralLines(source: string): number {
   return countPhysicalLines(emptyStyleBlocks(source));
+}
+
+// UTF-8 byte length, not UTF-16 code units: matches what `statSync(...).size` /
+// `Buffer.byteLength` measure server-side (assertCompositionFileSize in
+// packages/core/src/compiler/compositionSizeLimit.ts), so a file full of
+// multi-byte characters (CJK text, emoji) isn't under-counted here relative to
+// the real limit. TextEncoder is a global in both Node and every browser, so
+// this stays dependency-free and keeps the rule file browser-safe.
+function utf8ByteLength(source: string): number {
+  return new TextEncoder().encode(source).length;
+}
+
+function countDirectSubCompositionMounts(tags: readonly OpenTag[]): number {
+  let count = 0;
+  for (const tag of tags) {
+    if (readAttr(tag.raw, "data-composition-src")) count += 1;
+  }
+  return count;
 }
 
 function isCaptionCue(tag: OpenTag): boolean {
@@ -1023,6 +1072,146 @@ export const compositionRules: Array<(ctx: LintContext) => HyperframeLintFinding
         severity: "warning",
         message: `This HTML composition file has ${lineCount} lines. Smaller sub-compositions are easier to read, iterate on, and diff.`,
         fixHint: `${splitTarget}, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.`,
+      },
+    ];
+  },
+
+  // composition_file_exceeds_byte_limit
+  //
+  // Hard server-side limit, not a style nudge: packages/core/src/compiler/
+  // compositionSizeLimit.ts's assertCompositionFileSize statSync's every
+  // composition HTML file (the entry AND every data-composition-src mount)
+  // before anything else reads it, and throws COMPOSITION_TOO_LARGE past
+  // MAX_COMPOSITION_HTML_BYTES (16 MB). This rule runs the identical
+  // byte-for-byte comparison against the in-memory source, so Studio (or any
+  // `@hyperframes/lint/browser` consumer) can show the exact same failure
+  // the moment it would happen, before any render is attempted — no round
+  // trip to a render server needed.
+  //
+  // Unlike the registry-file skip on composition_file_too_large (the 300-line
+  // style nudge, above), this applies unconditionally: the byte ceiling is
+  // enforced for every composition file regardless of where it came from.
+  ({ rawSource }) => {
+    const bytes = utf8ByteLength(rawSource);
+    if (bytes <= MAX_COMPOSITION_HTML_BYTES) return [];
+
+    const mb = (n: number) => `${(n / (1024 * 1024)).toFixed(1)} MB`;
+    return [
+      {
+        code: "composition_file_exceeds_byte_limit",
+        severity: "error",
+        message:
+          `This composition file is ${mb(bytes)}, over the ${mb(MAX_COMPOSITION_HTML_BYTES)} limit ` +
+          "for one composition HTML file. The render refuses this file outright, whether it is the " +
+          "entry composition or mounted as a sub-composition, before it reads anything else in it.",
+        fixHint:
+          "Move large inline data — base64 images, embedded fonts, JSON blobs — into separate asset " +
+          "files and reference them by path instead of inlining them. Splitting the scene into smaller " +
+          "sub-compositions mounted with data-composition-src also helps, since each mounted file is " +
+          "checked against this same limit independently.",
+      },
+    ];
+  },
+
+  // composition_file_approaching_byte_limit
+  // A softer heads-up before the hard composition_file_exceeds_byte_limit error
+  // above actually trips, so an author notices the trend while there is still
+  // room to react (e.g. before pasting in one more large inline asset).
+  ({ rawSource }) => {
+    const bytes = utf8ByteLength(rawSource);
+    if (bytes <= COMPOSITION_FILE_BYTE_WARN_THRESHOLD || bytes > MAX_COMPOSITION_HTML_BYTES) {
+      return [];
+    }
+    const mb = (n: number) => `${(n / (1024 * 1024)).toFixed(1)} MB`;
+    return [
+      {
+        code: "composition_file_approaching_byte_limit",
+        severity: "warning",
+        message:
+          `This composition file is ${mb(bytes)}, past ${Math.round(BUDGET_WARNING_FRACTION * 100)}% ` +
+          `of the ${mb(MAX_COMPOSITION_HTML_BYTES)} hard limit for one composition HTML file. Past ` +
+          "that limit the render refuses the file outright.",
+        fixHint:
+          "Move large inline data (base64 images, embedded fonts, JSON) into separate asset files " +
+          "referenced by path, or split the scene into smaller sub-compositions mounted with " +
+          "data-composition-src, before this file grows any further.",
+      },
+    ];
+  },
+
+  // composition_mount_count_heavy
+  //
+  // The render-wide MAX_COMPOSITION_MOUNTS budget (10,000) is enforced in
+  // CompositionExpansionBudget.charge (packages/core/src/compiler/
+  // compositionSizeLimit.ts) across every sub-composition mount a render
+  // inlines, combined — a total this one file, read in isolation, cannot
+  // compute (it has no visibility into how many mounts its siblings or
+  // ancestors contribute). So this is deliberately a much lower, local
+  // threshold: a single file directly naming this many data-composition-src
+  // mounts is already an authoring smell on its own, and every one of those
+  // mounts also counts toward whatever render-wide total this file ends up
+  // part of.
+  ({ tags }) => {
+    const mountCount = countDirectSubCompositionMounts(tags);
+    if (mountCount < LOCAL_MOUNT_COUNT_WARN_THRESHOLD) return [];
+    return [
+      {
+        code: "composition_mount_count_heavy",
+        severity: "warning",
+        message:
+          `This file directly mounts ${mountCount} sub-compositions via data-composition-src. ` +
+          `A render refuses to inline more than ${MAX_COMPOSITION_MOUNTS.toLocaleString()} mounts in ` +
+          "total across every file it touches, and this file alone already contributes a large share " +
+          "of a reasonable project's worth of that budget.",
+        fixHint:
+          "Where mounts repeat the same source with different data-variable-values, consider whether " +
+          "fewer, parameterised mounts (or a loop driven from data) could reach the same result. Full " +
+          "project-wide visibility into the mount budget needs `npx hyperframes lint` or `validate`, " +
+          "which can see every file, not just this one.",
+      },
+    ];
+  },
+
+  // composition_element_count_heavy
+  //
+  // MAX_EXPANDED_ELEMENTS (100,000) is a render-wide budget across elements
+  // copied in from every sub-composition mount, combined (chargeElements in
+  // compositionSizeLimit.ts) — again not something this one file can total on
+  // its own. But every element THIS file holds is charged in full the moment
+  // this file itself is mounted as a sub-composition elsewhere, so a file
+  // already holding a large share of the whole budget by itself (half, by
+  // default) is worth a heads-up before it is ever mounted anywhere.
+  ({ tags, options }) => {
+    // Matches what chargeElements actually counts: elements copied in BY A
+    // MOUNT, not the entry page's own markup (the entry page is charged
+    // through its own, separate code path — countPageRoot — not this one).
+    // So this warning is scoped to sub-compositions, the files this budget
+    // actually applies to once mounted.
+    if (!options.isSubComposition) return [];
+    const elementCount = tags.length;
+    if (elementCount < ELEMENT_COUNT_WARN_THRESHOLD) return [];
+
+    const guaranteedToFailAlone = elementCount > MAX_EXPANDED_ELEMENTS;
+    const severity: HyperframeLintFinding["severity"] = guaranteedToFailAlone
+      ? "error"
+      : "warning";
+    return [
+      {
+        code: "composition_element_count_heavy",
+        severity,
+        message: guaranteedToFailAlone
+          ? `This sub-composition holds ${elementCount.toLocaleString()} elements by itself, already over ` +
+            `the ${MAX_EXPANDED_ELEMENTS.toLocaleString()}-element budget one render allows across every ` +
+            "mounted sub-composition combined. Mounting this file anywhere will fail with " +
+            "COMPOSITION_TOO_LARGE regardless of what else is in the render."
+          : `This sub-composition holds ${elementCount.toLocaleString()} elements, already a large share ` +
+            `of the ${MAX_EXPANDED_ELEMENTS.toLocaleString()}-element budget one render allows across ` +
+            "every mounted sub-composition combined. Mounting it alongside other large sub-compositions " +
+            "risks exceeding that budget even though this file alone is under it.",
+        fixHint:
+          "Split this sub-composition into smaller .html files mounted separately with " +
+          "data-composition-src, so the element count — and the risk of tripping the render-wide " +
+          "budget — is spread across files instead of concentrated in one.",
       },
     ];
   },
