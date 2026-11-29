@@ -1105,7 +1105,7 @@ export const compositionRules: Array<(ctx: LintContext) => HyperframeLintFinding
           "for one composition HTML file. The render refuses this file outright, whether it is the " +
           "entry composition or mounted as a sub-composition, before it reads anything else in it.",
         fixHint:
-          "Move large inline data (base64 images, embedded fonts, JSON blobs) into separate asset " +
+          "Move large inline data — base64 images, embedded fonts, JSON blobs — into separate asset " +
           "files and reference them by path instead of inlining them. Splitting the scene into smaller " +
           "sub-compositions mounted with data-composition-src also helps, since each mounted file is " +
           "checked against this same limit independently.",
@@ -1208,8 +1208,8 @@ export const compositionRules: Array<(ctx: LintContext) => HyperframeLintFinding
             "risks exceeding that budget even though this file alone is under it.",
         fixHint:
           "Split this sub-composition into smaller .html files mounted separately with " +
-          "data-composition-src, so the element count, and the risk of tripping the render-wide " +
-          "budget, is spread across files instead of concentrated in one.",
+          "data-composition-src, so the element count — and the risk of tripping the render-wide " +
+          "budget — is spread across files instead of concentrated in one.",
       },
     ];
   },
