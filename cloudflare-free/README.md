@@ -152,7 +152,7 @@ Buka `https://hyperframes-render.<SUBDOMAIN-ANDA>.workers.dev/` di browser. Fung
   lalu memutar video dan menyediakan tombol unduh serta salin tautan.
 - Bila `/status` membalas `410`, halaman langsung menampilkan **Gagal** (atau **Dibatalkan**) dan tombol
   _Buka log di GitHub_. Tanpa penanda, halaman berhenti sendiri setelah 35 menit (workflow dibatasi 30 menit).
-- Riwayat 12 render terakhir (status: diproses, selesai, gagal, tidak selesai) disimpan di `localStorage`
+- Riwayat 30 render terakhir (status: diproses, selesai, gagal, tidak selesai) disimpan di `localStorage`
   perangkat itu saja. Halaman bisa dibuka langsung ke satu hasil lewat `/?id=<id>` (tanpa API key).
   Isi textarea komposisi tidak disimpan.
 - **Pakai lagi**: di Render Center, tombol _Pakai lagi_ (ikon di tiap baris riwayat dan tombol di panel
