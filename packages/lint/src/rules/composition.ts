@@ -1192,9 +1192,7 @@ export const compositionRules: Array<(ctx: LintContext) => HyperframeLintFinding
     if (elementCount < ELEMENT_COUNT_WARN_THRESHOLD) return [];
 
     const guaranteedToFailAlone = elementCount > MAX_EXPANDED_ELEMENTS;
-    const severity: HyperframeLintFinding["severity"] = guaranteedToFailAlone
-      ? "error"
-      : "warning";
+    const severity: HyperframeLintFinding["severity"] = guaranteedToFailAlone ? "error" : "warning";
     return [
       {
         code: "composition_element_count_heavy",
