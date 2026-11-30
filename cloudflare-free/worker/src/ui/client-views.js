@@ -148,6 +148,9 @@ function rcRow(it, activeId) {
   a.appendChild(info);
   li.appendChild(a);
   li.appendChild(badgeEl(statusInfo(it)));
+  if (ID_RE.test(it.composition)) {
+    li.appendChild(iconButton('refresh', 'Pakai lagi komposisi ' + it.composition, 'sm', function () { reuseComposition(it.id); }));
+  }
   return li;
 }
 function renderRcList(activeId) {
@@ -250,6 +253,7 @@ function updateDetail(id) {
   var logBtn = $('rdLog');
   logBtn.hidden = !it.run_url;
   if (it.run_url) logBtn.href = it.run_url;
+  $('rdReuse').hidden = !ID_RE.test(it.composition);
   $('rdRetry').hidden = !(it.status === 'failed' || it.status === 'timeout');
   $('rdStop').hidden = !running;
   $('rdResume').hidden = !(it.status === 'pending' && !job);
@@ -288,6 +292,21 @@ async function retryRender(id) {
   else toast(r.msg, 'err');
 }
 
+// "Pakai lagi": isi form Buat video dengan komposisi + kualitas dari render lama (tidak langsung merender).
+function reuseComposition(id) {
+  var it = findHist(id);
+  if (!it) return;
+  if (!ID_RE.test(it.composition)) { toast('Nama komposisi tidak diketahui; buat render baru dari halaman Buat video.', 'err'); return; }
+  // Komposisi dari mode "Tulis baru" sudah ter-commit di repo, jadi cukup dipilih lewat "Sudah ada di repo".
+  segMode.set('existing');
+  $('composition').value = it.composition;
+  segQuality.set(QUALS[it.quality] ? it.quality : prefs.quality, true);
+  $('rid').value = '';
+  setMsg($('formMsg'), '');
+  go('create');
+  toast('Komposisi "' + it.composition + '" dipakai lagi. Atur lalu tekan Mulai render.', 'ok');
+}
+
 function manualTrack() {
   var inp = $('manualId');
   var id = inp.value.trim();
@@ -297,6 +316,12 @@ function manualTrack() {
 }
 
 function initViews() {
+  // Tombol "Pakai lagi" dibuat dari JS (seperti psInjectControls) supaya markup.js tidak perlu diubah.
+  var reuseBtn = button('Pakai lagi', null, 'refresh', function () { if (detailId) reuseComposition(detailId); });
+  reuseBtn.id = 'rdReuse';
+  reuseBtn.hidden = true;
+  $('rdRetry').parentNode.insertBefore(reuseBtn, $('rdRetry'));
+
   dFilterSeg = seg($('dFilter'), renderDashboard);
   rFilterSeg = seg($('rFilter'), function () { renderRcList(detailId); });
   $('dSearch').addEventListener('input', debounce(renderDashboard, 150));

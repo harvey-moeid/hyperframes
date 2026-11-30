@@ -65,8 +65,9 @@ env:
 jobs:
   render:
     # Jangan jalan di repo upstream bila workflow ini ikut ter-merge ke sana.
-    if: github.repository_owner != 'heygen-com'
+    if: github.ref == 'refs/heads/main' && github.repository_owner != 'heygen-com'
     runs-on: ubuntu-latest
+    environment: cloudflare-free
     timeout-minutes: 30
     steps:
       # SHA action dipin, disalin dari workflow bawaan repo ini (ci.yml).
