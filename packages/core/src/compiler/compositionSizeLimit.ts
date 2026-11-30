@@ -1,18 +1,19 @@
 import { statSync } from "node:fs";
-import { MAX_COMPOSITION_HTML_BYTES, MAX_EXPANDED_COMPOSITION_BYTES } from "@hyperframes/lint";
+import {
+  MAX_COMPOSITION_HTML_BYTES,
+  MAX_EXPANDED_COMPOSITION_BYTES,
+  MAX_COMPOSITION_MOUNTS,
+  MAX_EXPANDED_ELEMENTS,
+} from "@hyperframes/lint";
 import { terminalText } from "../terminalText";
 
-export { MAX_COMPOSITION_HTML_BYTES, MAX_EXPANDED_COMPOSITION_BYTES };
+export { MAX_COMPOSITION_HTML_BYTES, MAX_EXPANDED_COMPOSITION_BYTES, MAX_EXPANDED_ELEMENTS };
 
 const COMPOSITION_TOO_LARGE = "COMPOSITION_TOO_LARGE" as const;
 
 const megabytes = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 
 const quotedForTerminalAndLogs = (file: string) => `"${terminalText(file)}"`;
-
-const MAX_COMPOSITION_MOUNTS = 10_000;
-/** About 4x the largest composition in 7 days of production renders (24,800 elements). */
-export const MAX_EXPANDED_ELEMENTS = 100_000;
 
 class CompositionTooLargeError extends Error {
   readonly code = COMPOSITION_TOO_LARGE;

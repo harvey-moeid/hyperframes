@@ -17,3 +17,9 @@ export type {
 } from "./types.js";
 export { lintHyperframeHtml, lintMediaUrls } from "./hyperframeLinter.js";
 export { shouldBlockRender } from "./shouldBlockRender.js";
+export {
+  MAX_COMPOSITION_HTML_BYTES,
+  MAX_EXPANDED_COMPOSITION_BYTES,
+  MAX_COMPOSITION_MOUNTS,
+  MAX_EXPANDED_ELEMENTS,
+} from "./sizeLimits.js";
