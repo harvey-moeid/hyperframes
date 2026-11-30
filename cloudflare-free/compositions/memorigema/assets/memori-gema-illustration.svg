@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+<title>MEMORIGEMA — Ilustrasi Memori Gema</title>
+<defs>
+ <linearGradient id="brainGrad" x2="0" y2="1"><stop stop-color="#F5B6C7"/><stop offset="1" stop-color="#D76F9A"/></linearGradient>
+ <linearGradient id="waveGrad"><stop stop-color="#4DE0D0"/><stop offset="1" stop-color="#9C7BFF"/></linearGradient>
+</defs>
+<g id="ear"><path d="M130 190 Q80 90 160 60 Q270 25 315 130 Q345 210 285 285 Q245 335 245 420" fill="none" stroke="#E6A47E" stroke-width="42" stroke-linecap="round"/><path d="M160 170 Q140 105 205 105 Q260 110 260 170 Q260 215 220 245 Q190 270 195 325" fill="none" stroke="#B97562" stroke-width="20" stroke-linecap="round"/><circle cx="245" cy="425" r="18" fill="#E6A47E"/></g>
+<g id="sound-waves" fill="none" stroke="url(#waveGrad)" stroke-width="13" stroke-linecap="round"><path d="M350 220 Q410 280 350 340"/><path d="M400 170 Q500 280 400 390"/><path d="M455 120 Q600 280 455 440"/></g>
+<g id="brain" transform="translate(650 80)">
+ <path d="M230 100 Q170 30 110 95 Q40 55 10 140 Q-35 205 25 270 Q-20 345 45 395 Q50 480 145 470 Q195 535 255 480 Q330 520 375 445 Q455 440 450 350 Q510 280 455 215 Q470 130 390 100 Q335 25 270 80Z" fill="url(#brainGrad)" stroke="#A84979" stroke-width="12"/>
+ <g id="brain-folds" fill="none" stroke="#A84979" stroke-width="12" stroke-linecap="round"><path d="M225 95 Q185 155 225 205 Q265 250 220 300 Q185 350 230 405"/><path d="M100 140 Q165 130 165 190 Q165 245 110 250 Q65 270 100 325"/><path d="M300 115 Q360 150 325 205 Q295 250 350 280 Q395 315 350 365"/><path d="M160 390 Q190 345 150 315"/><path d="M390 190 Q420 230 390 260"/></g>
+ <path d="M235 470 L235 535" stroke="#A84979" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="signal-pulse" fill="none" stroke="#F4C96C" stroke-width="10" stroke-linecap="round"><path d="M520 280 L570 280 L595 220 L625 350 L655 280 L690 280"/><circle cx="595" cy="220" r="10" fill="#F4C96C" stroke="none"/></g>
+<g id="labels" font-family="Arial,sans-serif" font-weight="700" fill="#F5F0FF"><text x="100" y="560" font-size="34">SUARA MASUK</text><text x="735" y="640" font-size="34">DIPROSES OTAK</text></g>
+</svg>
