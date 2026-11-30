@@ -83,9 +83,7 @@ describe("composition_element_count_heavy", () => {
   };
 
   it("only applies to sub-compositions", () => {
-    expect(
-      elementCountHeavy(context("", new Array(60_000).fill(element), false)),
-    ).toEqual([]);
+    expect(elementCountHeavy(context("", new Array(60_000).fill(element), false))).toEqual([]);
   });
 
   it("warns when a sub-composition uses a large share of the budget", () => {
