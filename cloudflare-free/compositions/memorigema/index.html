@@ -36,7 +36,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090512;col
 #thought{position:absolute;z-index:18;left:46%;top:40%;width:43%;padding:18px 22px;border:1px solid rgba(255,255,255,.24);border-radius:24px 24px 24px 5px;background:rgba(24,15,39,.88);box-shadow:0 18px 50px rgba(0,0,0,.3);font-weight:800;font-size:clamp(20px,3.4vw,38px);text-align:center;opacity:0;transform:scale(.8)}
 #thought:after{content:"";position:absolute;bottom:-13px;left:18px;border-width:14px 14px 0 0;border-style:solid;border-color:rgba(24,15,39,.88) transparent transparent transparent}
 #question{position:absolute;z-index:19;right:12%;top:36%;font-size:clamp(70px,13vw,140px);font-weight:1000;color:var(--gold);text-shadow:0 0 40px rgba(242,207,122,.45);opacity:0}
-#brain-panel{position:absolute;z-index:16;left:8%;right:8%;top:37%;height:35%;opacity:0;transform:scale(.9);filter:drop-shadow(0 20px 45px rgba(0,0,0,.3))}
+#brain-panel{position:absolute;z-index:16;left:8%;right:8%;top:37%;height:35%;opacity:0;filter:drop-shadow(0 20px 45px rgba(0,0,0,.3))}
 #brain-panel svg{width:100%;height:100%;overflow:visible}
 #concept-pill{position:absolute;z-index:24;left:50%;top:73%;transform:translate(-50%,0);padding:12px 24px;border:1px solid rgba(242,207,122,.55);border-radius:99px;background:rgba(18,12,28,.82);color:var(--cream);font-size:clamp(13px,2vw,22px);font-weight:800;letter-spacing:.12em;white-space:nowrap;opacity:0}
 #caption{position:absolute;z-index:35;left:8%;right:8%;bottom:6.3%;text-align:center;font-size:clamp(18px,3.4vw,36px);font-weight:850;line-height:1.15;color:#FFF;min-height:2.5em;text-shadow:0 3px 20px #000}
@@ -46,7 +46,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090512;col
 #cta{position:absolute;z-index:28;left:8%;right:8%;top:42%;text-align:center;opacity:0;transform:scale(.85)}
 #cta strong{display:block;font-size:clamp(36px,7vw,78px);line-height:1.02;letter-spacing:-.04em}
 #cta span{display:inline-block;margin-top:22px;padding:14px 25px;border-radius:99px;background:var(--gold);color:#20152A;font-weight:900;font-size:clamp(15px,2.5vw,26px)}
-#start{position:absolute;z-index:100;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,4,16,.92);text-align:center;padding:10%;transition:opacity .3s}
+#start{position:absolute;z-index:100;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,4,16,.92);text-align:center;padding:10%;}
 #start button{border:0;border-radius:99px;padding:18px 32px;background:var(--gold);color:#21152b;font-weight:900;font-size:18px}
 #start p{color:#d9cde7;line-height:1.5}
 #start .start-inner{max-width:600px}
@@ -55,7 +55,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090512;col
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="stage" data-composition-id="root" data-width="1080" data-height="1920">
  <div id="ambient"></div>
  <div id="topline"><span><i id="brand-dot"></i>MEMORIGEMA</span><span>PSIKOLOGI SEHARI-HARI</span></div>
  <div id="progress"><div id="progress-fill"></div></div>
@@ -74,7 +74,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090512;col
  <div id="caption">Kadang telinga sudah menerima suara,<br>tapi otak belum selesai memproses.</div>
  <div id="footer-note">Dengarkan sampai selesai · Kenali cara otak bekerja</div>
  <div id="start"><div class="start-inner"><div id="eyebrow">MEMORIGEMA</div><h2 style="font-size:clamp(30px,6vw,58px);line-height:1.04">Kenapa kita bilang “hah?”<br>lalu langsung menjawab?</h2><p>Tekan mulai untuk memutar narasi dan animasi secara bersamaan.</p><button id="start-button">MULAI VIDEO</button></div></div>
- <audio id="voice" preload="auto" src="assets/omnivoice-930002c0.wav"></audio>
+ <audio id="voice" preload="auto" data-start="0" data-duration="97.98" src="assets/omnivoice-930002c0.wav"></audio>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script>
@@ -156,13 +156,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090512;col
    tl.to('#characters',{scale:1,y:0,duration:.55},55.2);
    tl.to('#room',{autoAlpha:1,duration:.5},55.2);
    tl.call(()=>{setExpression('suami','hah');setExpression('istri','annoyed')},null,56);
-   tl.fromTo('#question',{autoAlpha:0,scale:.5},{autoAlpha:1,scale:1.15,duration:.35},56.2);
-   tl.fromTo('#thought',{autoAlpha:0,scale:.7},{autoAlpha:1,scale:1,duration:.4},59);
+   tl.fromTo('#question',{autoAlpha:0,scale:.5},{autoAlpha:1,scale:1.15,duration:.35,immediateRender:false},56.2);
+   tl.fromTo('#thought',{autoAlpha:0,scale:.7},{autoAlpha:1,scale:1,duration:.4,immediateRender:false},59);
    tl.call(()=>setExpression('suami','smile'),null,62);
    tl.to('#question,#thought',{autoAlpha:0,duration:.3},65);
    scene(67,'Biar tidak jadi salah paham','COBA DUA HAL INI','Sederhanakan komunikasi, bukan saling menebak.','Suami: beri jeda sebelum refleks menjawab “hah?”.<br><span class="accent\">Istri: panggil nama, tunggu respons, baru bertanya.</span>');
    tl.call(()=>{setExpression('suami','neutral');setExpression('istri','smile')},null,67);
-   tl.fromTo('#concept-pill',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.4},68);
+   tl.fromTo('#concept-pill',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.4,immediateRender:false},68);
    tl.to('#concept-pill',{autoAlpha:0,duration:.3},83);
    tl.to('#istri',{rotation:-3,duration:.25,yoyo:true,repeat:1},71);
    tl.to('#suami',{rotation:2,duration:.25,yoyo:true,repeat:1},74);
@@ -175,6 +175,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090512;col
    tl.to('#progress-fill',{width:'100%',duration:8.9,ease:'none'},89);
    // Keep timeline duration exactly aligned to the narration file.
    tl.to({}, {duration:D-89},89);
+   window.__timelines = window.__timelines || {};
+   window.__timelines['root'] = tl;
    window.MEMORIGEMA = {timeline:tl, audio:voice, duration:D, sceneCueTimes:[0,7.5,18,29,42,55,67,84,89]};
    const sync = () => {
      const t = Math.min(D,voice.currentTime || 0);
