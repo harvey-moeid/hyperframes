@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>memorigema</title>
+<style>
+/* Stage 1080x1920. Zona: caption y200-620, props y640-1000, karakter y1040+. Transform hanya lewat GSAP. */
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Poppins","Montserrat",Arial,sans-serif}
+.abs{position:absolute}
+#bg{left:0;top:0;width:1080px;height:1920px;background:#0f172a}
+#cam,#fx{left:0;top:0;width:1080px;height:1920px}
+#captions{left:90px;top:200px;width:900px;height:420px}
+.cap{position:absolute;inset:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 18px;
+ font-size:68px;line-height:1.2;font-weight:800;color:#fff;text-align:center;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+.w{display:inline-block}.hl{color:#fde047}
+.pop{left:0;width:1080px;top:640px;text-align:center;font-size:230px;font-weight:900;color:#fde047;opacity:0;text-shadow:0 8px 0 #b45309}
+.chip{width:860px;left:110px;padding:26px 0;border-radius:34px;text-align:center;font-size:54px;font-weight:800;color:#fff;opacity:0}
+.icon{opacity:0}
+</style></head><body>
+<div id="root" data-composition-id="memorigema" data-start="0" data-duration="98.04" data-width="1080" data-height="1920">
+<audio id="vo" src="assets/omnivoice-930002c0.wav" data-start="0" data-duration="98.04" data-track-index="0"></audio>
+<div id="bg" class="clip abs" data-start="0" data-duration="98.04" data-track-index="1" data-track-kind="graphics"></div>
+<div id="cam" class="clip abs" data-start="0" data-duration="98.04" data-track-index="2" data-track-kind="graphics">
+ <svg id="rings" class="abs" style="left:240px;top:560px" width="600" height="600" viewBox="0 0 600 600"></svg>
+ <svg id="mic" class="abs icon" style="left:110px;top:700px" width="200" height="260" viewBox="0 0 200 260"><rect x="65" y="20" width="70" height="120" rx="35" fill="#38bdf8"/><path d="M40 110 Q40 190 100 190 Q160 190 160 110" fill="none" stroke="#e0f2fe" stroke-width="12"/><rect x="92" y="190" width="16" height="50" fill="#e0f2fe"/></svg>
+ <svg id="pc" class="abs icon" style="left:640px;top:700px" width="320" height="260" viewBox="0 0 320 260"><rect x="20" y="10" width="280" height="180" rx="18" fill="#e2e8f0"/><rect x="36" y="26" width="248" height="148" rx="8" fill="#0f172a"/><rect id="bar" x="56" y="90" width="0" height="26" rx="8" fill="#4ade80"/><rect x="130" y="190" width="60" height="40" fill="#94a3b8"/></svg>
+ <svg id="gear" class="abs icon" style="left:760px;top:880px" width="120" height="120" viewBox="-60 -60 120 120"><circle r="30" fill="none" stroke="#fde047" stroke-width="16" stroke-dasharray="14 10"/></svg>
+ <div id="q" class="abs icon" style="left:170px;top:930px;font-size:150px;font-weight:900;color:#fde047">?</div>
+ <div id="cast" class="abs" style="left:0;top:0"></div>
+</div>
+<div id="fx" class="clip abs" data-start="0" data-duration="98.04" data-track-index="3" data-track-kind="graphics">
+ <div id="p1" class="abs pop">HA?</div><div id="p2" class="abs pop">HAH?</div><div id="p3" class="abs pop" style="font-size:150px">2 DETIK</div><div id="p4" class="abs pop">HAH?</div>
+ <div id="c1" class="abs chip" style="top:700px;background:#2563eb">SUAMI: TAHAN REFLEKS "HAH?"</div>
+ <div id="c2" class="abs chip" style="top:700px;background:#db2777">ISTRI: PANGGIL NAMANYA DULU</div>
+ <div id="c3" class="abs chip" style="top:640px;background:#2563eb;width:400px;left:90px">TIM SUAMI</div>
+ <div id="c4" class="abs chip" style="top:640px;background:#db2777;width:400px;left:590px">TIM ISTRI</div>
+ <div id="c5" class="abs chip" style="top:780px;background:#fde047;color:#1e1b4b">TULIS DI KOMENTAR</div>
+</div>
+<div id="captions" class="clip abs" data-start="0" data-duration="98.04" data-track-index="4" data-track-kind="captions"></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+// Fase 4: satu timeline GSAP, paused, diregistrasi ke HyperFrames. Audio = sumber kebenaran waktu.
+const C=[ // [start,end,teks] dari transkrip Whisper; ejaan "memori"/"penjelasan" dikoreksi
+[.08,.86,"Coba jujur,"],[1.19,5.08,"pernah nggak istrimu nanya sesuatu pas kamu lagi bengong?"],[5.31,7.64,"Kamu spontan jawab, ha?"],
+[7.87,12.24,"Tapi anehnya belum sempat dia mengulang, kamu malah bisa menjawab pertanyaannya."],[12.44,16.86,"Nah, sebenarnya kamu nggak dengar, atau otakmu yang telat merespons?"],
+[17.11,21.96,"Bayangkan, telingamu itu mikrofon, sedangkan otakmu adalah komputer."],[22.1,25.32,"Suaranya sudah masuk, tapi prosesnya belum selesai."],
+[25.52,32.4,"Dalam psikologi kognitif, fenomena ini berkaitan dengan echoic memory, alias memori gema."],[32.4,37,"Ini adalah memory sensorik yang menyimpan jejak suara dalam waktu singkat."],
+[37.23,42.08,"Jadi ketika perhatianmu sedang teralihkan, suara istrimu sebenarnya sudah tertangkap."],[42.15,46.04,"Hanya saja, otakmu masih memproses informasi tersebut."],
+[46.24,49.04,"Makanya mulutmu keburu bilang, hah?"],[49.12,53.15,"Lalu 2 detik kemudian. Oh iya, tadi kamu tanya apa,"],[53.48,55.76,"sekarang bayangkan posisi istrimu."],
+[56.2,60.44,"Sudah bertanya sekali kamu bilang nggak dengar, tapi tiba-tiba bisa menjawab."],[60.67,64.44,"Menurutmu, dia bakal percaya penjelasan ilmiah ini?"],
+[64.5,67.44,"Atau malah menganggap kamu pura-pura nggak dengar?"],[67.67,69.13,"Nah, ada solusinya."],[69.37,72.24,"Buat para suami, tahan refleks bilang, hah?"],
+[72.47,75.98,"Beri otakmu waktu sebentar untuk memproses suara."],[76.19,82.04,"Buat para istri, panggil namanya dulu sampai dia benar-benar merespon sebelum bertanya."],
+[82.27,88.04,"Tapi ingat, memori gema bukan berarti setiap suara pasti tersimpan sempurna."],[88.27,90.04,"Sekarang giliran kamu."],[90.27,93.04,"Tim suami yang hobi bilang, hah?"],
+[93.09,96.04,"Atau tim istri yang harus mengulang pertanyaan sampai 3 kali?"],[96.27,98.04,"Tulis di komentar."]];
+const HL=/^(jujur|bengong|mikrofon|komputer|echoic|memory|memori|gema|hah|ha|2|3|solusinya|refleks|namanya)\W*$/i;
+const person=(id,x,skin,shirt,hair,long)=>`<svg id="${id}" class="abs" style="left:${x}px;top:1040px" viewBox="0 0 300 560" width="400" height="747">
+<g class="legs"><rect x="95" y="440" width="50" height="115" rx="14" fill="#2b2f45"/><rect x="155" y="440" width="50" height="115" rx="14" fill="#2b2f45"/></g>
+<g class="armL"><rect x="40" y="250" width="40" height="170" rx="20" fill="${shirt}"/><circle cx="60" cy="430" r="22" fill="${skin}"/></g>
+<g class="armR"><rect x="220" y="250" width="40" height="170" rx="20" fill="${shirt}"/><circle cx="240" cy="430" r="22" fill="${skin}"/></g>
+<rect class="torso" x="70" y="240" width="160" height="230" rx="46" fill="${shirt}"/>
+<g class="head">${long?`<rect x="55" y="70" width="190" height="230" rx="70" fill="${hair}"/>`:''}<circle cx="150" cy="150" r="85" fill="${skin}"/>
+<path d="M65 140Q70 60 150 60Q235 60 235 140Q200 100 150 105Q100 100 65 140Z" fill="${hair}"/>
+<g class="eyes"><circle cx="118" cy="155" r="10" fill="#222"/><circle cx="182" cy="155" r="10" fill="#222"/></g>
+<g class="brows" stroke="#222" stroke-width="7" fill="none" stroke-linecap="round"><path d="M100 128Q118 118 136 128"/><path d="M164 128Q182 118 200 128"/></g>
+<ellipse class="mouth" cx="150" cy="205" rx="20" ry="6" fill="#7a2e2e"/></g></svg>`;
+cast.innerHTML=person('w',20,'#f1c27d','#ec4899','#3a1d1d',1)+person('h',660,'#e0a878','#3b82f6','#1f1a17',0);
+const tl=gsap.timeline({paused:true}),G=gsap,K='.head',S=(s,o)=>G.set(s,{svgOrigin:o});
+S('.head','150 235');S('.armL','60 262');S('.armR','240 262');S('.eyes','150 155');S('.mouth','150 205');S('.brows','150 128');S('.torso','150 470');
+G.set('#cam',{transformOrigin:'50% 70%'});
+// Kata muncul proporsional panjang huruf di dalam frasa (presisi tingkat-frasa dari transkrip)
+C.forEach(([s,e,t])=>{const d=document.createElement('div');d.className='cap';const ws=t.split(' '),L=t.length;let c=0;
+ const sp=ws.map(w=>{const el=document.createElement('span');el.className='w'+(HL.test(w)?' hl':'');el.textContent=w;d.appendChild(el);const at=s+(e-s)*.8*c/L;c+=w.length+1;return[el,at]});
+ captions.appendChild(d);sp.forEach(([el,at])=>tl.fromTo(el,{opacity:0,y:36,scale:.85},{opacity:1,y:0,scale:el.classList.contains('hl')?1.12:1,duration:.28,ease:el.classList.contains('hl')?'back.out(2)':'power2.out'},at));
+ tl.to(d,{opacity:0,duration:.15},e+.08)});
+// Alur emosi: hook > metafora > edukasi > tegang > solusi > CTA
+[[0,'#0f172a'],[12.3,'#1e1b4b'],[25.4,'#0c4a6e'],[46.1,'#4c0519'],[67.6,'#14532d'],[88.2,'#312e81']].forEach(([t,c])=>tl.to('#bg',{backgroundColor:c,duration:.8},t));
+// Kamera
+[[.9,1.3,-250,-120,2.5],[5.3,1,0,0,1],[12.4,1.12,0,-40,1],[17.3,1.15,0,-200,1],[22.1,1,0,0,1],[25.5,1.18,-200,-60,20],[46.2,1,0,0,.8],[53.4,1.3,300,-120,1],[60.7,1.1,150,-60,1],[67.7,1,0,0,.8],[69.4,1.25,-250,-100,1],[76.2,1.25,260,-100,1],[82.3,1,0,0,.8],[88.3,1.15,0,-80,1.2]]
+ .forEach(([t,s,x,y,d])=>tl.to('#cam',{scale:s,x,y,duration:d,ease:'power2.inOut'},t));
+tl.to('.torso',{scaleY:1.02,duration:1.2,yoyo:true,repeat:80,ease:'sine.inOut'},0); // napas, terbatas
+[3.3,16.1,25,34.6,44,52.3,63.4,74.6,85.5].forEach(t=>tl.to('#w .eyes',{scaleY:.1,duration:.07,yoyo:true,repeat:1},t));
+[9.8,19,30,40,57,66,80,86].forEach(t=>tl.to('#h .eyes',{scaleY:.1,duration:.07,yoyo:true,repeat:1},t));
+const pop=(s,t,d)=>tl.fromTo(s,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,ease:'back.out(2.5)'},t).to(s,{opacity:0,duration:.2},t+d);
+const mouth=(t,o,c)=>tl.to('#h .mouth',{scaleY:o,scaleX:.8,duration:.15},t).to('#h .mouth',{scaleY:1,scaleX:1,duration:.3},c);
+// 0-12 Hook: suami bengong, istri bertanya, lalu "ha?"
+tl.to('#h .eyes',{scaleY:.4,duration:.4},.5).to('#h .head',{rotation:-8,duration:1},.5)
+ .to('#w .armR',{rotation:-100,duration:.4,ease:'back.out(2)'},1.7).to('#w .armR',{rotation:0,duration:.4},4.9)
+ .fromTo('#q',{opacity:0,y:30},{opacity:1,y:0,duration:.3,ease:'back.out(2)'},2.44).to('#q',{opacity:0,duration:.2},5)
+ .to('#h .eyes',{scaleY:1.2,duration:.12},6.75).to('#h .head',{rotation:0,duration:.2},6.75).fromTo('#h',{y:0},{y:-40,duration:.18,yoyo:true,repeat:1,ease:'power2.out'},6.75);
+mouth(6.75,4,7.7);pop('#p1',6.75,1.1);tl.to('#h .eyes',{scaleY:1,duration:.3},7.4);
+// 12-25 Metafora: telinga=mikrofon, otak=komputer; kepala miring berpikir
+tl.to('#h .head',{rotation:10,duration:.6,ease:'power2.out'},12.5).to('#h .brows',{y:-12,duration:.3},12.5)
+ .fromTo('#mic',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.5,ease:'back.out(2)'},18.6).fromTo('#pc',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.5,ease:'back.out(2)'},21);
+// 25-46 Echo memory: cincin gema + bar proses + gear di atas kepala
+for(let i=0;i<7;i++){const r=document.createElementNS('http://www.w3.org/2000/svg','circle');r.setAttribute('cx',300);r.setAttribute('cy',300);r.setAttribute('r',60);r.setAttribute('fill','none');r.setAttribute('stroke','#7dd3fc');r.setAttribute('stroke-width',6);rings.appendChild(r);
+ tl.fromTo(r,{scale:.2,opacity:.8,svgOrigin:'300 300'},{scale:2.4,opacity:0,duration:3,ease:'power1.out'},25.6+i*3);}
+tl.to('#bar',{attr:{width:208},duration:28.5,ease:'none'},22.1).fromTo('#gear',{opacity:0},{opacity:1,duration:.4},25.6).to('#gear',{rotation:720,svgOrigin:'0 0',duration:21,ease:'none'},25.6).to('#gear',{opacity:0,duration:.3},46.3)
+ .to('#mic',{opacity:.3,duration:.4},32).to('#h .brows',{y:0,duration:.3},37.5);
+// 46-69 Tegang: hah (jeda 2 detik), oh iya, istri skeptis
+mouth(48.47,4.5,49.2);pop('#p2',48.47,1);pop('#p3',49.5,1.2);
+tl.to('#h .eyes',{scaleY:1.25,duration:.1},50.8).fromTo('#h',{y:0},{y:-30,duration:.18,yoyo:true,repeat:1},50.8).to('#h .head',{rotation:-4,duration:.4},51)
+ .to('#w .armR',{rotation:60,duration:.5,ease:'back.out(1.5)'},53.5).to('#w .armL',{rotation:-60,duration:.5,ease:'back.out(1.5)'},53.5)
+ .to('#w .head',{rotation:-12,duration:.5},56.2).to('#w .brows',{y:8,duration:.3},56.2).to('#h .armL',{rotation:25,duration:.4},58).to('#h .armR',{rotation:-25,duration:.4},58)
+ .to('#w .head',{rotation:12,duration:.7,yoyo:true,repeat:3},60.7).to('#w .head',{rotation:0,duration:.3},64.5);
+// 69-88 Solusi: suami menarik napas dan mengangguk, istri memanggil
+tl.to('#w .armR',{rotation:0,duration:.4},67.7).to('#w .armL',{rotation:0,duration:.4},67.7).to('#h .armL',{rotation:0,duration:.4},67.7).to('#h .armR',{rotation:0,duration:.4},67.7).to('#w .brows',{y:0,duration:.3},67.7)
+ .to('#h .head',{rotation:8,duration:.5,yoyo:true,repeat:5,ease:'sine.inOut'},72.5)
+ .fromTo('#c1',{opacity:0,y:60},{opacity:1,y:0,duration:.4,ease:'power3.out'},69.4).to('#c1',{opacity:0,duration:.3},75.9).fromTo('#c2',{opacity:0,y:60},{opacity:1,y:0,duration:.4,ease:'power3.out'},76.2).to('#c2',{opacity:0,duration:.3},82)
+ .to('#w .armL',{rotation:100,duration:.35,ease:'back.out(2)'},76.4).to('#w .armL',{rotation:70,duration:.4,yoyo:true,repeat:5},76.8).to('#w .armL',{rotation:0,duration:.4},81.8);
+pop('#p4',71.68,.9);
+// 88-98 CTA
+tl.fromTo('#c3',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},90.3).fromTo('#c4',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},93.1)
+ .to('#h .head',{rotation:-10,duration:.3,yoyo:true,repeat:1},90.3).to('#w .head',{rotation:10,duration:.3,yoyo:true,repeat:1},93.1)
+ .fromTo('#c5',{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:'power3.out'},96.3).to('#c5',{scale:1.06,duration:.4,yoyo:true,repeat:2},96.8);
+window.__timelines=window.__timelines||{};window.__timelines["memorigema"]=tl;
+</script></body></html>
