@@ -6,7 +6,7 @@
 //
 // Secret (JANGAN ditulis di file ini; set lewat `wrangler secret put` atau worker_secret_put):
 //   - GITHUB_TOKEN : PAT fine-grained, hanya untuk repo fork ini, izin Contents: Read and write
-//   - API_KEY      : kunci untuk header x-api-key pada POST /render
+//   - API_KEY      : kunci untuk header x-api-key pada endpoint terlindungi (POST /render, GET /renders, DELETE /composition/:nama, dst.)
 {
   "name": "hyperframes-render",
   "main": "src/worker.js",
