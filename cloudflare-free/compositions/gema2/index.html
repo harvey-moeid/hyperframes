@@ -17,6 +17,7 @@
             position: relative;
         }
 
+        /* Hidden by default. Re-enable for editing only. */
         .safe-zone-guide {
             position: absolute;
             top: 150px;
@@ -26,6 +27,7 @@
             border: 2px dashed rgba(255, 255, 255, 0.15);
             pointer-events: none;
             z-index: 9999;
+            display: none;
         }
 
         #composition {
@@ -79,22 +81,16 @@
             z-index: 1;
         }
 
+        /* Use margin-left for centering instead of transform,
+           so GSAP `x` tweens don't break centering */
         .character-container {
             width: 500px;
             height: 700px;
             position: absolute;
             bottom: 180px;
+            left: 50%;
+            margin-left: -250px;
             z-index: 20;
-        }
-
-        #husband-container {
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        #wife-container {
-            left: 50%;
-            transform: translateX(-50%);
         }
 
         .visual-metaphor {
@@ -117,7 +113,6 @@
     </style>
 </head>
 <body>
-    <!-- FIX #1: Tambah data-width dan data-height -->
     <div id="composition" data-composition-id="memorigema" data-start="0" data-duration="98.04" data-track-index="0" data-width="1080" data-height="1920">
         
         <div class="safe-zone-guide"></div>
@@ -348,7 +343,7 @@
             </svg>
         </div>
 
-        <!-- TEXT SCENES - FIX #5: Semua pakai class="clip" + inline opacity:0 -->
+        <!-- TEXT SCENES -->
         <div class="clip text-main" id="text-hook-1" data-start="0.08" data-duration="5.0" style="top: 200px; opacity: 0;">
             Coba jujur, pernah nggak istrimu nanya sesuatu pas kamu lagi <span class="highlight">bengong?</span>
         </div>
@@ -435,12 +430,14 @@
             TULIS DI KOMENTAR!
         </div>
 
-        <!-- FIX #2: Tambah data-start dan data-duration pada audio -->
         <audio id="main-audio" src="assets/audio/omnivoice-930002c0.wav" data-start="0" data-duration="98.04" preload="auto"></audio>
     </div>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            // Prepare wave-path for a draw-on effect (hidden until timeline starts drawing it)
+            gsap.set("#wave-path", { strokeDasharray: 500, strokeDashoffset: 500 });
+
             const tl = gsap.timeline({ paused: true });
             
             // ROOM AMBIENT ANIMATIONS
@@ -492,19 +489,19 @@
             tl.fromTo("#husband-pupil-right", { r: 14 }, { r: 10, duration: 0.3, immediateRender: false }, 49.5);
             tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 220 Q 200 240 230 220" } }, { attr: { d: "M 170 220 Q 200 210 230 220" }, duration: 0.3, immediateRender: false }, 49.5);
 
-            // FIX #3: Overlap tweens husband y - gabung jadi 1 tween dengan yoyo
             tl.fromTo("#husband-container", 
                 { y: 0 }, 
                 { y: -10, duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 
                 50.78
             );
 
+            // FIX #7: use current mouth shape as start value
             tl.fromTo("#husband-pupil-left", { r: 10 }, { r: 14, duration: 0.2, immediateRender: false }, 71.68);
             tl.fromTo("#husband-pupil-right", { r: 10 }, { r: 14, duration: 0.2, immediateRender: false }, 71.68);
-            tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 215 Q 200 205 230 215" } }, { attr: { d: "M 170 220 Q 200 240 230 220" }, duration: 0.2, immediateRender: false }, 71.68);
+            tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 220 Q 200 210 230 220" } }, { attr: { d: "M 170 220 Q 200 240 230 220" }, duration: 0.2, immediateRender: false }, 71.68);
             tl.fromTo("#husband-pupil-left", { r: 14 }, { r: 10, duration: 0.3, immediateRender: false }, 72.5);
             tl.fromTo("#husband-pupil-right", { r: 14 }, { r: 10, duration: 0.3, immediateRender: false }, 72.5);
-            tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 220 Q 200 240 230 220" } }, { attr: { d: "M 170 215 Q 200 205 230 215" }, duration: 0.3, immediateRender: false }, 72.5);
+            tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 220 Q 200 240 230 220" } }, { attr: { d: "M 170 220 Q 200 210 230 220" }, duration: 0.3, immediateRender: false }, 72.5);
 
             // WIFE EXPRESSIONS
             tl.fromTo("#wife-pupil-left", { r: 10 }, { r: 12, duration: 0.3, ease: "power2.out", immediateRender: false }, 53.83);
@@ -521,7 +518,6 @@
             tl.fromTo("#wife-brow-left", { attr: { d: "M 140 135 Q 160 130 180 135" } }, { attr: { d: "M 140 145 Q 160 150 180 145" }, duration: 0.3, immediateRender: false }, 60.67);
             tl.fromTo("#wife-brow-right", { attr: { d: "M 220 135 Q 240 130 260 135" } }, { attr: { d: "M 220 145 Q 240 150 260 145" }, duration: 0.3, immediateRender: false }, 60.67);
 
-            // FIX #4: Overlap tweens wife rotation - gabung jadi 1 tween dengan yoyo
             tl.fromTo("#wife-container", 
                 { rotation: 0 }, 
                 { rotation: -3, duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 
@@ -536,29 +532,36 @@
             tl.fromTo("#wife-brow-left", { attr: { d: "M 140 145 Q 160 150 180 145" } }, { attr: { d: "M 140 140 Q 160 135 180 140" }, duration: 0.3, immediateRender: false }, 76.19);
             tl.fromTo("#wife-brow-right", { attr: { d: "M 220 145 Q 240 150 260 145" } }, { attr: { d: "M 220 140 Q 240 135 260 140" }, duration: 0.3, immediateRender: false }, 76.19);
 
-            // IDLE ANIMATIONS
-            tl.fromTo("#husband-container", { y: 0 }, { y: -8, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 24, immediateRender: false }, 0);
-            tl.fromTo("#wife-container", { y: 0 }, { y: -8, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 11, immediateRender: false }, 53.83);
+            // IDLE ANIMATIONS — now on inner SVG (no conflict with container x/y/scale/rotation tweens)
+            tl.fromTo("#husband-svg", { y: 0 }, { y: -8, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 24, immediateRender: false }, 0);
+            tl.fromTo("#wife-svg",    { y: 0 }, { y: -8, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 11, immediateRender: false }, 53.83);
 
+            // HUSBAND BLINKS — FIX: from 0 (correct current state)
             tl.fromTo("#husband-eyelid-left", { height: 12 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 3.0);
             tl.fromTo("#husband-eyelid-left", { height: 36 }, { height: 12, duration: 0.15, ease: "power1.out", immediateRender: false }, 3.1);
             tl.fromTo("#husband-eyelid-right", { height: 12 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 3.0);
             tl.fromTo("#husband-eyelid-right", { height: 36 }, { height: 12, duration: 0.15, ease: "power1.out", immediateRender: false }, 3.1);
 
-            tl.fromTo("#husband-eyelid-left", { height: 12 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 8.0);
-            tl.fromTo("#husband-eyelid-left", { height: 36 }, { height: 12, duration: 0.15, ease: "power1.out", immediateRender: false }, 8.1);
-            tl.fromTo("#husband-eyelid-right", { height: 12 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 8.0);
-            tl.fromTo("#husband-eyelid-right", { height: 36 }, { height: 12, duration: 0.15, ease: "power1.out", immediateRender: false }, 8.1);
+            tl.fromTo("#husband-eyelid-left", { height: 0 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 8.0);
+            tl.fromTo("#husband-eyelid-left", { height: 36 }, { height: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, 8.1);
+            tl.fromTo("#husband-eyelid-right", { height: 0 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 8.0);
+            tl.fromTo("#husband-eyelid-right", { height: 36 }, { height: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, 8.1);
 
+            // WIFE BLINKS — FIX: from 8 (correct current state)
             tl.fromTo("#wife-eyelid-left", { height: 0 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 56.0);
             tl.fromTo("#wife-eyelid-left", { height: 36 }, { height: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, 56.1);
             tl.fromTo("#wife-eyelid-right", { height: 0 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 56.0);
             tl.fromTo("#wife-eyelid-right", { height: 36 }, { height: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, 56.1);
 
-            tl.fromTo("#wife-eyelid-left", { height: 0 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 62.0);
-            tl.fromTo("#wife-eyelid-left", { height: 36 }, { height: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, 62.1);
-            tl.fromTo("#wife-eyelid-right", { height: 0 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 62.0);
-            tl.fromTo("#wife-eyelid-right", { height: 36 }, { height: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, 62.1);
+            tl.fromTo("#wife-eyelid-left", { height: 8 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 62.0);
+            tl.fromTo("#wife-eyelid-left", { height: 36 }, { height: 8, duration: 0.15, ease: "power1.out", immediateRender: false }, 62.1);
+            tl.fromTo("#wife-eyelid-right", { height: 8 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 62.0);
+            tl.fromTo("#wife-eyelid-right", { height: 36 }, { height: 8, duration: 0.15, ease: "power1.out", immediateRender: false }, 62.1);
+
+            // SOUND WAVE — FIX: now fades in and draws
+            tl.fromTo("#sound-wave", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out", immediateRender: false }, 22.10);
+            tl.to("#wave-path", { strokeDashoffset: 0, duration: 2.5, ease: "power1.inOut" }, 22.10);
+            tl.fromTo("#wave-path", { opacity: 1 }, { opacity: 0.5, duration: 1.0, yoyo: true, repeat: 10, ease: "sine.inOut", immediateRender: false }, 24.6);
 
             // TEXT ANIMATIONS
             tl.fromTo("#text-hook-1", { opacity: 0, y: 50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out", immediateRender: false }, 0.08);
