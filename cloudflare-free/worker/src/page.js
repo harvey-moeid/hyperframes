@@ -6,6 +6,7 @@ import { VIEWS } from "./ui/client-views.js";
 import { CREATE } from "./ui/client-create.js";
 import { TRANSCRIBE } from "./ui/client-transcribe.js";
 import { COMPOSITION_UI } from "./ui/client-composition.js";
+import { OVERWRITE_UI } from "./ui/client-overwrite.js";
 import { TRANSCRIBE_MARKUP, TRANSCRIBE_STYLES } from "./ui/markup-transcribe.js";
 
 function makeNonce() {
@@ -126,6 +127,7 @@ const CLIENT_JS = [
   CREATE,
   TRANSCRIBE,
   COMPOSITION_UI,
+  OVERWRITE_UI,
   String.raw`
 var mediaFilter='all';
 function renderMedia(){
@@ -225,7 +227,7 @@ function initSettings(){
 }
 function initApp(){
  loadPrefs();applyTheme(loadTheme());apiKey=sGet('session',K.key)||'';
- initViews();initCompositionDelete();initCreate();initMedia();initSettings();initTranscribe();
+ initViews();initCompositionDelete();initCompositionOverwrite();initCreate();initMedia();initSettings();initTranscribe();
  if(!location.hash)location.hash='#/dashboard';
  window.addEventListener('hashchange',onRoute);onRoute();resumePending();resumeTranscripts();syncRemote(true);
 }
