@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
+  <title id="title">Human Character — Echoic Memory Video</title>
+  <desc id="desc">A friendly young adult man in a casual teal overshirt, cream t-shirt and dark trousers, with expressive features and one hand raised near his ear as if asking someone to repeat a sound.</desc>
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#F8D0AE"/>
+      <stop offset="1" stop-color="#DFA47F"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#55B9AE"/>
+      <stop offset="1" stop-color="#267D7C"/>
+    </linearGradient>
+    <linearGradient id="pants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34496B"/>
+      <stop offset="1" stop-color="#202F4C"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+      <feOffset dy="20"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="540" cy="1264" rx="255" ry="38" fill="#253D5E" opacity=".12"/>
+
+  <!-- Legs -->
+  <g id="legs" stroke="#253A58" stroke-width="18" stroke-linejoin="round">
+    <path d="M425 1002 L405 1202 Q403 1227 428 1233 L484 1233 Q508 1229 502 1204 L512 1010Z" fill="url(#pants)"/>
+    <path d="M568 1008 L578 1204 Q572 1230 598 1234 L654 1231 Q678 1225 666 1201 L649 1000Z" fill="url(#pants)"/>
+    <path d="M401 1208 Q447 1194 495 1212 L499 1252 Q474 1271 384 1258 Q369 1242 401 1208Z" fill="#E7E1D6"/>
+    <path d="M582 1208 Q625 1194 670 1207 Q701 1238 680 1257 Q598 1270 579 1252Z" fill="#E7E1D6"/>
+    <path d="M391 1249 Q443 1260 495 1249 M589 1249 Q638 1260 685 1248" fill="none" stroke="#B8B8B0" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Body / overshirt -->
+  <g id="body" filter="url(#shadow)">
+    <path d="M375 563 Q420 526 486 520 L595 520 Q670 532 713 574 L750 986 Q670 1033 540 1034 Q410 1032 330 986Z"
+          fill="url(#shirt)" stroke="#254B59" stroke-width="20" stroke-linejoin="round"/>
+    <!-- Shirt side seams -->
+    <path d="M390 614 Q370 798 385 960 M690 615 Q710 798 695 960" fill="none" stroke="#A5E1D4" stroke-width="10" opacity=".42"/>
+    <!-- Inner t-shirt -->
+    <path d="M462 529 Q493 571 540 576 Q587 571 618 529 L644 1009 L436 1009Z"
+          fill="#F4EBDD" stroke="#254B59" stroke-width="13" stroke-linejoin="round"/>
+    <!-- Collar -->
+    <path d="M462 528 L510 593 L540 620 L570 593 L618 528" fill="none" stroke="#D9D0C1" stroke-width="15" stroke-linejoin="round"/>
+    <!-- Placket and buttons -->
+    <path d="M540 620 L540 1007" stroke="#D2C6B5" stroke-width="7"/>
+    <circle cx="540" cy="700" r="6" fill="#B6A58E"/>
+    <circle cx="540" cy="764" r="6" fill="#B6A58E"/>
+    <!-- Pocket -->
+    <path d="M631 674 L686 674 L686 746 Q658 763 631 746Z" fill="#328D87" stroke="#246C70" stroke-width="8"/>
+    <path d="M641 687 L676 687" stroke="#9ED8CC" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Left arm relaxed -->
+  <g id="left-arm">
+    <path d="M365 598 Q320 620 302 693 L272 866 Q265 903 291 916 Q320 926 334 894 L390 728 Q413 654 405 625Z"
+          fill="url(#shirt)" stroke="#254B59" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M292 891 Q272 914 286 949 Q300 976 326 959 Q348 943 337 910 L329 891Z"
+          fill="url(#skin)" stroke="#9D6D59" stroke-width="12"/>
+    <path d="M294 936 Q307 947 322 938" fill="none" stroke="#B97D63" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right arm raised toward ear -->
+  <g id="right-arm">
+    <path d="M704 594 Q752 615 773 679 L801 780 Q815 815 844 798 Q870 781 851 748 L820 640 Q800 573 744 558Z"
+          fill="url(#shirt)" stroke="#254B59" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M839 770 Q855 747 879 756 Q903 765 897 790 L881 841 Q872 866 848 855 Q824 845 831 819Z"
+          fill="url(#skin)" stroke="#9D6D59" stroke-width="12"/>
+    <path d="M856 786 Q878 768 892 787 M849 810 Q872 796 889 813" fill="none" stroke="#B97D63" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Neck -->
+  <path d="M474 438 L472 548 Q540 604 608 548 L606 438Z" fill="url(#skin)" stroke="#9D6D59" stroke-width="12"/>
+
+  <!-- Ears -->
+  <ellipse cx="374" cy="351" rx="48" ry="67" fill="url(#skin)" stroke="#9D6D59" stroke-width="12"/>
+  <ellipse cx="706" cy="351" rx="48" ry="67" fill="url(#skin)" stroke="#9D6D59" stroke-width="12"/>
+  <path d="M373 330 Q401 325 398 359 Q392 382 376 373 M707 330 Q679 325 682 359 Q688 382 704 373"
+        fill="none" stroke="#B97D63" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Face -->
+  <g id="head" filter="url(#shadow)">
+    <path d="M376 285 Q376 164 540 164 Q704 164 704 285 L690 409 Q675 506 540 531 Q405 506 390 409Z"
+          fill="url(#skin)" stroke="#9D6D59" stroke-width="15"/>
+    <!-- cheeks -->
+    <ellipse cx="437" cy="400" rx="30" ry="14" fill="#E88F86" opacity=".32"/>
+    <ellipse cx="643" cy="400" rx="30" ry="14" fill="#E88F86" opacity=".32"/>
+    <!-- eyebrows -->
+    <path d="M429 318 Q464 297 493 316 M587 316 Q616 297 651 318" fill="none" stroke="#49352F" stroke-width="15" stroke-linecap="round"/>
+    <!-- eyes looking slightly up -->
+    <ellipse cx="464" cy="354" rx="17" ry="24" fill="#FFFFFF"/>
+    <ellipse cx="616" cy="354" rx="17" ry="24" fill="#FFFFFF"/>
+    <circle cx="470" cy="357" r="9" fill="#354C68"/>
+    <circle cx="622" cy="357" r="9" fill="#354C68"/>
+    <circle cx="473" cy="350" r="4" fill="#FFFFFF"/>
+    <circle cx="625" cy="350" r="4" fill="#FFFFFF"/>
+    <!-- nose -->
+    <path d="M540 356 Q527 392 540 400 Q553 404 561 395" fill="none" stroke="#B97D63" stroke-width="9" stroke-linecap="round"/>
+    <!-- slightly open, puzzled smile -->
+    <path d="M500 443 Q540 466 580 443 Q574 483 540 483 Q506 483 500 443Z" fill="#713F43"/>
+    <path d="M514 449 Q540 458 566 449" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Hair -->
+  <g id="hair">
+    <path d="M371 306 Q347 222 404 171 Q437 120 501 143 Q549 103 601 137 Q681 133 710 213 Q728 258 704 315
+      Q683 277 658 261 Q625 280 593 254 Q551 282 512 250 Q471 282 435 257 Q405 276 371 306Z"
+      fill="#29354B" stroke="#202A3D" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M405 212 Q430 158 480 169 M521 154 Q558 132 590 161 M625 164 Q667 178 682 219"
+          fill="none" stroke="#66738A" stroke-width="12" stroke-linecap="round" opacity=".65"/>
+    <path d="M381 286 Q390 250 416 235" fill="none" stroke="#202A3D" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <!-- Raised hand near ear, foreground gesture -->
+  <g id="hand-near-ear">
+    <path d="M858 765 Q864 718 855 682 Q851 661 865 654 Q882 649 890 672 L899 711
+             Q908 675 923 678 Q940 682 933 705 L923 753 Q918 785 897 805Z"
+          fill="url(#skin)" stroke="#9D6D59" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M877 681 Q882 699 882 716 M910 696 Q907 715 900 731" fill="none" stroke="#B97D63" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small sound-wave cue beside raised ear -->
+  <g id="sound-cue" fill="none" stroke="#E5B45F" stroke-width="12" stroke-linecap="round">
+    <path d="M804 306 Q850 350 804 394"/>
+    <path d="M846 274 Q914 350 846 426" opacity=".7"/>
+  </g>
+  <g id="sparkle" fill="#E5B45F">
+    <path d="M840 215 l10 25 25 10 -25 10 -10 25 -10 -25 -25 -10 25 -10z"/>
+  </g>
+</svg>
