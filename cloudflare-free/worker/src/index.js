@@ -521,8 +521,10 @@ async function handleRender(request, env, origin) {
   // `overwrite` hanya bermakna bersama `html` dan harus boolean sungguhan. Komposisi
   // "contoh" dipakai sebagai templat/default, jadi tidak pernah boleh ditimpa.
   const overwrite = body.overwrite === true;
-  if (body.overwrite !== undefined && (typeof body.overwrite !== "boolean" || (overwrite && !hasHtml))) {
-    return json({ error: "invalid_overwrite" }, 400);
+  if (body.overwrite !== undefined) {
+    if (typeof body.overwrite !== "boolean" || (overwrite && !hasHtml)) {
+      return json({ error: "invalid_overwrite" }, 400);
+    }
   }
   if (overwrite && composition === DEFAULT_COMPOSITION) {
     return json({ error: "composition_protected", composition }, 403);
