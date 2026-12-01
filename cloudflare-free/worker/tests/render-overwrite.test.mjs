@@ -52,7 +52,9 @@ function installGithub({ existing = [], putStatusOverride } = {}) {
     if (sub.startsWith("/contents/")) {
       const path = decodeURIComponent(sub.slice("/contents/".length));
       if (method === "GET") {
-        return files.has(path) ? json({ sha: files.get(path) }) : json({ message: "Not Found" }, 404);
+        return files.has(path)
+          ? json({ sha: files.get(path) })
+          : json({ message: "Not Found" }, 404);
       }
       if (method === "PUT") {
         if (putStatusOverride) return json({ message: "override" }, putStatusOverride);
@@ -114,6 +116,7 @@ function render(payload, env = makeEnv()) {
 
 const indexPath = (name) => `${ROOT}/${name}/index.html`;
 const putsOf = (calls) => calls.filter((c) => c.method === "PUT");
+const dispatchesOf = (calls) => calls.filter((c) => c.sub === "/dispatches");
 const lockKeys = (env) => [...env.VIDEOS.objects.keys()].filter((k) => k.endsWith(".lock.json"));
 
 test("tanpa overwrite komposisi yang sudah ada tetap ditolak 409 dan tidak ada dispatch", async () => {
@@ -122,7 +125,7 @@ test("tanpa overwrite komposisi yang sudah ada tetap ditolak 409 dan tidak ada d
   const res = await render({ id: "r1", composition: "promo", html: "<p>baru</p>" }, env);
   assert.equal(res.status, 409);
   assert.deepEqual(await res.json(), { error: "composition_already_exists", composition: "promo" });
-  assert.equal(calls.some((c) => c.sub === "/dispatches"), false);
+  assert.equal(dispatchesOf(calls).length, 0);
   assert.deepEqual(lockKeys(env), []);
 });
 
@@ -143,7 +146,7 @@ test("overwrite true menimpa komposisi yang sudah ada: sha lama dikirim, render 
   assert.equal(put.sub, `/contents/${indexPath("promo")}`);
   assert.equal(put.body.sha, OLD_SHA);
 
-  const dispatch = calls.find((c) => c.sub === "/dispatches");
+  const [dispatch] = dispatchesOf(calls);
   assert.equal(dispatch.body.client_payload.composition, "promo");
   assert.equal(dispatch.body.client_payload.sha, NEW_COMMIT);
 });
@@ -159,7 +162,10 @@ test("overwrite true pada komposisi baru tetap membuatnya tanpa sha", async () =
 test("overwrite true pada komposisi contoh ditolak 403 tanpa menyentuh GitHub atau R2", async () => {
   const calls = installGithub({ existing: [indexPath("contoh")] });
   const env = makeEnv();
-  const res = await render({ id: "r4", composition: "contoh", html: "<p>x</p>", overwrite: true }, env);
+  const res = await render(
+    { id: "r4", composition: "contoh", html: "<p>x</p>", overwrite: true },
+    env,
+  );
   assert.equal(res.status, 403);
   assert.deepEqual(await res.json(), { error: "composition_protected", composition: "contoh" });
   assert.equal(calls.length, 0);
@@ -196,7 +202,7 @@ test("409 composition_changed bila sha berubah di antara baca dan tulis, lock di
   );
   assert.equal(res.status, 409);
   assert.deepEqual(await res.json(), { error: "composition_changed", composition: "promo" });
-  assert.equal(calls.some((c) => c.sub === "/dispatches"), false);
+  assert.equal(dispatchesOf(calls).length, 0);
   assert.deepEqual(lockKeys(env), []);
 });
 
