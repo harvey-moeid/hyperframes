@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" width="1000" height="1200">
+<title>MEMORIGEMA — Karakter Istri Modular</title>
+<desc>Karakter kartun 2D modern. Bagian tubuh dan ekspresi dipisahkan untuk animasi.</desc>
+<defs>
+ <linearGradient id="skinW" x2="0" y2="1"><stop stop-color="#F8D1B1"/><stop offset="1" stop-color="#DFA07F"/></linearGradient>
+ <linearGradient id="dress" x2="0" y2="1"><stop stop-color="#B88BE0"/><stop offset="1" stop-color="#7652A8"/></linearGradient>
+ <linearGradient id="hairW" x2="0" y2="1"><stop stop-color="#3A2735"/><stop offset="1" stop-color="#211923"/></linearGradient>
+</defs>
+<g id="leg-left"><path d="M390 820 L380 1040 L470 1040 L485 830Z" fill="#353047"/><path d="M380 1025 Q360 1070 360 1095 Q365 1115 395 1115 L475 1115 Q495 1100 475 1075 L455 1030Z" fill="#F2EAE7"/></g>
+<g id="leg-right"><path d="M515 830 L530 1040 L620 1040 L600 820Z" fill="#353047"/><path d="M530 1030 Q510 1070 520 1095 Q525 1115 555 1115 L635 1115 Q655 1100 635 1075 L605 1030Z" fill="#F2EAE7"/></g>
+<g id="torso"><path d="M385 455 Q500 410 615 455 L680 820 Q590 870 500 865 Q410 870 320 820Z" fill="url(#dress)" stroke="#65418E" stroke-width="8"/><path d="M445 445 Q500 500 555 445" fill="none" stroke="#E9D9F7" stroke-width="10"/><path d="M355 690 Q500 735 645 690" fill="none" stroke="#D6B7F1" stroke-width="7" opacity=".5"/><path d="M470 510 L530 510 L550 825 L450 825Z" fill="#A87BCF" opacity=".28"/></g>
+<g id="arm-left" transform="translate(375 480)"><path d="M0 0 Q-60 15 -82 95 L-110 195 Q-112 225 -82 235 Q-52 240 -40 205 L5 90Z" fill="url(#dress)" stroke="#65418E" stroke-width="8"/><g id="forearm-left" transform="translate(-83 218)"><path d="M0 0 Q-22 55 -15 110 L0 150 Q18 165 38 145 L43 120 Q24 70 38 18Z" fill="url(#skinW)" stroke="#B67E68" stroke-width="6"/><g id="hand-left" transform="translate(2 138)"><path d="M-5 0 Q-20 12 -15 38 Q-8 58 8 52 Q20 45 13 20 Q10 -3 -5 0Z" fill="url(#skinW)" stroke="#B67E68" stroke-width="5"/></g></g></g>
+<g id="arm-right" transform="translate(625 480)"><path d="M0 0 Q60 15 82 95 L110 195 Q112 225 82 235 Q52 240 40 205 L-5 90Z" fill="url(#dress)" stroke="#65418E" stroke-width="8"/><g id="forearm-right" transform="translate(83 218)"><path d="M0 0 Q22 55 15 110 L0 150 Q-18 165 -38 145 L-43 120 Q-24 70 -38 18Z" fill="url(#skinW)" stroke="#B67E68" stroke-width="6"/><g id="hand-right" transform="translate(-2 138)"><path d="M5 0 Q20 12 15 38 Q8 58 -8 52 Q-20 45 -13 20 Q-10 -3 5 0Z" fill="url(#skinW)" stroke="#B67E68" stroke-width="5"/></g></g></g>
+<g id="neck"><path d="M445 390 L445 470 Q500 510 555 470 L555 390Z" fill="url(#skinW)" stroke="#B67E68" stroke-width="6"/></g>
+<g id="head">
+ <path d="M340 235 Q345 95 500 92 Q655 95 660 235 L646 335 Q630 440 500 455 Q370 440 354 335Z" fill="url(#skinW)" stroke="#B67E68" stroke-width="8"/>
+ <g id="ears"><ellipse cx="340" cy="285" rx="31" ry="48" fill="#EAB493" stroke="#B67E68" stroke-width="6"/><ellipse cx="660" cy="285" rx="31" ry="48" fill="#EAB493" stroke="#B67E68" stroke-width="6"/></g>
+ <g id="hair"><path d="M338 275 Q290 130 382 80 Q445 25 525 62 Q630 50 668 155 Q700 250 660 410 Q635 390 620 300 L610 180 Q520 230 435 180 Q380 220 360 330 L355 410 Q315 365 338 275Z" fill="url(#hairW)" stroke="#211923" stroke-width="8"/><path d="M390 110 Q455 45 520 82" fill="none" stroke="#765568" stroke-width="12" stroke-linecap="round" opacity=".5"/></g>
+ <g id="eyebrows"><path d="M390 250 Q430 228 466 250" fill="none" stroke="#3B2936" stroke-width="12" stroke-linecap="round"/><path d="M535 250 Q570 228 610 250" fill="none" stroke="#3B2936" stroke-width="12" stroke-linecap="round"/></g>
+ <g id="eyes"><ellipse cx="432" cy="286" rx="24" ry="30" fill="#FFFDF8"/><ellipse cx="568" cy="286" rx="24" ry="30" fill="#FFFDF8"/><circle cx="436" cy="291" r="12" fill="#4A5964"/><circle cx="572" cy="291" r="12" fill="#4A5964"/><circle cx="440" cy="286" r="5" fill="#FFF"/><circle cx="576" cy="286" r="5" fill="#FFF"/></g>
+ <g id="nose"><path d="M493 292 Q482 335 500 342 Q518 340 508 331" fill="none" stroke="#C1846B" stroke-width="7" stroke-linecap="round"/></g>
+ <g id="mouth"><path d="M458 382 Q500 397 542 382" fill="none" stroke="#A34F60" stroke-width="9" stroke-linecap="round"/></g>
+ <g id="cheeks"><ellipse cx="390" cy="345" rx="27" ry="13" fill="#EC8B94" opacity=".3"/><ellipse cx="610" cy="345" rx="27" ry="13" fill="#EC8B94" opacity=".3"/></g>
+ <g id="earrings"><circle cx="337" cy="335" r="9" fill="#F1C66E"/><circle cx="663" cy="335" r="9" fill="#F1C66E"/></g>
+</g>
+<g id="rig-guides" opacity="0"><circle cx="375" cy="480" r="8"/><circle cx="625" cy="480" r="8"/></g>
+</svg>
