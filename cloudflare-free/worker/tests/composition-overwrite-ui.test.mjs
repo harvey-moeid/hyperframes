@@ -8,7 +8,11 @@ import { htmlPage } from "../src/page.js";
  * Modul klien dijalankan di sandbox `vm` dengan DOM tiruan minimal dan stub untuk bagian klien lain
  * (confirmBox, submitRender, describeError), jadi alur kotak centang "Timpa komposisi" teruji tanpa browser.
  */
-function makeSandbox({ confirm = true, submitResult = { ok: true, id: "r1" }, withDom = true } = {}) {
+function makeSandbox({
+  confirm = true,
+  submitResult = { ok: true, id: "r1" },
+  withDom = true,
+} = {}) {
   const log = { confirms: [], submits: [] };
   const created = [];
   const makeEl = (tag) => {
@@ -131,7 +135,8 @@ test("dicentang: konfirmasi, lalu kirim overwrite true tanpa mengubah payload as
 test("dicentang lalu dibatalkan di dialog: tidak ada permintaan dan kotak tetap dicentang", async () => {
   const { ctx, log } = makeSandbox({ confirm: false });
   checkbox(ctx).checked = true;
-  const r = await ctx.submitRender({ quality: "draft", composition: "promo", html: "<p>x</p>" }, "draft");
+  const payload = { quality: "draft", composition: "promo", html: "<p>x</p>" };
+  const r = await ctx.submitRender(payload, "draft");
   assert.equal(r.ok, false);
   assert.match(r.msg, /Dibatalkan/);
   assert.equal(log.submits.length, 0);
@@ -141,7 +146,8 @@ test("dicentang lalu dibatalkan di dialog: tidak ada permintaan dan kotak tetap 
 test("gagal dikirim: kotak tetap dicentang supaya bisa dicoba lagi", async () => {
   const { ctx, log } = makeSandbox({ submitResult: { ok: false, msg: "gagal" } });
   checkbox(ctx).checked = true;
-  const r = await ctx.submitRender({ quality: "draft", composition: "promo", html: "<p>x</p>" }, "draft");
+  const payload = { quality: "draft", composition: "promo", html: "<p>x</p>" };
+  const r = await ctx.submitRender(payload, "draft");
   assert.equal(r.ok, false);
   assert.equal(log.submits.length, 1);
   assert.equal(log.submits[0].payload.overwrite, true);
@@ -151,7 +157,8 @@ test("gagal dikirim: kotak tetap dicentang supaya bisa dicoba lagi", async () =>
 test("komposisi contoh ditolak di klien tanpa dialog dan tanpa permintaan", async () => {
   const { ctx, log } = makeSandbox();
   checkbox(ctx).checked = true;
-  const r = await ctx.submitRender({ quality: "draft", composition: "contoh", html: "<p>x</p>" }, "draft");
+  const payload = { quality: "draft", composition: "contoh", html: "<p>x</p>" };
+  const r = await ctx.submitRender(payload, "draft");
   assert.equal(r.ok, false);
   assert.match(r.msg, /dilindungi/);
   assert.equal(log.confirms.length, 0);
@@ -188,7 +195,9 @@ test("describeError menerjemahkan kode galat baru dan meneruskan kode lain ke ve
 
 test("halaman rakitan memuat modul, memanggil init sebelum initCreate, dan skripnya valid", async () => {
   const html = await htmlPage().text();
-  const scripts = [...html.matchAll(/<script nonce="[^"]+">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  const scripts = [...html.matchAll(/<script nonce="[^"]+">([\s\S]*?)<\/script>/g)].map(
+    (m) => m[1],
+  );
   const client = scripts.find((s) => s.includes("initCompositionOverwrite"));
   assert.ok(client, "skrip klien tidak ditemukan");
   assert.ok(client.includes("function submitWithOverwrite"));
