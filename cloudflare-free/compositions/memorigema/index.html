@@ -1,59 +1,205 @@
-<!doctype html>
 <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echoic Memory - Byga.AI</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background-color: #000; overflow: hidden; font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        #composition { position: relative; width: 1080px; height: 1920px; background-color: #1a1a2e; overflow: hidden; transform-origin: center center; }
+        .clip { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; visibility: hidden; }
+        .character-img { position: absolute; bottom: 320px; width: 700px; height: auto; object-fit: contain; z-index: 10; }
+        .wife { left: 50%; transform: translateX(-50%); }
+        .husband { left: 50%; transform: translateX(-50%); }
+        .text-overlay { position: absolute; top: 150px; width: 80%; text-align: center; color: #ffffff; font-size: 64px; font-weight: 800; line-height: 1.2; text-shadow: 0 4px 12px rgba(0,0,0,0.5); z-index: 20; opacity: 0; }
+        .sub-text { font-size: 48px; font-weight: 600; color: #ffd166; margin-top: 20px; }
+        .hah-text { font-size: 160px; font-weight: 900; color: #ef476f; text-shadow: 0 8px 24px rgba(0,0,0,0.8); position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); z-index: 30; opacity: 0; }
+        .visual-metaphor { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; z-index: 15; opacity: 0; }
+        .cta-box { position: absolute; bottom: 320px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 2px solid #ffd166; border-radius: 24px; padding: 30px 50px; text-align: center; color: #fff; font-size: 40px; font-weight: 600; z-index: 40; opacity: 0; }
+    </style>
+</head>
+<body>
+<div id="composition" data-composition-id="byga-echoic-memory" data-width="1080" data-height="1920">
+    <audio id="main-audio" src="assets/omnivoice-930002c0.wav" data-start="0" data-duration="98.04" data-track-index="0"></audio>
 
-<!DOCTYPE html>
+    <!-- SCENE 1 -->
+    <div id="scene1" class="clip" data-start="0" data-duration="5" data-track-index="1">
+        <img src="assets/suami.svg" class="character-img husband" id="char-husband-1">
+        <img src="assets/istri.svg" class="character-img wife" id="char-wife-1" style="transform: translateX(-50%) scale(0.9); left: 30%; bottom: 350px; opacity: 0.8;">
+        <div class="text-overlay" id="text-hook">Coba jujur,<br>pernah nggak istrimu nanya?</div>
+    </div>
 
-<html lang="id"><head><meta charset="utf-8"/><meta content="width=1080, height=1920, initial-scale=1" name="viewport"/><title>Memori Gema — Echoic Memory</title><style>
-:root{
-  --ink:#f7f3eb;--muted:#b7c4d5;--bg:#081322;--teal:#56d6c5;
-  --coral:#f18b7d;--gold:#f4c96b;--violet:#a9a0ff;
-}
-*{box-sizing:border-box}
-html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:
- radial-gradient(ellipse at 50% 38%,rgba(30,78,91,.38),transparent 42%),
- linear-gradient(155deg,#0b192a 0%,#07111f 55%,#10182b 100%)}
-.scene{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;padding:0 112px;background:
- radial-gradient(ellipse at 50% 38%,rgba(39,103,113,.16),transparent 50%),
- linear-gradient(160deg,rgba(12,28,45,.97),rgba(6,14,27,.99))}
-.scene:nth-of-type(3n){background:radial-gradient(ellipse at 50% 36%,rgba(89,56,78,.20),transparent 48%),linear-gradient(160deg,#101b2e,#091322)}
-.scene-glow{position:absolute;border-radius:50%;filter:blur(5px);pointer-events:none}
-.glow-a{width:620px;height:620px;left:-280px;top:560px;background:radial-gradient(circle,rgba(86,214,197,.15),transparent 70%)}
-.glow-b{width:560px;height:560px;right:-260px;top:980px;background:radial-gradient(circle,rgba(241,139,125,.14),transparent 70%)}
-.scene-grid{position:absolute;inset:0;opacity:.10;background-image:linear-gradient(rgba(171,207,220,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(171,207,220,.15) 1px,transparent 1px);background-size:90px 90px;mask-image:linear-gradient(to bottom,transparent 5%,black 38%,transparent 94%)}
-.copy{position:absolute;z-index:5;left:112px;right:112px;top:205px;text-align:center}
-.eyebrow{display:inline-flex;align-items:center;gap:14px;padding:12px 22px;border:1px solid rgba(86,214,197,.35);border-radius:999px;color:var(--teal);font-size:26px;font-weight:700;letter-spacing:4px;text-transform:uppercase;background:rgba(11,33,46,.72)}
-.eyebrow-dot{width:12px;height:12px;border-radius:50%;background:var(--coral);box-shadow:0 0 22px rgba(241,139,125,.7)}
-.headline{font-size:76px;line-height:1.06;letter-spacing:-2.2px;font-weight:800;margin:38px auto 22px;max-width:860px;text-wrap:balance;text-shadow:0 8px 35px rgba(0,0,0,.28)}
-.subline{font-size:42px;line-height:1.24;font-weight:500;color:#d5e0e8;margin:0 auto;max-width:850px;text-wrap:balance}
-.visual-card{position:absolute;z-index:4;top:790px;left:50%;transform:translateX(-50%);width:650px;min-height:300px;border-radius:36px;border:1px solid rgba(146,209,216,.28);background:linear-gradient(145deg,rgba(18,43,59,.94),rgba(13,25,43,.94));box-shadow:0 30px 90px rgba(0,0,0,.30),inset 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 36px 28px;text-align:center}
-.visual-symbol{font-size:94px;line-height:1;font-weight:900;letter-spacing:-4px;color:var(--gold);text-shadow:0 0 40px rgba(244,201,107,.24)}
-.visual-label{font-size:31px;letter-spacing:4px;font-weight:800;color:var(--teal);margin-top:22px}
-.visual-note{font-size:32px;line-height:1.2;color:#dce5ec;margin-top:14px}
-.visual-wave{display:flex;align-items:center;gap:9px;height:34px;margin-top:22px}
-.visual-wave i{display:block;width:7px;border-radius:9px;background:linear-gradient(var(--teal),var(--violet));height:12px;opacity:.85}
-.visual-wave i:nth-child(2),.visual-wave i:nth-child(6){height:23px}
-.visual-wave i:nth-child(3),.visual-wave i:nth-child(5){height:32px}
-.visual-wave i:nth-child(4){height:18px}
-.characters{position:absolute;z-index:3;left:70px;right:70px;bottom:132px;height:760px;display:flex;align-items:flex-end;justify-content:center;gap:8px;pointer-events:none}
-.character{height:760px;width:488px;max-width:52%;filter:drop-shadow(0 28px 28px rgba(0,0,0,.34));transform-origin:50% 100%;display:flex;align-items:flex-end;justify-content:center}
-.character-art{width:100%;height:100%;overflow:visible}
-.character-art g{transform-box:fill-box;transform-origin:center center}
-.character.man{margin-right:-30px}
-.character.woman{margin-left:-30px}
-.scene-index{position:absolute;z-index:8;left:112px;bottom:72px;font-size:24px;font-weight:700;letter-spacing:3px;color:rgba(207,224,235,.6)}
-.scene-index span{color:rgba(207,224,235,.28)}
-.bottom-rule{position:absolute;z-index:8;left:112px;right:112px;bottom:48px;height:4px;border-radius:8px;background:rgba(220,238,243,.12);overflow:hidden}
-.bottom-rule span{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--teal),var(--coral))}
-@media (max-height:1920px){html,body,#root,.scene{height:1920px}}
-</style><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script></head><body><div data-composition-id="memorigema" data-duration="97.98" data-height="1920" data-start="0" data-width="1080" id="root"><svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="main-character-symbol" viewbox="0 0 1080 1350"><title id="scene-01-man-title">Human Character — Echoic Memory Video</title><desc id="scene-01-man-desc">A friendly young adult man in a casual teal overshirt, cream t-shirt and dark trousers, with expressive features and one hand raised near his ear as if asking someone to repeat a sound.</desc><defs><lineargradient id="scene-01-man-skin" x1="0" x2="0.9" y1="0" y2="1"><stop offset="0" stop-color="#F8D0AE"></stop><stop offset="1" stop-color="#DFA47F"></stop></lineargradient><lineargradient id="scene-01-man-shirt" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#55B9AE"></stop><stop offset="1" stop-color="#267D7C"></stop></lineargradient><lineargradient id="scene-01-man-pants" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#34496B"></stop><stop offset="1" stop-color="#202F4C"></stop></lineargradient><filter height="170%" id="scene-01-man-shadow" width="160%" x="-30%" y="-30%"><fegaussianblur in="SourceAlpha" stddeviation="18"></fegaussianblur><feoffset dy="20"></feoffset><fecomponenttransfer><fefunca slope=".18" type="linear"></fefunca></fecomponenttransfer><femerge><femergenode></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter></defs><ellipse cx="540" cy="1264" fill="#253D5E" opacity=".12" rx="255" ry="38"></ellipse><g id="scene-01-man-legs" stroke="#253A58" stroke-linejoin="round" stroke-width="18"><path d="M425 1002 L405 1202 Q403 1227 428 1233 L484 1233 Q508 1229 502 1204 L512 1010Z" fill="url(#scene-01-man-pants)"></path><path d="M568 1008 L578 1204 Q572 1230 598 1234 L654 1231 Q678 1225 666 1201 L649 1000Z" fill="url(#scene-01-man-pants)"></path><path d="M401 1208 Q447 1194 495 1212 L499 1252 Q474 1271 384 1258 Q369 1242 401 1208Z" fill="#E7E1D6"></path><path d="M582 1208 Q625 1194 670 1207 Q701 1238 680 1257 Q598 1270 579 1252Z" fill="#E7E1D6"></path><path d="M391 1249 Q443 1260 495 1249 M589 1249 Q638 1260 685 1248" fill="none" stroke="#B8B8B0" stroke-linecap="round" stroke-width="8"></path></g><g filter="url(#scene-01-man-shadow)" id="scene-01-man-body"><path d="M375 563 Q420 526 486 520 L595 520 Q670 532 713 574 L750 986 Q670 1033 540 1034 Q410 1032 330 986Z" fill="url(#scene-01-man-shirt)" stroke="#254B59" stroke-linejoin="round" stroke-width="20"></path><path d="M390 614 Q370 798 385 960 M690 615 Q710 798 695 960" fill="none" opacity=".42" stroke="#A5E1D4" stroke-width="10"></path><path d="M462 529 Q493 571 540 576 Q587 571 618 529 L644 1009 L436 1009Z" fill="#F4EBDD" stroke="#254B59" stroke-linejoin="round" stroke-width="13"></path><path d="M462 528 L510 593 L540 620 L570 593 L618 528" fill="none" stroke="#D9D0C1" stroke-linejoin="round" stroke-width="15"></path><path d="M540 620 L540 1007" stroke="#D2C6B5" stroke-width="7"></path><circle cx="540" cy="700" fill="#B6A58E" r="6"></circle><circle cx="540" cy="764" fill="#B6A58E" r="6"></circle><path d="M631 674 L686 674 L686 746 Q658 763 631 746Z" fill="#328D87" stroke="#246C70" stroke-width="8"></path><path d="M641 687 L676 687" stroke="#9ED8CC" stroke-linecap="round" stroke-width="7"></path></g><g id="scene-01-man-left-arm"><path d="M365 598 Q320 620 302 693 L272 866 Q265 903 291 916 Q320 926 334 894 L390 728 Q413 654 405 625Z" fill="url(#scene-01-man-shirt)" stroke="#254B59" stroke-linejoin="round" stroke-width="18"></path><path d="M292 891 Q272 914 286 949 Q300 976 326 959 Q348 943 337 910 L329 891Z" fill="url(#scene-01-man-skin)" stroke="#9D6D59" stroke-width="12"></path><path d="M294 936 Q307 947 322 938" fill="none" stroke="#B97D63" stroke-linecap="round" stroke-width="7"></path></g><g id="scene-01-man-right-arm"><path d="M704 594 Q752 615 773 679 L801 780 Q815 815 844 798 Q870 781 851 748 L820 640 Q800 573 744 558Z" fill="url(#scene-01-man-shirt)" stroke="#254B59" stroke-linejoin="round" stroke-width="18"></path><path d="M839 770 Q855 747 879 756 Q903 765 897 790 L881 841 Q872 866 848 855 Q824 845 831 819Z" fill="url(#scene-01-man-skin)" stroke="#9D6D59" stroke-width="12"></path><path d="M856 786 Q878 768 892 787 M849 810 Q872 796 889 813" fill="none" stroke="#B97D63" stroke-linecap="round" stroke-width="7"></path></g><path d="M474 438 L472 548 Q540 604 608 548 L606 438Z" fill="url(#scene-01-man-skin)" stroke="#9D6D59" stroke-width="12"></path><ellipse cx="374" cy="351" fill="url(#scene-01-man-skin)" rx="48" ry="67" stroke="#9D6D59" stroke-width="12"></ellipse><ellipse cx="706" cy="351" fill="url(#scene-01-man-skin)" rx="48" ry="67" stroke="#9D6D59" stroke-width="12"></ellipse><path d="M373 330 Q401 325 398 359 Q392 382 376 373 M707 330 Q679 325 682 359 Q688 382 704 373" fill="none" stroke="#B97D63" stroke-linecap="round" stroke-width="10"></path><g filter="url(#scene-01-man-shadow)" id="scene-01-man-head"><path d="M376 285 Q376 164 540 164 Q704 164 704 285 L690 409 Q675 506 540 531 Q405 506 390 409Z" fill="url(#scene-01-man-skin)" stroke="#9D6D59" stroke-width="15"></path><ellipse cx="437" cy="400" fill="#E88F86" opacity=".32" rx="30" ry="14"></ellipse><ellipse cx="643" cy="400" fill="#E88F86" opacity=".32" rx="30" ry="14"></ellipse><path d="M429 318 Q464 297 493 316 M587 316 Q616 297 651 318" fill="none" stroke="#49352F" stroke-linecap="round" stroke-width="15"></path><ellipse cx="464" cy="354" fill="#FFFFFF" rx="17" ry="24"></ellipse><ellipse cx="616" cy="354" fill="#FFFFFF" rx="17" ry="24"></ellipse><circle cx="470" cy="357" fill="#354C68" r="9"></circle><circle cx="622" cy="357" fill="#354C68" r="9"></circle><circle cx="473" cy="350" fill="#FFFFFF" r="4"></circle><circle cx="625" cy="350" fill="#FFFFFF" r="4"></circle><path d="M540 356 Q527 392 540 400 Q553 404 561 395" fill="none" stroke="#B97D63" stroke-linecap="round" stroke-width="9"></path><path d="M500 443 Q540 466 580 443 Q574 483 540 483 Q506 483 500 443Z" fill="#713F43"></path><path d="M514 449 Q540 458 566 449" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="8"></path></g><g id="scene-01-man-hair"><path d="M371 306 Q347 222 404 171 Q437 120 501 143 Q549 103 601 137 Q681 133 710 213 Q728 258 704 315
-      Q683 277 658 261 Q625 280 593 254 Q551 282 512 250 Q471 282 435 257 Q405 276 371 306Z" fill="#29354B" stroke="#202A3D" stroke-linejoin="round" stroke-width="16"></path><path d="M405 212 Q430 158 480 169 M521 154 Q558 132 590 161 M625 164 Q667 178 682 219" fill="none" opacity=".65" stroke="#66738A" stroke-linecap="round" stroke-width="12"></path><path d="M381 286 Q390 250 416 235" fill="none" stroke="#202A3D" stroke-linecap="round" stroke-width="18"></path></g><g id="scene-01-man-hand-near-ear"><path d="M858 765 Q864 718 855 682 Q851 661 865 654 Q882 649 890 672 L899 711
-             Q908 675 923 678 Q940 682 933 705 L923 753 Q918 785 897 805Z" fill="url(#scene-01-man-skin)" stroke="#9D6D59" stroke-linejoin="round" stroke-width="11"></path><path d="M877 681 Q882 699 882 716 M910 696 Q907 715 900 731" fill="none" stroke="#B97D63" stroke-linecap="round" stroke-width="7"></path></g><g fill="none" id="scene-01-man-sound-cue" stroke="#E5B45F" stroke-linecap="round" stroke-width="12"><path d="M804 306 Q850 350 804 394"></path><path d="M846 274 Q914 350 846 426" opacity=".7"></path></g><g fill="#E5B45F" id="scene-01-man-sparkle"><path d="M840 215 l10 25 25 10 -25 10 -10 25 -10 -25 -25 -10 25 -10z"></path></g></symbol><symbol id="wife-character-symbol" viewbox="0 0 1080 1350"><title id="scene-01-wife-title">Human Character — Wife, Echoic Memory Video</title><desc id="scene-01-wife-desc">A friendly young adult woman, designed in the same clean dimensional vector illustration style as the husband character. She wears a warm coral cardigan, cream blouse and deep plum trousers, with shoulder-length dark brown hair and an expressive questioning gesture.</desc><defs><lineargradient id="scene-01-wife-skin-wife" x1="0" x2=".9" y1="0" y2="1"><stop offset="0" stop-color="#F8D0AE"></stop><stop offset="1" stop-color="#DFA47F"></stop></lineargradient><lineargradient id="scene-01-wife-cardigan" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F29A83"></stop><stop offset="1" stop-color="#C96D69"></stop></lineargradient><lineargradient id="scene-01-wife-trousers" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#66516F"></stop><stop offset="1" stop-color="#40344F"></stop></lineargradient><filter height="170%" id="scene-01-wife-soft-shadow" width="160%" x="-30%" y="-30%"><fegaussianblur in="SourceAlpha" stddeviation="18"></fegaussianblur><feoffset dy="20"></feoffset><fecomponenttransfer><fefunca slope=".18" type="linear"></fefunca></fecomponenttransfer><femerge><femergenode></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter></defs><ellipse cx="540" cy="1264" fill="#253D5E" opacity=".12" rx="255" ry="38"></ellipse><g id="scene-01-wife-legs-wife" stroke="#40344F" stroke-linejoin="round" stroke-width="18"><path d="M420 1001 L407 1205 Q405 1230 431 1235 L489 1233 Q511 1228 503 1203 L513 1008Z" fill="url(#scene-01-wife-trousers)"></path><path d="M567 1007 L578 1204 Q574 1230 599 1235 L657 1232 Q680 1226 668 1202 L648 1000Z" fill="url(#scene-01-wife-trousers)"></path><path d="M402 1208 Q449 1197 496 1212 L500 1252 Q474 1271 385 1258 Q370 1242 402 1208Z" fill="#F0E7DC"></path><path d="M582 1208 Q626 1196 671 1208 Q701 1238 680 1257 Q599 1270 579 1252Z" fill="#F0E7DC"></path><path d="M391 1249 Q443 1260 495 1249 M589 1249 Q638 1260 685 1248" fill="none" stroke="#C8BDB2" stroke-linecap="round" stroke-width="8"></path></g><g filter="url(#scene-01-wife-soft-shadow)" id="scene-01-wife-body-wife"><path d="M375 563 Q420 526 486 520 L595 520 Q670 532 713 574 L750 986 Q670 1033 540 1034 Q410 1032 330 986Z" fill="url(#scene-01-wife-cardigan)" stroke="#8F514F" stroke-linejoin="round" stroke-width="20"></path><path d="M390 614 Q370 798 385 960 M690 615 Q710 798 695 960" fill="none" opacity=".38" stroke="#FFD0B9" stroke-width="10"></path><path d="M462 529 Q493 571 540 576 Q587 571 618 529 L644 1009 L436 1009Z" fill="#F6EDE1" stroke="#8F514F" stroke-linejoin="round" stroke-width="13"></path><path d="M462 528 L510 593 L540 620 L570 593 L618 528" fill="none" stroke="#D8CBBE" stroke-linejoin="round" stroke-width="15"></path><path d="M540 620 L540 1007" stroke="#D8CBBE" stroke-width="7"></path><circle cx="540" cy="700" fill="#B6A58E" r="6"></circle><circle cx="540" cy="764" fill="#B6A58E" r="6"></circle><path d="M631 674 L686 674 L686 746 Q658 763 631 746Z" fill="#D77B70" stroke="#A85E5B" stroke-width="8"></path><path d="M641 687 L676 687" stroke="#FFD0B9" stroke-linecap="round" stroke-width="7"></path></g><g id="scene-01-wife-left-arm-wife"><path d="M365 598 Q320 620 302 693 L272 866 Q265 903 291 916 Q320 926 334 894 L390 728 Q413 654 405 625Z" fill="url(#scene-01-wife-cardigan)" stroke="#8F514F" stroke-linejoin="round" stroke-width="18"></path><path d="M292 891 Q272 914 286 949 Q300 976 326 959 Q348 943 337 910 L329 891Z" fill="url(#scene-01-wife-skin-wife)" stroke="#9D6D59" stroke-width="12"></path><path d="M294 936 Q307 947 322 938" fill="none" stroke="#B97D63" stroke-linecap="round" stroke-width="7"></path></g><g id="scene-01-wife-right-arm-wife"><path d="M704 594 Q752 615 773 679 L801 780 Q815 815 844 798 Q870 781 851 748 L820 640 Q800 573 744 558Z" fill="url(#scene-01-wife-cardigan)" stroke="#8F514F" stroke-linejoin="round" stroke-width="18"></path><path d="M839 770 Q855 747 879 756 Q903 765 897 790 L881 841 Q872 866 848 855 Q824 845 831 819Z" fill="url(#scene-01-wife-skin-wife)" stroke="#9D6D59" stroke-width="12"></path><path d="M856 786 Q878 768 892 787 M849 810 Q872 796 889 813" fill="none" stroke="#B97D63" stroke-linecap="round" stroke-width="7"></path></g><path d="M474 438 L472 548 Q540 604 608 548 L606 438Z" fill="url(#scene-01-wife-skin-wife)" stroke="#9D6D59" stroke-width="12"></path><g id="scene-01-wife-hair-back-wife"><path d="M350 300 Q336 167 438 128 Q541 79 646 131 Q754 186 727 353
-             L744 566 Q701 623 650 580 L635 463 L420 463 L390 580 Q337 606 304 555 L333 384Z" fill="#49342F" stroke="#342724" stroke-linejoin="round" stroke-width="17"></path><path d="M363 390 Q351 475 365 535 M703 382 Q723 473 702 535" fill="none" opacity=".65" stroke="#76534A" stroke-linecap="round" stroke-width="13"></path></g><ellipse cx="374" cy="351" fill="url(#scene-01-wife-skin-wife)" rx="48" ry="67" stroke="#9D6D59" stroke-width="12"></ellipse><ellipse cx="706" cy="351" fill="url(#scene-01-wife-skin-wife)" rx="48" ry="67" stroke="#9D6D59" stroke-width="12"></ellipse><path d="M373 330 Q401 325 398 359 Q392 382 376 373 M707 330 Q679 325 682 359 Q688 382 704 373" fill="none" stroke="#B97D63" stroke-linecap="round" stroke-width="10"></path><g filter="url(#scene-01-wife-soft-shadow)" id="scene-01-wife-head-wife"><path d="M376 285 Q376 164 540 164 Q704 164 704 285 L690 409 Q675 506 540 531 Q405 506 390 409Z" fill="url(#scene-01-wife-skin-wife)" stroke="#9D6D59" stroke-width="15"></path><ellipse cx="437" cy="400" fill="#E88F86" opacity=".32" rx="30" ry="14"></ellipse><ellipse cx="643" cy="400" fill="#E88F86" opacity=".32" rx="30" ry="14"></ellipse><path d="M429 318 Q464 297 493 316 M587 316 Q616 297 651 318" fill="none" stroke="#49352F" stroke-linecap="round" stroke-width="14"></path><ellipse cx="464" cy="354" fill="#FFFFFF" rx="17" ry="24"></ellipse><ellipse cx="616" cy="354" fill="#FFFFFF" rx="17" ry="24"></ellipse><circle cx="470" cy="357" fill="#354C68" r="9"></circle><circle cx="622" cy="357" fill="#354C68" r="9"></circle><circle cx="473" cy="350" fill="#FFFFFF" r="4"></circle><circle cx="625" cy="350" fill="#FFFFFF" r="4"></circle><path d="M540 356 Q527 392 540 400 Q553 404 561 395" fill="none" stroke="#B97D63" stroke-linecap="round" stroke-width="9"></path><path d="M500 445 Q540 462 580 445 Q573 478 540 480 Q507 478 500 445Z" fill="#8C4D50"></path><path d="M514 449 Q540 456 566 449" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="7"></path></g><g id="scene-01-wife-hair-front-wife"><path d="M369 311 Q340 224 390 166 Q433 105 509 139 Q555 106 615 137 Q701 155 718 238
-             Q728 278 704 325 Q686 286 663 268 Q634 298 600 267 Q565 292 531 266
-             Q494 292 461 267 Q416 292 369 311Z" fill="#49342F" stroke="#342724" stroke-linejoin="round" stroke-width="16"></path><path d="M401 207 Q433 151 482 166 M528 153 Q572 130 606 161 M633 166 Q676 183 690 223" fill="none" opacity=".72" stroke="#876257" stroke-linecap="round" stroke-width="12"></path><path d="M381 287 Q390 251 416 235 M698 286 Q688 250 665 235" fill="none" stroke="#342724" stroke-linecap="round" stroke-width="18"></path></g><g fill="none" id="scene-01-wife-question-cue" stroke="#E5B45F" stroke-linecap="round" stroke-width="12"><path d="M790 296 Q834 340 790 384"></path><path d="M832 264 Q898 340 832 416" opacity=".7"></path></g><g fill="#E5B45F" id="scene-01-wife-sparkle-wife"><path d="M840 215 l10 25 25 10 -25 10 -10 25 -10 -25 -25 -10 25 -10z"></path></g></symbol></defs></svg><audio class="clip" data-duration="97.98" data-start="0" data-track-index="0" id="voiceover" src="assets/omnivoice-930002c0.wav"></audio><div aria-hidden="true" class="ambient"></div><div data-composition-id="group-01" data-composition-src="assets/group-01.html" data-duration="21.96" data-height="1920" data-start="0.00" data-track-index="1" data-width="1080" id="group-01-host"></div><div data-composition-id="group-02" data-composition-src="assets/group-02.html" data-duration="20.12" data-height="1920" data-start="21.96" data-track-index="1" data-width="1080" id="group-02-host"></div><div data-composition-id="group-03" data-composition-src="assets/group-03.html" data-duration="20.47" data-height="1920" data-start="42.08" data-track-index="1" data-width="1080" id="group-03-host"></div><div data-composition-id="group-04" data-composition-src="assets/group-04.html" data-duration="16.45" data-height="1920" data-start="62.55" data-track-index="1" data-width="1080" id="group-04-host"></div><div data-composition-id="group-05" data-composition-src="assets/group-05.html" data-duration="18.98" data-height="1920" data-start="79.00" data-track-index="1" data-width="1080" id="group-05-host"></div></div><script>(() => {
-  const timeline = gsap.timeline({ paused: true });
-  timeline.to({}, { duration: 97.98 }, 0);
-  window.__timelines = window.__timelines || {};
-  window.__timelines['memorigema'] = timeline;
-})();</script></body></html>
+    <!-- SCENE 2 -->
+    <div id="scene2" class="clip" data-start="5" data-duration="7" data-track-index="1">
+        <img src="assets/suami.svg" class="character-img husband" id="char-husband-2">
+        <div class="hah-text" id="text-hah">HAH?</div>
+    </div>
+
+    <!-- SCENE 3 -->
+    <div id="scene3" class="clip" data-start="12" data-duration="5" data-track-index="1">
+        <img src="assets/suami.svg" class="character-img husband" id="char-husband-3">
+        <div class="text-overlay" id="text-relevance">Kamu spontan jawab,<br><span class="sub-text">"HAH?"</span></div>
+    </div>
+
+    <!-- SCENE 4 -->
+    <div id="scene4" class="clip" data-start="17" data-duration="8" data-track-index="1">
+        <img src="assets/suami.svg" class="character-img husband" style="opacity: 0.3;" id="char-husband-4">
+        <div class="text-overlay" id="text-mic">Telinga = Mikrofon<br>Otak = Komputer</div>
+        <svg class="visual-metaphor" id="svg-metaphor" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#ffd166" stroke-width="4" stroke-dasharray="10 10"/>
+            <path d="M70 100 L130 100 M100 70 L100 130" stroke="#ef476f" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="20" fill="#ef476f"/>
+        </svg>
+    </div>
+
+    <!-- SCENE 5 -->
+    <div id="scene5" class="clip" data-start="25" data-duration="12" data-track-index="1">
+        <div class="text-overlay" id="text-echoic" style="font-size: 80px; top: 20%;">ECHOIC<br>MEMORY<div class="sub-text" style="font-size: 36px; margin-top: 10px;">(Memori Gema)</div></div>
+        <svg class="visual-metaphor" id="svg-waves" viewBox="0 0 200 200" style="top: 60%;">
+            <path d="M20 100 Q 50 50, 80 100 T 140 100 T 180 100" fill="none" stroke="#06d6a0" stroke-width="6" stroke-linecap="round"/>
+            <path d="M20 120 Q 50 70, 80 120 T 140 120 T 180 120" fill="none" stroke="#118ab2" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- SCENE 6 -->
+    <div id="scene6" class="clip" data-start="37" data-duration="9" data-track-index="1">
+        <img src="assets/suami.svg" class="character-img husband" id="char-husband-6">
+        <div class="text-overlay" id="text-distract">Perhatianmu<br>teralihkan...</div>
+        <div id="distract-glow" style="position: absolute; width: 100%; height: 100%; background: radial-gradient(circle, rgba(255,209,102,0.3) 0%, transparent 70%); opacity: 0; z-index: 5;"></div>
+    </div>
+
+    <!-- SCENE 7 -->
+    <div id="scene7" class="clip" data-start="46" data-duration="4" data-track-index="1">
+        <img src="assets/suami.svg" class="character-img husband" id="char-husband-7">
+        <div class="hah-text" id="text-hah-2" style="color: #ffd166;">HAH?</div>
+    </div>
+
+    <!-- SCENE 8 -->
+    <div id="scene8" class="clip" data-start="50" data-duration="10" data-track-index="1">
+        <img src="assets/suami.svg" class="character-img husband" id="char-husband-8">
+        <div class="text-overlay" id="text-payoff">2 detik kemudian...<br><span class="sub-text">"Oh iya, tadi kamu tanya apa?"</span></div>
+    </div>
+
+    <!-- SCENE 9 -->
+    <div id="scene9" class="clip" data-start="60" data-duration="7" data-track-index="1">
+        <img src="assets/istri.svg" class="character-img wife" id="char-wife-9">
+        <div class="text-overlay" id="text-cta1">Menurutmu, dia bakal percaya<br>penjelasan ilmiah ini?</div>
+    </div>
+
+    <!-- SCENE 10 -->
+    <div id="scene10" class="clip" data-start="67" data-duration="9" data-track-index="1">
+        <div class="text-overlay" id="text-solution" style="font-size: 56px;">
+            <span style="color: #06d6a0;">Suami:</span> Tahan refleks, bilang "Hah?"<br><br>
+            <span style="color: #ef476f;">Istri:</span> Panggil namanya dulu!
+        </div>
+    </div>
+
+    <!-- SCENE 11 -->
+    <div id="scene11" class="clip" data-start="76" data-duration="9" data-track-index="1">
+        <img src="assets/suami.svg" class="character-img husband" style="opacity: 0.5;" id="char-husband-11">
+        <div class="text-overlay" id="text-interaction">Tim Suami atau Tim Istri?</div>
+    </div>
+
+    <!-- SCENE 12 -->
+    <div id="scene12" class="clip" data-start="85" data-duration="13.04" data-track-index="1">
+        <div class="text-overlay" id="text-final" style="font-size: 72px;">Tulis di Komentar!</div>
+        <div class="cta-box" id="cta-box">👇 KOMENTAR DI BAWAH 👇</div>
+    </div>
+</div>
+
+<script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["byga-echoic-memory"] = tl;
+
+    // Scene 1
+    tl.fromTo("#scene1", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 0)
+      .fromTo("#char-husband-1", { y: 100, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "back.out(1.7)" }, 0.2)
+      .fromTo("#char-wife-1", { y: 100, autoAlpha: 0 }, { y: 0, autoAlpha: 0.8, duration: 0.8, ease: "power2.out" }, 0.4)
+      .fromTo("#text-hook", { y: -50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out" }, 0.6)
+      .to("#text-hook", { autoAlpha: 0, duration: 0.5 }, 4.5)
+      .to("#scene1", { autoAlpha: 0, duration: 0.5 }, 4.5);
+
+    // Scene 2
+    tl.fromTo("#scene2", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 5)
+      .fromTo("#char-husband-2", { scale: 1.1, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: "power2.out" }, 5)
+      .fromTo("#text-hah", { scale: 0, autoAlpha: 0, rotation: -15 }, { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 6.75)
+      .to("#text-hah", { y: -20, duration: 0.3, yoyo: true, repeat: 1 }, 7.5)
+      .to("#text-hah", { autoAlpha: 0, duration: 0.5 }, 8.5)
+      .to("#scene2", { autoAlpha: 0, duration: 0.5 }, 11.5);
+
+    // Scene 3
+    tl.fromTo("#scene3", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 12)
+      .fromTo("#char-husband-3", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6 }, 12.2)
+      .fromTo("#text-relevance", { x: -50, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6 }, 12.5)
+      .to("#text-relevance", { autoAlpha: 0, duration: 0.5 }, 16.5)
+      .to("#scene3", { autoAlpha: 0, duration: 0.5 }, 16.5);
+
+    // Scene 4
+    tl.fromTo("#scene4", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 17)
+      .fromTo("#char-husband-4", { scale: 0.9, autoAlpha: 0 }, { scale: 0.9, autoAlpha: 0.3, duration: 0.5 }, 17.2)
+      .fromTo("#text-mic", { y: -30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6 }, 17.5)
+      .fromTo("#svg-metaphor", { scale: 0.5, autoAlpha: 0, rotation: 0 }, { scale: 1, autoAlpha: 1, rotation: 180, duration: 1.5, ease: "power2.inOut" }, 18)
+      .to("#text-mic", { autoAlpha: 0, duration: 0.5 }, 24.5)
+      .to("#scene4", { autoAlpha: 0, duration: 0.5 }, 24.5);
+
+    // Scene 5
+    tl.fromTo("#scene5", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 25)
+      .fromTo("#text-echoic", { scale: 0.8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.8, ease: "back.out(1.5)" }, 25.2)
+      .fromTo("#svg-waves", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 25.5)
+      .to("#svg-waves", { rotation: 360, duration: 4, ease: "none" }, 26)
+      .to("#text-echoic", { autoAlpha: 0, duration: 0.5 }, 36.5)
+      .to("#scene5", { autoAlpha: 0, duration: 0.5 }, 36.5);
+
+    // Scene 6
+    tl.fromTo("#scene6", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 37)
+      .fromTo("#char-husband-6", { x: 0, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6 }, 37.2)
+      .fromTo("#text-distract", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 37.5)
+      .fromTo("#distract-glow", { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1.5, duration: 2 }, 39)
+      .to("#text-distract", { autoAlpha: 0, duration: 0.5 }, 45.5)
+      .to("#scene6", { autoAlpha: 0, duration: 0.5 }, 45.5);
+
+    // Scene 7
+    tl.fromTo("#scene7", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 46)
+      .fromTo("#char-husband-7", { scale: 1.05, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5 }, 46)
+      .fromTo("#text-hah-2", { scale: 0, autoAlpha: 0 }, { scale: 1.2, autoAlpha: 1, duration: 0.5, ease: "back.out(2)" }, 48.5)
+      .to("#text-hah-2", { scale: 1, duration: 0.3 }, 49.5)
+      .to("#scene7", { autoAlpha: 0, duration: 0.5 }, 49.5);
+
+    // Scene 8
+    tl.fromTo("#scene8", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 50)
+      .fromTo("#char-husband-8", { y: -20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6 }, 50.2)
+      .fromTo("#text-payoff", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 50.8)
+      .to("#text-payoff", { autoAlpha: 0, duration: 0.5 }, 59.5)
+      .to("#scene8", { autoAlpha: 0, duration: 0.5 }, 59.5);
+
+    // Scene 9
+    tl.fromTo("#scene9", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 60)
+      .fromTo("#char-wife-9", { scale: 0.9, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: "back.out(1.5)" }, 60.2)
+      .fromTo("#text-cta1", { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 60.8)
+      .to("#text-cta1", { autoAlpha: 0, duration: 0.5 }, 66.5)
+      .to("#scene9", { autoAlpha: 0, duration: 0.5 }, 66.5);
+
+    // Scene 10
+    tl.fromTo("#scene10", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 67)
+      .fromTo("#text-solution", { autoAlpha: 0, scale: 0.95 }, { autoAlpha: 1, scale: 1, duration: 0.6 }, 67.5)
+      .to("#text-solution", { autoAlpha: 0, duration: 0.5 }, 75.5)
+      .to("#scene10", { autoAlpha: 0, duration: 0.5 }, 75.5);
+
+    // Scene 11
+    tl.fromTo("#scene11", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 76)
+      .fromTo("#char-husband-11", { autoAlpha: 0 }, { autoAlpha: 0.5, duration: 0.5 }, 76.2)
+      .fromTo("#text-interaction", { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 76.8)
+      .to("#text-interaction", { autoAlpha: 0, duration: 0.5 }, 84.5)
+      .to("#scene11", { autoAlpha: 0, duration: 0.5 }, 84.5);
+
+    // Scene 12
+    tl.fromTo("#scene12", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 85)
+      .fromTo("#text-final", { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: "elastic.out(1, 0.5)" }, 85.5)
+      .fromTo("#cta-box", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "back.out(1.5)" }, 86.5)
+      .to("#cta-box", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 1 }, 90)
+      .to("#cta-box", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 1 }, 94);
+</script>
+</body>
+</html>
