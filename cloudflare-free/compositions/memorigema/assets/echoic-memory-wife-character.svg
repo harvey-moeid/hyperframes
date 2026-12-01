@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
+  <title id="title">Human Character — Wife, Echoic Memory Video</title>
+  <desc id="desc">A friendly young adult woman, designed in the same clean dimensional vector illustration style as the husband character. She wears a warm coral cardigan, cream blouse and deep plum trousers, with shoulder-length dark brown hair and an expressive questioning gesture.</desc>
+  <defs>
+    <linearGradient id="skin-wife" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#F8D0AE"/><stop offset="1" stop-color="#DFA47F"/>
+    </linearGradient>
+    <linearGradient id="cardigan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F29A83"/><stop offset="1" stop-color="#C96D69"/>
+    </linearGradient>
+    <linearGradient id="trousers" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#66516F"/><stop offset="1" stop-color="#40344F"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+      <feOffset dy="20"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="540" cy="1264" rx="255" ry="38" fill="#253D5E" opacity=".12"/>
+
+  <!-- Legs and shoes -->
+  <g id="legs-wife" stroke="#40344F" stroke-width="18" stroke-linejoin="round">
+    <path d="M420 1001 L407 1205 Q405 1230 431 1235 L489 1233 Q511 1228 503 1203 L513 1008Z" fill="url(#trousers)"/>
+    <path d="M567 1007 L578 1204 Q574 1230 599 1235 L657 1232 Q680 1226 668 1202 L648 1000Z" fill="url(#trousers)"/>
+    <path d="M402 1208 Q449 1197 496 1212 L500 1252 Q474 1271 385 1258 Q370 1242 402 1208Z" fill="#F0E7DC"/>
+    <path d="M582 1208 Q626 1196 671 1208 Q701 1238 680 1257 Q599 1270 579 1252Z" fill="#F0E7DC"/>
+    <path d="M391 1249 Q443 1260 495 1249 M589 1249 Q638 1260 685 1248" fill="none" stroke="#C8BDB2" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Torso -->
+  <g id="body-wife" filter="url(#soft-shadow)">
+    <path d="M375 563 Q420 526 486 520 L595 520 Q670 532 713 574 L750 986 Q670 1033 540 1034 Q410 1032 330 986Z"
+          fill="url(#cardigan)" stroke="#8F514F" stroke-width="20" stroke-linejoin="round"/>
+    <path d="M390 614 Q370 798 385 960 M690 615 Q710 798 695 960" fill="none" stroke="#FFD0B9" stroke-width="10" opacity=".38"/>
+    <path d="M462 529 Q493 571 540 576 Q587 571 618 529 L644 1009 L436 1009Z"
+          fill="#F6EDE1" stroke="#8F514F" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M462 528 L510 593 L540 620 L570 593 L618 528" fill="none" stroke="#D8CBBE" stroke-width="15" stroke-linejoin="round"/>
+    <path d="M540 620 L540 1007" stroke="#D8CBBE" stroke-width="7"/>
+    <circle cx="540" cy="700" r="6" fill="#B6A58E"/><circle cx="540" cy="764" r="6" fill="#B6A58E"/>
+    <path d="M631 674 L686 674 L686 746 Q658 763 631 746Z" fill="#D77B70" stroke="#A85E5B" stroke-width="8"/>
+    <path d="M641 687 L676 687" stroke="#FFD0B9" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Left arm, relaxed with open palm -->
+  <g id="left-arm-wife">
+    <path d="M365 598 Q320 620 302 693 L272 866 Q265 903 291 916 Q320 926 334 894 L390 728 Q413 654 405 625Z"
+          fill="url(#cardigan)" stroke="#8F514F" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M292 891 Q272 914 286 949 Q300 976 326 959 Q348 943 337 910 L329 891Z"
+          fill="url(#skin-wife)" stroke="#9D6D59" stroke-width="12"/>
+    <path d="M294 936 Q307 947 322 938" fill="none" stroke="#B97D63" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right arm raised in a conversational questioning gesture -->
+  <g id="right-arm-wife">
+    <path d="M704 594 Q752 615 773 679 L801 780 Q815 815 844 798 Q870 781 851 748 L820 640 Q800 573 744 558Z"
+          fill="url(#cardigan)" stroke="#8F514F" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M839 770 Q855 747 879 756 Q903 765 897 790 L881 841 Q872 866 848 855 Q824 845 831 819Z"
+          fill="url(#skin-wife)" stroke="#9D6D59" stroke-width="12"/>
+    <path d="M856 786 Q878 768 892 787 M849 810 Q872 796 889 813" fill="none" stroke="#B97D63" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Neck -->
+  <path d="M474 438 L472 548 Q540 604 608 548 L606 438Z" fill="url(#skin-wife)" stroke="#9D6D59" stroke-width="12"/>
+
+  <!-- Hair behind head and shoulders -->
+  <g id="hair-back-wife">
+    <path d="M350 300 Q336 167 438 128 Q541 79 646 131 Q754 186 727 353
+             L744 566 Q701 623 650 580 L635 463 L420 463 L390 580 Q337 606 304 555 L333 384Z"
+          fill="#49342F" stroke="#342724" stroke-width="17" stroke-linejoin="round"/>
+    <path d="M363 390 Q351 475 365 535 M703 382 Q723 473 702 535"
+          fill="none" stroke="#76534A" stroke-width="13" stroke-linecap="round" opacity=".65"/>
+  </g>
+
+  <!-- Ears -->
+  <ellipse cx="374" cy="351" rx="48" ry="67" fill="url(#skin-wife)" stroke="#9D6D59" stroke-width="12"/>
+  <ellipse cx="706" cy="351" rx="48" ry="67" fill="url(#skin-wife)" stroke="#9D6D59" stroke-width="12"/>
+  <path d="M373 330 Q401 325 398 359 Q392 382 376 373 M707 330 Q679 325 682 359 Q688 382 704 373"
+        fill="none" stroke="#B97D63" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Face -->
+  <g id="head-wife" filter="url(#soft-shadow)">
+    <path d="M376 285 Q376 164 540 164 Q704 164 704 285 L690 409 Q675 506 540 531 Q405 506 390 409Z"
+          fill="url(#skin-wife)" stroke="#9D6D59" stroke-width="15"/>
+    <ellipse cx="437" cy="400" rx="30" ry="14" fill="#E88F86" opacity=".32"/>
+    <ellipse cx="643" cy="400" rx="30" ry="14" fill="#E88F86" opacity=".32"/>
+    <path d="M429 318 Q464 297 493 316 M587 316 Q616 297 651 318" fill="none" stroke="#49352F" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="464" cy="354" rx="17" ry="24" fill="#FFFFFF"/>
+    <ellipse cx="616" cy="354" rx="17" ry="24" fill="#FFFFFF"/>
+    <circle cx="470" cy="357" r="9" fill="#354C68"/><circle cx="622" cy="357" r="9" fill="#354C68"/>
+    <circle cx="473" cy="350" r="4" fill="#FFFFFF"/><circle cx="625" cy="350" r="4" fill="#FFFFFF"/>
+    <path d="M540 356 Q527 392 540 400 Q553 404 561 395" fill="none" stroke="#B97D63" stroke-width="9" stroke-linecap="round"/>
+    <path d="M500 445 Q540 462 580 445 Q573 478 540 480 Q507 478 500 445Z" fill="#8C4D50"/>
+    <path d="M514 449 Q540 456 566 449" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Front hair framing face, shoulder-length -->
+  <g id="hair-front-wife">
+    <path d="M369 311 Q340 224 390 166 Q433 105 509 139 Q555 106 615 137 Q701 155 718 238
+             Q728 278 704 325 Q686 286 663 268 Q634 298 600 267 Q565 292 531 266
+             Q494 292 461 267 Q416 292 369 311Z"
+          fill="#49342F" stroke="#342724" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M401 207 Q433 151 482 166 M528 153 Q572 130 606 161 M633 166 Q676 183 690 223"
+          fill="none" stroke="#876257" stroke-width="12" stroke-linecap="round" opacity=".72"/>
+    <path d="M381 287 Q390 251 416 235 M698 286 Q688 250 665 235"
+          fill="none" stroke="#342724" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small gold conversational cue -->
+  <g id="question-cue" fill="none" stroke="#E5B45F" stroke-width="12" stroke-linecap="round">
+    <path d="M790 296 Q834 340 790 384"/>
+    <path d="M832 264 Q898 340 832 416" opacity=".7"/>
+  </g>
+  <g id="sparkle-wife" fill="#E5B45F">
+    <path d="M840 215 l10 25 25 10 -25 10 -10 25 -10 -25 -25 -10 25 -10z"/>
+  </g>
+</svg>
