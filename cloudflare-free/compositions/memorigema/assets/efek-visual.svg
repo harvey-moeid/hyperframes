@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
-<title>MEMORIGEMA — Efek Visual Modular</title>
-<defs><linearGradient id="wave" x2="1" y2="0"><stop stop-color="#4DE0D0"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
-<g id="sound-wave" fill="none" stroke="url(#wave)" stroke-width="18" stroke-linecap="round"><path d="M100 350 Q220 180 340 350 T580 350 T820 350 T1060 350"/><path d="M100 410 Q220 240 340 410 T580 410 T820 410 T1060 410" opacity=".55" stroke-width="9"/></g>
-<g id="question-marks" fill="#F4C96C" font-family="Arial,sans-serif" font-weight="900"><text x="120" y="220" font-size="150">?</text><text x="340" y="145" font-size="95" opacity=".7">?</text><text x="960" y="240" font-size="125" opacity=".85">?</text></g>
-<g id="surprise-rays" stroke="#F4C96C" stroke-width="16" stroke-linecap="round"><path d="M600 70 L600 20 M720 115 L755 75 M480 115 L445 75 M780 230 L830 210 M420 230 L370 210"/></g>
-<g id="sparkles" fill="#F4C96C"><path d="M180 570 L198 620 L248 638 L198 656 L180 706 L162 656 L112 638 L162 620Z"/><path d="M930 520 L943 557 L980 570 L943 583 L930 620 L917 583 L880 570 L917 557Z"/><circle cx="700" cy="650" r="12"/><circle cx="820" cy="130" r="9"/></g>
-<g id="memory-trail" fill="none" stroke="#A78BFA" stroke-width="10" stroke-dasharray="14 20" stroke-linecap="round"><path d="M130 760 Q350 650 550 720 T1080 700"/></g>
-</svg>
