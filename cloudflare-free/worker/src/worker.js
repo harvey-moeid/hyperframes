@@ -9,13 +9,16 @@
  *     di halaman web. Dilindungi x-api-key.
  *   - melayani POST /transcribe dan GET /transcript/:id (./transcribe.js): transkripsi audio
  *     berwaktu per kata lewat GitHub Actions. Dilindungi x-api-key.
+ *   - melayani DELETE /composition/:nama (./compositions.js): hapus folder komposisi di repo
+ *     (satu commit) dan aset besarnya di R2. Dilindungi x-api-key.
  *
- * Mengembalikan "main" di wrangler.jsonc ke src/index.js menghapus PWA, /renders, dan transkripsi tanpa efek samping lain.
+ * Mengembalikan "main" di wrangler.jsonc ke src/index.js menghapus PWA, /renders, transkripsi, dan hapus komposisi tanpa efek samping lain.
  */
 
 import app from "./index.js";
 import { decorateShell, pwaResponse } from "./pwa/index.js";
 import { handleRenders } from "./renders.js";
+import { handleDeleteComposition } from "./compositions.js";
 import { handleTranscribe, handleTranscript } from "./transcribe.js";
 
 export default {
@@ -24,6 +27,19 @@ export default {
     const { pathname } = url;
     if (pathname === "/renders") return handleRenders(request, env);
     if (pathname === "/transcribe") return handleTranscribe(request, env, url.origin);
+    const compositionMatch = pathname.match(/^\/composition\/([^/]+)$/);
+    if (compositionMatch) {
+      let name;
+      try {
+        name = decodeURIComponent(compositionMatch[1]);
+      } catch {
+        return new Response(JSON.stringify({ error: "invalid_composition" }), {
+          status: 400,
+          headers: { "content-type": "application/json; charset=utf-8" },
+        });
+      }
+      return handleDeleteComposition(request, env, name);
+    }
     const transcriptMatch = pathname.match(/^\/transcript\/([^/]+)$/);
     if (transcriptMatch) {
       let id;

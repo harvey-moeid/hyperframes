@@ -30,6 +30,7 @@ client ◀── GET /video/:id, /status/:id ─┘ (lewat Worker)
 | Path                                     | Fungsi                                                                                                                   |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `worker/src/index.js`                    | Worker: halaman web `/`, `/api`, `/render`, `/asset`, `/asset-large/:composition/:filename`, `/status/:id`, `/video/:id` |
+| `worker/src/compositions.js`             | Handler `DELETE /composition/:nama` (hapus komposisi dari repo dan aset besarnya di R2)                                  |
 | `worker/wrangler.jsonc`                  | Binding R2 `VIDEOS`, var `GITHUB_REPO`                                                                                   |
 | `compositions/contoh/`                   | Komposisi contoh 5 detik (1920×1080)                                                                                     |
 | `../.github/workflows/render-video.yml`  | Workflow render (dipicu `repository_dispatch` / manual)                                                                  |
@@ -65,6 +66,7 @@ Nama folder harus cocok `^[a-zA-Z0-9_-]{1,64}$`.
 | `GET /status/:id`                         | —                  | `200 {status:"done"}` bila MP4 ada di R2; `410 {status:"failed", reason, run_url?}` bila workflow menandai render gagal/dibatalkan; selain itu `404 {status:"not_ready"}` (antre/render/id tak dikenal tidak dibedakan).                                        |
 | `GET /video/:id`                          | —                  | Menyajikan MP4 (mendukung Range). `404` selama belum selesai.                                                                                                                                                                                                   |
 | `GET /renders`                            | header `x-api-key` | Daftar render dari R2 (terbaru dulu) untuk sinkronisasi riwayat lintas perangkat. Query `limit` (default 30, maks 40). Balas `200 {renders, truncated}`.                                                                                                        |
+| `DELETE /composition/:nama`               | header `x-api-key` | Hapus folder `cloudflare-free/compositions/<nama>/` di default branch (satu commit) dan aset besar di R2 `assets/<nama>/`. Komposisi `contoh` dilindungi. Balas `200`.                                                                                          |
 
 Karena `/status` dan `/video` publik, pakai `id` yang sulit ditebak (biarkan UUID otomatis).
 
@@ -156,6 +158,43 @@ Body JSON:
 - `PUT /asset-large/<composition>/<filename>` menyimpan body biner mentah (bukan JSON/base64) ke bucket
   R2 yang sama pada key `assets/<composition>/<filename>`. Endpoint hanya menerima file **lebih dari 8 MiB**
   dan maksimal **90 MiB**; `Content-Length` wajib. File besar tidak membuat commit GitHub.
+
+### Hapus komposisi (`DELETE /composition/:nama`)
+
+Menghapus satu komposisi dari repo dan dari R2.
+
+Yang dihapus:
+
+- Seluruh folder `cloudflare-free/compositions/<nama>/` di **default branch**, dalam **satu commit**
+  (Git Data API: tree dengan `sha: null`, commit baru, lalu geser ref dengan `force: false`).
+- Aset besar di R2 pada prefix `assets/<nama>/`.
+
+Yang **tidak** dihapus:
+
+- Video hasil render (`renders/<id>.mp4`) beserta penanda dan `meta.json`-nya.
+- Snapshot aset per render (`render-assets/<id>/`), yang memang immutable.
+- Riwayat render di halaman web. Entri lama yang masih menyebut komposisi ini akan gagal bila dirender
+  ulang (mis. lewat _Pakai lagi_), karena foldernya sudah tidak ada.
+
+Aturan dan balasan:
+
+- Wajib header `x-api-key`. Komposisi `contoh` dilindungi karena dipakai sebagai templat/default.
+- `<nama>` harus cocok `^[a-zA-Z0-9_-]{1,64}$`.
+- Balasan `200`: `{ok, composition, deleted_files, commit_sha, r2_deleted, r2_complete}`.
+  Bila penghapusan R2 gagal setelah commit terjadi, balasan tetap `200` dengan `r2_error: true`
+  (sukses sebagian; commit tidak bisa dibatalkan dari Worker). `r2_complete: false` berarti
+  listing R2 masih terpotong setelah 5 halaman; panggil lagi untuk melanjutkan.
+- Bila folder sudah tidak ada di repo tetapi masih ada sisa aset di R2, sisa itu tetap dibersihkan
+  (`deleted_files: 0`, `commit_sha: null`). Bila keduanya kosong: `404 composition_not_found`.
+- Galat: `401 unauthorized`; `400 invalid_composition`; `403 composition_protected`;
+  `404 composition_not_found`; `405 method_not_allowed` (selain `DELETE`, header `allow: DELETE`);
+  `409 concurrent_commit` (ada commit lain masuk bersamaan; aman diulang);
+  `413 composition_too_large` (lebih dari 200 file atau 6 folder);
+  `422 unsupported_entry` (mis. submodule); `500 server_not_configured`;
+  `502 {error:"delete_failed", step, github_status}`.
+- Batas Workers Free: sekitar 10 subrequest per panggilan (maks 50).
+- Penghapusan terjadi langsung di default branch tanpa PR. Riwayat git masih bisa memulihkan file
+  komposisi, tetapi **aset R2 yang sudah terhapus tidak bisa dikembalikan**.
 
 ## Halaman web
 
@@ -249,6 +288,9 @@ curl -sS -o hasil.mp4 "$WORKER/video/<id>"
 
 # 4. daftar render yang sudah selesai atau gagal (terbaru dulu; limit opsional, maks 40)
 curl -sS "$WORKER/renders?limit=10" -H "x-api-key: $API_KEY"
+
+# 5. hapus komposisi dari repo dan R2 (tidak bisa dibatalkan untuk aset R2)
+curl -sS -X DELETE "$WORKER/composition/video-baru" -H "x-api-key: $API_KEY"
 ```
 
 Atau cukup buka `$WORKER/` di browser (lihat _Halaman web_).
@@ -281,6 +323,10 @@ Atau cukup buka `$WORKER/` di browser (lihat _Halaman web_).
 - Komposisi lewat `html`: path commit selalu `cloudflare-free/compositions/<nama>/index.html` dengan `<nama>` lolos regex (tidak bisa keluar folder atau menyentuh `.github/`), dan file lama tidak ditimpa.
 - Asset lewat `/asset`: path commit selalu `cloudflare-free/compositions/<nama>/assets/<file>` dengan `<nama>` dan `<file>` lolos regex (`<file>` tanpa `/`, jadi tidak bisa keluar folder atau menyentuh `.github/`). Tidak ada pembatasan ekstensi atau pemeriksaan isi file; asset yang sudah ada ditimpa.
 - **Isi komposisi dijalankan sebagai kode** (HTML/JS) di Chrome pada runner GitHub Actions. Secret Cloudflare hanya dipasang di step _Upload ke R2_ dan step penanda gagal (keduanya setelah render), tidak di step render. Pelindung utamanya tetap `x-api-key`: siapa pun yang memegangnya bisa menjalankan kode di runner dan menambah commit di repo, jadi jaga kerahasiaannya.
+- Hapus komposisi: hanya yang memegang `x-api-key` yang bisa memanggil `DELETE /composition/:nama`, dan
+  `GITHUB_TOKEN` (Contents write) cukup untuk menghapus lewat Git Data API. Path yang dihapus selalu di
+  bawah `cloudflare-free/compositions/<nama>/` (nama lolos regex; Worker menolak entri di luar folder itu),
+  jadi tidak bisa menyentuh `.github/` atau komposisi lain. `contoh` tidak bisa dihapus.
 
 ## Pemecahan masalah
 
@@ -298,3 +344,11 @@ Atau cukup buka `$WORKER/` di browser (lihat _Halaman web_).
 - Render gagal: lihat step _hyperframes doctor_ dan _Render komposisi_ di log; jalankan `npx hyperframes lint` lokal pada komposisinya.
 - Upload R2 gagal: periksa dua GitHub Secrets Cloudflare dan nama bucket.
 - Halaman web tidak muncul dan hanya JSON: Worker lama belum di-deploy ulang, atau klien tidak mengirim `Accept: text/html`.
+- `DELETE /composition/:nama` membalas `409 concurrent_commit`: ada commit lain masuk ke default branch
+  saat penghapusan berjalan; ulangi panggilan.
+- `DELETE /composition/:nama` membalas `502 delete_failed`: lihat `step` dan `github_status`. `repo`/`ref`/`commit`
+  404 atau 403 berarti token atau izin Contents salah; `update_ref` 403 bisa berarti branch dilindungi.
+- `DELETE /composition/:nama` membalas `200` dengan `r2_error: true` atau `r2_complete: false`: komposisi di repo
+  sudah terhapus, tetapi sisa aset R2 belum bersih. Panggil lagi (folder sudah tiada, jadi hanya R2 yang dibersihkan).
+- `DELETE /composition/:nama` membalas `413 composition_too_large`: folder punya lebih dari 200 file atau 6 folder;
+  hapus sebagian lewat git secara manual.
