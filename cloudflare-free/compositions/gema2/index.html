@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memori Gema - HyperFrames Composition (Cinematic Room)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: #0a0a0a; 
+            color: #ffffff; 
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; 
+            overflow: hidden;
+            width: 1080px;
+            height: 1920px;
+            position: relative;
+        }
+
+        .safe-zone-guide {
+            position: absolute;
+            top: 150px;
+            bottom: 320px;
+            left: 60px;
+            right: 120px;
+            border: 2px dashed rgba(255, 255, 255, 0.15);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        #composition {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clip {
+            position: absolute;
+            will-change: transform, opacity;
+        }
+
+        .clip-hidden {
+            position: absolute;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        .text-main {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.25;
+            text-align: center;
+            color: #ffffff;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0,0,0,0.5);
+            left: 60px;
+            right: 60px;
+            z-index: 50;
+        }
+
+        .text-caption {
+            font-size: 40px;
+            font-weight: 500;
+            line-height: 1.3;
+            text-align: center;
+            color: #f0f0f0;
+            left: 60px;
+            right: 60px;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+            z-index: 50;
+        }
+
+        .highlight { color: #FFD700; }
+        .highlight-blue { color: #4CC9F0; }
+        .highlight-pink { color: #F72585; }
+
+        /* --- ROOM SCENE --- */
+        .room-scene {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .character-container {
+            width: 500px;
+            height: 700px;
+            position: absolute;
+            bottom: 180px;
+            z-index: 20;
+        }
+
+        #husband-container {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        #wife-container {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .visual-metaphor {
+            position: absolute;
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Vignette untuk efek sinematik */
+        .vignette {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
+            z-index: 30;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="composition" data-composition-id="memorigema" data-start="0" data-duration="98.04" data-track-index="0">
+        
+        <div class="safe-zone-guide"></div>
+
+        <!-- ============================================ -->
+        <!-- ROOM SCENE: RUANG TAMU (HUSBAND POV) -->
+        <!-- ============================================ -->
+        <div class="clip room-scene" id="room-husband" data-start="0" data-duration="98.04" style="opacity: 1;">
+            <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
+                <defs>
+                    <!-- Gradients -->
+                    <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#3d2817"/>
+                        <stop offset="100%" stop-color="#2a1810"/>
+                    </linearGradient>
+                    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#4a3020"/>
+                        <stop offset="100%" stop-color="#2d1a10"/>
+                    </linearGradient>
+                    <radialGradient id="tvGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#4CC9F0" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#4CC9F0" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FFD700" stop-opacity="0.5"/>
+                        <stop offset="100%" stop-color="#FFD700" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="windowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#1a2847"/>
+                        <stop offset="100%" stop-color="#0f1a33"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Dinding belakang -->
+                <rect x="0" y="0" width="1080" height="1200" fill="url(#wallGrad)"/>
+                
+                <!-- Lantai kayu -->
+                <rect x="0" y="1200" width="1080" height="720" fill="url(#floorGrad)"/>
+                <!-- Garis lantai -->
+                <line x1="0" y1="1300" x2="1080" y2="1300" stroke="#1a0f08" stroke-width="2" opacity="0.5"/>
+                <line x1="0" y1="1450" x2="1080" y2="1450" stroke="#1a0f08" stroke-width="2" opacity="0.5"/>
+                <line x1="0" y1="1600" x2="1080" y2="1600" stroke="#1a0f08" stroke-width="2" opacity="0.5"/>
+                <line x1="0" y1="1750" x2="1080" y2="1750" stroke="#1a0f08" stroke-width="2" opacity="0.5"/>
+
+                <!-- Jendela (kiri) -->
+                <rect x="60" y="250" width="200" height="300" fill="url(#windowGrad)" stroke="#5a3a20" stroke-width="6"/>
+                <line x1="160" y1="250" x2="160" y2="550" stroke="#5a3a20" stroke-width="4"/>
+                <line x1="60" y1="400" x2="260" y2="400" stroke="#5a3a20" stroke-width="4"/>
+                <!-- Bulan di jendela -->
+                <circle cx="130" cy="320" r="25" fill="#f5e6c8" opacity="0.8"/>
+                <circle cx="140" cy="315" r="22" fill="url(#windowGrad)"/>
+
+                <!-- Lukisan dinding (kanan atas) -->
+                <rect x="820" y="280" width="180" height="140" fill="#8b6f47" stroke="#5a3a20" stroke-width="4"/>
+                <rect x="835" y="295" width="150" height="110" fill="#c2956b"/>
+                <circle cx="870" cy="340" r="15" fill="#FFD700" opacity="0.7"/>
+                <path d="M 835 380 L 880 350 L 920 370 L 985 340 L 985 405 L 835 405 Z" fill="#6b8e4e"/>
+
+                <!-- TV (tengah atas) -->
+                <rect x="380" y="300" width="320" height="200" fill="#1a1a1a" stroke="#0a0a0a" stroke-width="8" rx="8"/>
+                <rect id="tv-screen" x="395" y="315" width="290" height="170" fill="#4CC9F0" opacity="0.7"/>
+                <!-- Glow dari TV -->
+                <ellipse id="tv-glow" cx="540" cy="400" rx="400" ry="250" fill="url(#tvGlow)" opacity="0.4"/>
+                <!-- Stand TV -->
+                <rect x="520" y="500" width="40" height="20" fill="#1a1a1a"/>
+                <rect x="460" y="520" width="160" height="10" fill="#2a2a2a" rx="2"/>
+
+                <!-- Lampu lantai (kanan) -->
+                <circle id="lamp-glow" cx="950" cy="700" r="180" fill="url(#lampGlow)" opacity="0.6"/>
+                <rect x="945" y="700" width="10" height="400" fill="#3a2a1a"/>
+                <path d="M 910 650 L 990 650 L 970 700 L 930 700 Z" fill="#FFD700" opacity="0.9"/>
+                <ellipse cx="950" cy="650" rx="40" ry="8" fill="#b8860b"/>
+                <ellipse cx="950" cy="1100" rx="40" ry="10" fill="#2a1810"/>
+
+                <!-- SOFA (tempat suami duduk) -->
+                <g id="sofa">
+                    <!-- Sandaran sofa -->
+                    <rect x="240" y="1050" width="600" height="200" rx="30" fill="#5a3a5a"/>
+                    <rect x="260" y="1070" width="560" height="160" rx="20" fill="#6b4a6b"/>
+                    <!-- Dudukan sofa -->
+                    <rect x="220" y="1200" width="640" height="150" rx="25" fill="#4a2a4a"/>
+                    <!-- Bantal -->
+                    <rect x="270" y="1080" width="120" height="120" rx="15" fill="#8b5a8b"/>
+                    <rect x="690" y="1080" width="120" height="120" rx="15" fill="#8b5a8b"/>
+                    <!-- Kaki sofa -->
+                    <rect x="240" y="1340" width="20" height="30" fill="#2a1810"/>
+                    <rect x="820" y="1340" width="20" height="30" fill="#2a1810"/>
+                </g>
+
+                <!-- Meja kopi -->
+                <g id="coffee-table">
+                    <ellipse cx="540" cy="1550" rx="250" ry="40" fill="#3a2410" opacity="0.6"/>
+                    <rect x="320" y="1480" width="440" height="60" rx="8" fill="#6b4423"/>
+                    <rect x="320" y="1480" width="440" height="15" rx="4" fill="#8b5a2b"/>
+                    <!-- Cangkir kopi -->
+                    <ellipse cx="420" cy="1475" rx="25" ry="8" fill="#2a1810"/>
+                    <rect x="395" y="1450" width="50" height="30" rx="5" fill="#f5f5dc"/>
+                    <ellipse cx="420" cy="1450" rx="25" ry="8" fill="#3a2410"/>
+                    <!-- Remote TV -->
+                    <rect x="600" y="1465" width="70" height="20" rx="4" fill="#1a1a1a"/>
+                    <circle cx="615" cy="1475" r="3" fill="#ff3333"/>
+                </g>
+
+                <!-- Tanaman hias (kiri bawah) -->
+                <g id="plant">
+                    <rect x="80" y="1400" width="80" height="100" rx="5" fill="#8b5a2b"/>
+                    <ellipse cx="120" cy="1400" rx="40" ry="10" fill="#5a3a20"/>
+                    <path d="M 120 1400 Q 90 1320 80 1250" stroke="#4a7c3a" stroke-width="6" fill="none"/>
+                    <path d="M 120 1400 Q 150 1320 160 1250" stroke="#4a7c3a" stroke-width="6" fill="none"/>
+                    <path d="M 120 1400 Q 120 1300 120 1220" stroke="#4a7c3a" stroke-width="6" fill="none"/>
+                    <ellipse cx="80" cy="1250" rx="20" ry="12" fill="#6b9c4a"/>
+                    <ellipse cx="160" cy="1250" rx="20" ry="12" fill="#6b9c4a"/>
+                    <ellipse cx="120" cy="1220" rx="22" ry="14" fill="#6b9c4a"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- ROOM SCENE: SUDUT PANDANG ISTRI -->
+        <!-- ============================================ -->
+        <div class="clip room-scene" id="room-wife" data-start="0" data-duration="98.04" style="opacity: 0;">
+            <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
+                <defs>
+                    <linearGradient id="wallGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#4a3020"/>
+                        <stop offset="100%" stop-color="#3a2410"/>
+                    </linearGradient>
+                    <linearGradient id="floorGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#5a3a25"/>
+                        <stop offset="100%" stop-color="#3a2410"/>
+                    </linearGradient>
+                    <radialGradient id="warmLight" cx="50%" cy="30%" r="60%">
+                        <stop offset="0%" stop-color="#FFD700" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="#FFD700" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+
+                <!-- Dinding (lebih terang - POV istri, lampu menyala) -->
+                <rect x="0" y="0" width="1080" height="1200" fill="url(#wallGrad2)"/>
+                <rect x="0" y="0" width="1080" height="1200" fill="url(#warmLight)"/>
+                
+                <!-- Lantai -->
+                <rect x="0" y="1200" width="1080" height="720" fill="url(#floorGrad2)"/>
+                <line x1="0" y1="1300" x2="1080" y2="1300" stroke="#2a1810" stroke-width="2" opacity="0.5"/>
+                <line x1="0" y1="1450" x2="1080" y2="1450" stroke="#2a1810" stroke-width="2" opacity="0.5"/>
+                <line x1="0" y1="1600" x2="1080" y2="1600" stroke="#2a1810" stroke-width="2" opacity="0.5"/>
+
+                <!-- Rak buku (kiri) -->
+                <rect x="60" y="300" width="220" height="500" fill="#5a3a20" stroke="#3a2410" stroke-width="4"/>
+                <line x1="60" y1="420" x2="280" y2="420" stroke="#3a2410" stroke-width="3"/>
+                <line x1="60" y1="540" x2="280" y2="540" stroke="#3a2410" stroke-width="3"/>
+                <line x1="60" y1="660" x2="280" y2="660" stroke="#3a2410" stroke-width="3"/>
+                <!-- Buku-buku -->
+                <rect x="80" y="340" width="20" height="70" fill="#c2185b"/>
+                <rect x="105" y="350" width="15" height="60" fill="#4CC9F0"/>
+                <rect x="125" y="335" width="25" height="75" fill="#FFD700"/>
+                <rect x="155" y="345" width="18" height="65" fill="#6b9c4a"/>
+                <rect x="80" y="460" width="22" height="70" fill="#8b5a8b"/>
+                <rect x="110" y="455" width="20" height="75" fill="#f5a623"/>
+                <rect x="140" y="465" width="25" height="65" fill="#4a7c3a"/>
+
+                <!-- Jam dinding (kanan atas) -->
+                <circle cx="900" cy="350" r="80" fill="#f5e6c8" stroke="#5a3a20" stroke-width="6"/>
+                <circle cx="900" cy="350" r="70" fill="#fff8e7"/>
+                <line x1="900" y1="350" x2="900" y2="300" stroke="#2a1810" stroke-width="4"/>
+                <line x1="900" y1="350" x2="940" y2="350" stroke="#2a1810" stroke-width="3"/>
+                <circle cx="900" cy="350" r="5" fill="#2a1810"/>
+
+                <!-- Lampu gantung (tengah) -->
+                <line x1="540" y1="0" x2="540" y2="250" stroke="#2a1810" stroke-width="3"/>
+                <path d="M 480 250 L 600 250 L 580 320 L 500 320 Z" fill="#FFD700" opacity="0.9"/>
+                <ellipse cx="540" cy="250" rx="60" ry="10" fill="#b8860b"/>
+                <circle cx="540" cy="320" r="150" fill="url(#warmLight)" opacity="0.8"/>
+
+                <!-- Sofa (dari sudut istri - terlihat punggung sofa) -->
+                <g id="sofa-wife-view">
+                    <rect x="200" y="1050" width="680" height="220" rx="30" fill="#5a3a5a"/>
+                    <rect x="220" y="1070" width="640" height="180" rx="20" fill="#6b4a6b"/>
+                    <!-- Kepala suami terlihat di balik sofa -->
+                    <circle cx="540" cy="1020" r="70" fill="#f1c27d"/>
+                    <path d="M 475 990 Q 475 940 540 930 Q 605 940 605 990 L 605 975 Q 605 930 540 920 Q 475 930 475 975 Z" fill="#3d2817"/>
+                </g>
+
+                <!-- Karpet -->
+                <ellipse cx="540" cy="1600" rx="400" ry="80" fill="#8b5a8b" opacity="0.6"/>
+                <ellipse cx="540" cy="1600" rx="350" ry="65" fill="#a873a8" opacity="0.5"/>
+
+                <!-- Kucing tidur (elemen relatable rumah tangga) -->
+                <g id="cat">
+                    <ellipse cx="750" cy="1580" rx="50" ry="25" fill="#4a3020"/>
+                    <circle cx="715" cy="1570" r="20" fill="#4a3020"/>
+                    <path d="M 700 1555 L 705 1545 L 715 1555 Z" fill="#4a3020"/>
+                    <path d="M 725 1555 L 730 1545 L 735 1555 Z" fill="#4a3020"/>
+                    <ellipse cx="790" cy="1585" rx="15" ry="8" fill="#4a3020"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Vignette overlay -->
+        <div class="vignette"></div>
+
+        <!-- ============================================ -->
+        <!-- CHARACTER 1: SUAMI -->
+        <!-- ============================================ -->
+        <div class="clip character-container" id="husband-container" data-start="0" data-duration="98.04" style="opacity: 1;">
+            <svg id="husband-svg" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                <g id="husband-body">
+                    <rect x="100" y="280" width="200" height="320" rx="40" fill="#2c3e50"/>
+                    <rect x="130" y="280" width="140" height="80" rx="20" fill="#34495e"/>
+                </g>
+                <g id="husband-head">
+                    <circle cx="200" cy="180" r="110" fill="#f1c27d"/>
+                    <path d="M 100 150 Q 100 80 200 70 Q 300 80 300 150 L 300 130 Q 300 70 200 60 Q 100 70 100 130 Z" fill="#3d2817"/>
+                </g>
+                <g id="husband-eyes">
+                    <g id="husband-eye-left">
+                        <ellipse cx="160" cy="170" rx="18" ry="18" fill="#ffffff"/>
+                        <circle id="husband-pupil-left" cx="160" cy="170" r="10" fill="#2c3e50"/>
+                    </g>
+                    <g id="husband-eye-right">
+                        <ellipse cx="240" cy="170" rx="18" ry="18" fill="#ffffff"/>
+                        <circle id="husband-pupil-right" cx="240" cy="170" r="10" fill="#2c3e50"/>
+                    </g>
+                    <rect id="husband-eyelid-left" x="142" y="152" width="36" height="0" fill="#f1c27d"/>
+                    <rect id="husband-eyelid-right" x="222" y="152" width="36" height="0" fill="#f1c27d"/>
+                </g>
+                <g id="husband-eyebrows">
+                    <path id="husband-brow-left" d="M 140 140 Q 160 135 180 140" stroke="#3d2817" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <path id="husband-brow-right" d="M 220 140 Q 240 135 260 140" stroke="#3d2817" stroke-width="5" fill="none" stroke-linecap="round"/>
+                </g>
+                <g id="husband-mouth">
+                    <path id="husband-mouth-path" d="M 170 220 Q 200 220 230 220" stroke="#8b4513" stroke-width="6" fill="none" stroke-linecap="round"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHARACTER 2: ISTRI -->
+        <!-- ============================================ -->
+        <div class="clip character-container" id="wife-container" data-start="0" data-duration="98.04" style="opacity: 0;">
+            <svg id="wife-svg" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                <g id="wife-body">
+                    <rect x="100" y="280" width="200" height="320" rx="40" fill="#c2185b"/>
+                    <rect x="130" y="280" width="140" height="80" rx="20" fill="#d81b60"/>
+                </g>
+                <g id="wife-head">
+                    <circle cx="200" cy="180" r="110" fill="#f5d0a9"/>
+                    <path d="M 90 180 Q 80 100 200 70 Q 320 100 310 180 L 320 350 Q 320 380 290 380 L 280 250 Q 280 200 200 180 Q 120 200 120 250 L 110 380 Q 80 380 80 350 Z" fill="#4a2c2a"/>
+                </g>
+                <g id="wife-eyes">
+                    <g id="wife-eye-left">
+                        <ellipse cx="160" cy="170" rx="18" ry="18" fill="#ffffff"/>
+                        <circle id="wife-pupil-left" cx="160" cy="170" r="10" fill="#5d4037"/>
+                    </g>
+                    <g id="wife-eye-right">
+                        <ellipse cx="240" cy="170" rx="18" ry="18" fill="#ffffff"/>
+                        <circle id="wife-pupil-right" cx="240" cy="170" r="10" fill="#5d4037"/>
+                    </g>
+                    <rect id="wife-eyelid-left" x="142" y="152" width="36" height="0" fill="#f5d0a9"/>
+                    <rect id="wife-eyelid-right" x="222" y="152" width="36" height="0" fill="#f5d0a9"/>
+                </g>
+                <g id="wife-eyebrows">
+                    <path id="wife-brow-left" d="M 140 140 Q 160 135 180 140" stroke="#4a2c2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path id="wife-brow-right" d="M 220 140 Q 240 135 260 140" stroke="#4a2c2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </g>
+                <g id="wife-mouth">
+                    <path id="wife-mouth-path" d="M 170 220 Q 200 220 230 220" stroke="#c2185b" stroke-width="6" fill="none" stroke-linecap="round"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- TEXT SCENES -->
+        <!-- ============================================ -->
+        
+        <div class="clip-hidden text-main" id="text-hook-1" data-start="0.08" data-duration="5.0" style="top: 200px;">
+            Coba jujur, pernah nggak istrimu nanya sesuatu pas kamu lagi <span class="highlight">bengong?</span>
+        </div>
+
+        <div class="clip-hidden text-main" id="text-hook-2" data-start="5.31" data-duration="7.0" style="top: 200px;">
+            Kamu spontan jawab, <span class="highlight">"Ha?"</span><br>
+            Tapi belum sempat dia mengulang, kamu malah bisa menjawab.
+        </div>
+
+        <div class="clip-hidden text-main" id="text-metaphor" data-start="17.11" data-duration="8.0" style="top: 180px;">
+            Bayangkan, telingamu itu <span class="highlight">mikrofon</span>,<br>sedangkan otakmu adalah <span class="highlight-blue">komputer</span>.
+        </div>
+
+        <div class="clip-hidden visual-metaphor" id="metaphor-mic" data-start="17.50" data-duration="7.5" style="top: 450px; left: 180px;">
+            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+        </div>
+
+        <div class="clip-hidden visual-metaphor" id="metaphor-pc" data-start="20.42" data-duration="5.0" style="top: 450px; right: 180px;">
+            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#4CC9F0" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+        </div>
+
+        <div class="clip-hidden text-main" id="text-science-1" data-start="25.52" data-duration="7.0" style="top: 220px;">
+            Dalam psikologi kognitif, fenomena ini berkaitan dengan <span class="highlight">Echoic Memory</span>, alias <span class="highlight">Memori Gema</span>.
+        </div>
+        
+        <div class="clip-hidden visual-metaphor" id="sound-wave" data-start="22.10" data-duration="15.0" style="top: 520px; left: 50%; transform: translateX(-50%);">
+            <svg width="400" height="100" viewBox="0 0 400 100">
+                <path id="wave-path" d="M0,50 Q50,50 100,50 T200,50 T300,50 T400,50" fill="none" stroke="#4CC9F0" stroke-width="4" opacity="0.8"/>
+            </svg>
+        </div>
+
+        <div class="clip-hidden text-caption" id="text-science-2" data-start="32.40" data-duration="5.0" style="top: 650px;">
+            Memory sensorik yang menyimpan jejak suara dalam waktu singkat.
+        </div>
+
+        <div class="clip-hidden text-main" id="text-app-1" data-start="37.23" data-duration="9.0" style="top: 220px;">
+            Jadi ketika perhatianmu teralihkan, suara istrimu sebenarnya <span class="highlight">sudah tertangkap</span>.
+        </div>
+
+        <div class="clip-hidden text-main" id="text-app-2" data-start="46.24" data-duration="5.0" style="top: 220px;">
+            Makanya mulutmu keburu bilang, <span class="highlight">"Hah?"</span>
+        </div>
+
+        <div class="clip-hidden text-main" id="text-app-3" data-start="50.78" data-duration="5.0" style="top: 220px;">
+            Lalu 2 detik kemudian...<br><span class="highlight">"Oh iya, tadi kamu tanya apa?"</span>
+        </div>
+
+        <div class="clip-hidden text-main" id="text-wife-1" data-start="53.83" data-duration="7.0" style="top: 220px;">
+            Sekarang bayangkan posisi istrimu. Sudah bertanya sekali, kamu bilang nggak dengar, tapi tiba-tiba bisa menjawab.
+        </div>
+
+        <div class="clip-hidden text-main" id="text-wife-2" data-start="60.67" data-duration="7.0" style="top: 220px;">
+            Menurutmu, dia bakal percaya penjelasan ilmiah ini? Atau malah menganggap kamu <span class="highlight-pink">pura-pura nggak dengar?</span>
+        </div>
+
+        <div class="clip-hidden text-main" id="text-sol-1" data-start="67.67" data-duration="8.0" style="top: 220px;">
+            Nah, ada solusinya. Buat para suami: <span class="highlight">tahan refleks</span> bilang "hah?". Beri otakmu waktu sebentar.
+        </div>
+
+        <div class="clip-hidden text-main" id="text-sol-2" data-start="76.19" data-duration="6.0" style="top: 220px;">
+            Buat para istri: <span class="highlight">panggil namanya dulu</span> sampai dia benar-benar merespon sebelum bertanya.
+        </div>
+
+        <div class="clip-hidden text-caption" id="text-caveat" data-start="82.27" data-duration="6.0" style="top: 400px; color: #FFD700; font-weight: 700;">
+            Tapi ingat, memori GEMA bukan berarti setiap suara pasti tersimpan sempurna.
+        </div>
+
+        <div class="clip-hidden text-main" id="text-cta-1" data-start="88.27" data-duration="10.0" style="top: 220px;">
+            Sekarang giliran kamu.<br>
+            <span class="highlight-blue">Tim Suami</span> yang hobi bilang "hah?"<br>
+            Atau <span class="highlight-pink">Tim Istri</span> yang mengulang sampai 3x?
+        </div>
+
+        <div class="clip-hidden text-caption" id="text-cta-2" data-start="96.27" data-duration="2.0" style="top: 600px; color: #FFD700; font-weight: 800; font-size: 48px;">
+            TULIS DI KOMENTAR!
+        </div>
+
+        <audio id="main-audio" src="assets/audio/omnivoice-930002c0.wav" preload="auto"></audio>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tl = gsap.timeline({ paused: true });
+            
+            // ============================================
+            // ROOM AMBIENT ANIMATIONS
+            // ============================================
+            
+            // TV screen flicker (subtle)
+            tl.fromTo("#tv-screen", { opacity: 0.7 }, { opacity: 0.85, duration: 0.3, ease: "power1.inOut", yoyo: true, repeat: 320, immediateRender: false }, 0);
+            
+            // TV glow pulse
+            tl.fromTo("#tv-glow", { opacity: 0.4 }, { opacity: 0.5, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 64, immediateRender: false }, 0);
+            
+            // Lamp glow subtle flicker
+            tl.fromTo("#lamp-glow", { opacity: 0.6 }, { opacity: 0.65, duration: 2, ease: "sine.inOut", yoyo: true, repeat: 48, immediateRender: false }, 0);
+
+            // ============================================
+            // ROOM TRANSITIONS (Shot-Reverse-Shot)
+            // ============================================
+            tl.fromTo("#room-wife", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 53.83);
+            tl.fromTo("#room-husband", { opacity: 1 }, { opacity: 0, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 53.83);
+            
+            tl.fromTo("#room-husband", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 67.67);
+            tl.fromTo("#room-wife", { opacity: 1 }, { opacity: 0, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 67.67);
+            
+            // Both rooms blended at CTA
+            tl.fromTo("#room-husband", { opacity: 1 }, { opacity: 0.5, duration: 0.5, immediateRender: false }, 88.27);
+            tl.fromTo("#room-wife", { opacity: 0 }, { opacity: 0.5, duration: 0.5, immediateRender: false }, 88.27);
+
+            // ============================================
+            // CHARACTER VISIBILITY
+            // ============================================
+            tl.fromTo("#wife-container", { opacity: 0, x: 100 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out", immediateRender: false }, 53.83);
+            tl.fromTo("#husband-container", { opacity: 1, x: 0 }, { opacity: 0, x: -100, duration: 0.8, ease: "power3.in", immediateRender: false }, 53.83);
+            
+            tl.fromTo("#husband-container", { opacity: 0, x: -100 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out", immediateRender: false }, 67.67);
+            tl.fromTo("#wife-container", { opacity: 1, x: 0 }, { opacity: 0, x: 100, duration: 0.8, ease: "power3.in", immediateRender: false }, 67.67);
+            
+            tl.fromTo("#husband-container", { opacity: 1, x: 0 }, { opacity: 1, x: -250, duration: 0.8, ease: "power3.out", immediateRender: false }, 88.27);
+            tl.fromTo("#wife-container", { opacity: 0, x: 100 }, { opacity: 1, x: 250, duration: 0.8, ease: "power3.out", immediateRender: false }, 88.27);
+
+            // ============================================
+            // HUSBAND EXPRESSIONS
+            // ============================================
+            
+            tl.fromTo("#husband-eyelid-left", { height: 0 }, { height: 12, duration: 0.5, ease: "power2.out", immediateRender: false }, 0.5);
+            tl.fromTo("#husband-eyelid-right", { height: 0 }, { height: 12, duration: 0.5, ease: "power2.out", immediateRender: false }, 0.5);
+            tl.fromTo("#husband-brow-left", { attr: { d: "M 140 140 Q 160 135 180 140" } }, { attr: { d: "M 140 145 Q 160 142 180 145" }, duration: 0.5, immediateRender: false }, 0.5);
+            tl.fromTo("#husband-brow-right", { attr: { d: "M 220 140 Q 240 135 260 140" } }, { attr: { d: "M 220 145 Q 240 142 260 145" }, duration: 0.5, immediateRender: false }, 0.5);
+
+            tl.fromTo("#husband-eyelid-left", { height: 12 }, { height: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, 5.31);
+            tl.fromTo("#husband-eyelid-right", { height: 12 }, { height: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, 5.31);
+            tl.fromTo("#husband-pupil-left", { r: 10 }, { r: 14, duration: 0.2, ease: "power2.out", immediateRender: false }, 5.31);
+            tl.fromTo("#husband-pupil-right", { r: 10 }, { r: 14, duration: 0.2, ease: "power2.out", immediateRender: false }, 5.31);
+            tl.fromTo("#husband-brow-left", { attr: { d: "M 140 145 Q 160 142 180 145" } }, { attr: { d: "M 140 130 Q 160 125 180 130" }, duration: 0.2, immediateRender: false }, 5.31);
+            tl.fromTo("#husband-brow-right", { attr: { d: "M 220 145 Q 240 142 260 145" } }, { attr: { d: "M 220 130 Q 240 125 260 130" }, duration: 0.2, immediateRender: false }, 5.31);
+            tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 220 Q 200 220 230 220" } }, { attr: { d: "M 170 220 Q 200 240 230 220" }, duration: 0.2, ease: "power2.out", immediateRender: false }, 5.31);
+
+            tl.fromTo("#husband-container", { scale: 1 }, { scale: 1.05, duration: 0.2, ease: "power2.out", immediateRender: false }, 6.75);
+            tl.fromTo("#husband-container", { scale: 1.05 }, { scale: 1, duration: 0.2, ease: "power2.in", immediateRender: false }, 6.95);
+
+            tl.fromTo("#husband-pupil-left", { r: 14 }, { r: 10, duration: 0.3, ease: "power2.in", immediateRender: false }, 10.89);
+            tl.fromTo("#husband-pupil-right", { r: 14 }, { r: 10, duration: 0.3, ease: "power2.in", immediateRender: false }, 10.89);
+            tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 220 Q 200 240 230 220" } }, { attr: { d: "M 170 220 Q 200 210 230 220" }, duration: 0.3, ease: "power2.out", immediateRender: false }, 10.89);
+
+            tl.fromTo("#husband-pupil-left", { r: 10 }, { r: 14, duration: 0.2, immediateRender: false }, 48.47);
+            tl.fromTo("#husband-pupil-right", { r: 10 }, { r: 14, duration: 0.2, immediateRender: false }, 48.47);
+            tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 220 Q 200 210 230 220" } }, { attr: { d: "M 170 220 Q 200 240 230 220" }, duration: 0.2, immediateRender: false }, 48.47);
+            tl.fromTo("#husband-pupil-left", { r: 14 }, { r: 10, duration: 0.3, immediateRender: false }, 49.5);
+            tl.fromTo("#husband-pupil-right", { r: 14 }, { r: 10, duration: 0.3, immediateRender: false }, 49.5);
+            tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 220 Q 200 240 230 220" } }, { attr: { d: "M 170 220 Q 200 210 230 220" }, duration: 0.3, immediateRender: false }, 49.5);
+
+            tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 220 Q 200 210 230 220" } }, { attr: { d: "M 170 215 Q 200 205 230 215" }, duration: 0.3, ease: "power2.out", immediateRender: false }, 50.78);
+            tl.fromTo("#husband-container", { y: 0 }, { y: -10, duration: 0.3, ease: "power2.out", immediateRender: false }, 50.78);
+            tl.fromTo("#husband-container", { y: -10 }, { y: 0, duration: 0.4, ease: "bounce.out", immediateRender: false }, 51.1);
+
+            tl.fromTo("#husband-pupil-left", { r: 10 }, { r: 14, duration: 0.2, immediateRender: false }, 71.68);
+            tl.fromTo("#husband-pupil-right", { r: 10 }, { r: 14, duration: 0.2, immediateRender: false }, 71.68);
+            tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 215 Q 200 205 230 215" } }, { attr: { d: "M 170 220 Q 200 240 230 220" }, duration: 0.2, immediateRender: false }, 71.68);
+            tl.fromTo("#husband-pupil-left", { r: 14 }, { r: 10, duration: 0.3, immediateRender: false }, 72.5);
+            tl.fromTo("#husband-pupil-right", { r: 14 }, { r: 10, duration: 0.3, immediateRender: false }, 72.5);
+            tl.fromTo("#husband-mouth-path", { attr: { d: "M 170 220 Q 200 240 230 220" } }, { attr: { d: "M 170 215 Q 200 205 230 215" }, duration: 0.3, immediateRender: false }, 72.5);
+
+            // ============================================
+            // WIFE EXPRESSIONS
+            // ============================================
+            
+            tl.fromTo("#wife-pupil-left", { r: 10 }, { r: 12, duration: 0.3, ease: "power2.out", immediateRender: false }, 53.83);
+            tl.fromTo("#wife-pupil-right", { r: 10 }, { r: 12, duration: 0.3, ease: "power2.out", immediateRender: false }, 53.83);
+            tl.fromTo("#wife-mouth-path", { attr: { d: "M 170 220 Q 200 220 230 220" } }, { attr: { d: "M 170 220 Q 200 215 230 220" }, duration: 0.3, ease: "power2.out", immediateRender: false }, 53.83);
+            tl.fromTo("#wife-brow-left", { attr: { d: "M 140 140 Q 160 135 180 140" } }, { attr: { d: "M 140 135 Q 160 130 180 135" }, duration: 0.3, immediateRender: false }, 53.83);
+            tl.fromTo("#wife-brow-right", { attr: { d: "M 220 140 Q 240 135 260 140" } }, { attr: { d: "M 220 135 Q 240 130 260 135" }, duration: 0.3, immediateRender: false }, 53.83);
+
+            tl.fromTo("#wife-pupil-left", { r: 12 }, { r: 8, duration: 0.3, ease: "power2.in", immediateRender: false }, 60.67);
+            tl.fromTo("#wife-pupil-right", { r: 12 }, { r: 8, duration: 0.3, ease: "power2.in", immediateRender: false }, 60.67);
+            tl.fromTo("#wife-eyelid-left", { height: 0 }, { height: 8, duration: 0.3, ease: "power2.in", immediateRender: false }, 60.67);
+            tl.fromTo("#wife-eyelid-right", { height: 0 }, { height: 8, duration: 0.3, ease: "power2.in", immediateRender: false }, 60.67);
+            tl.fromTo("#wife-mouth-path", { attr: { d: "M 170 220 Q 200 215 230 220" } }, { attr: { d: "M 170 225 Q 200 230 230 225" }, duration: 0.3, ease: "power2.in", immediateRender: false }, 60.67);
+            tl.fromTo("#wife-brow-left", { attr: { d: "M 140 135 Q 160 130 180 135" } }, { attr: { d: "M 140 145 Q 160 150 180 145" }, duration: 0.3, immediateRender: false }, 60.67);
+            tl.fromTo("#wife-brow-right", { attr: { d: "M 220 135 Q 240 130 260 135" } }, { attr: { d: "M 220 145 Q 240 150 260 145" }, duration: 0.3, immediateRender: false }, 60.67);
+
+            tl.fromTo("#wife-container", { rotation: 0 }, { rotation: -3, duration: 0.3, ease: "power2.out", immediateRender: false }, 65.91);
+            tl.fromTo("#wife-container", { rotation: -3 }, { rotation: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 66.2);
+
+            tl.fromTo("#wife-pupil-left", { r: 8 }, { r: 10, duration: 0.3, ease: "power2.out", immediateRender: false }, 76.19);
+            tl.fromTo("#wife-pupil-right", { r: 8 }, { r: 10, duration: 0.3, ease: "power2.out", immediateRender: false }, 76.19);
+            tl.fromTo("#wife-eyelid-left", { height: 8 }, { height: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 76.19);
+            tl.fromTo("#wife-eyelid-right", { height: 8 }, { height: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 76.19);
+            tl.fromTo("#wife-mouth-path", { attr: { d: "M 170 225 Q 200 230 230 225" } }, { attr: { d: "M 170 220 Q 200 210 230 220" }, duration: 0.3, ease: "power2.out", immediateRender: false }, 76.19);
+            tl.fromTo("#wife-brow-left", { attr: { d: "M 140 145 Q 160 150 180 145" } }, { attr: { d: "M 140 140 Q 160 135 180 140" }, duration: 0.3, immediateRender: false }, 76.19);
+            tl.fromTo("#wife-brow-right", { attr: { d: "M 220 145 Q 240 150 260 145" } }, { attr: { d: "M 220 140 Q 240 135 260 140" }, duration: 0.3, immediateRender: false }, 76.19);
+
+            // ============================================
+            // IDLE ANIMATIONS
+            // ============================================
+            
+            tl.fromTo("#husband-container", { y: 0 }, { y: -8, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 24, immediateRender: false }, 0);
+            tl.fromTo("#wife-container", { y: 0 }, { y: -8, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 11, immediateRender: false }, 53.83);
+
+            tl.fromTo("#husband-eyelid-left", { height: 12 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 3.0);
+            tl.fromTo("#husband-eyelid-left", { height: 36 }, { height: 12, duration: 0.15, ease: "power1.out", immediateRender: false }, 3.1);
+            tl.fromTo("#husband-eyelid-right", { height: 12 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 3.0);
+            tl.fromTo("#husband-eyelid-right", { height: 36 }, { height: 12, duration: 0.15, ease: "power1.out", immediateRender: false }, 3.1);
+
+            tl.fromTo("#husband-eyelid-left", { height: 12 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 8.0);
+            tl.fromTo("#husband-eyelid-left", { height: 36 }, { height: 12, duration: 0.15, ease: "power1.out", immediateRender: false }, 8.1);
+            tl.fromTo("#husband-eyelid-right", { height: 12 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 8.0);
+            tl.fromTo("#husband-eyelid-right", { height: 36 }, { height: 12, duration: 0.15, ease: "power1.out", immediateRender: false }, 8.1);
+
+            tl.fromTo("#wife-eyelid-left", { height: 0 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 56.0);
+            tl.fromTo("#wife-eyelid-left", { height: 36 }, { height: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, 56.1);
+            tl.fromTo("#wife-eyelid-right", { height: 0 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 56.0);
+            tl.fromTo("#wife-eyelid-right", { height: 36 }, { height: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, 56.1);
+
+            tl.fromTo("#wife-eyelid-left", { height: 0 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 62.0);
+            tl.fromTo("#wife-eyelid-left", { height: 36 }, { height: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, 62.1);
+            tl.fromTo("#wife-eyelid-right", { height: 0 }, { height: 36, duration: 0.1, ease: "power1.in", immediateRender: false }, 62.0);
+            tl.fromTo("#wife-eyelid-right", { height: 36 }, { height: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, 62.1);
+
+            // ============================================
+            // TEXT ANIMATIONS
+            // ============================================
+            
+            tl.fromTo("#text-hook-1", { opacity: 0, y: 50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out", immediateRender: false }, 0.08);
+            tl.to("#text-hook-1", { opacity: 0, y: -30, duration: 0.5, ease: "power2.in", immediateRender: false }, 4.5);
+
+            tl.fromTo("#text-hook-2", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 5.31);
+            tl.to("#text-hook-2", { opacity: 0, y: -30, duration: 0.5, ease: "power2.in", immediateRender: false }, 11.5);
+
+            tl.fromTo("#text-metaphor", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", immediateRender: false }, 17.11);
+            tl.fromTo("#metaphor-mic", { opacity: 0, x: -100, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.8, ease: "back.out(1.7)", immediateRender: false }, 17.5);
+            tl.fromTo("#metaphor-pc", { opacity: 0, x: 100, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.8, ease: "back.out(1.7)", immediateRender: false }, 20.42);
+            tl.to("#text-metaphor", { opacity: 0, duration: 0.5 }, 24.5);
+            tl.to("#metaphor-mic", { opacity: 0, x: -50, duration: 0.5 }, 24.5);
+            tl.to("#metaphor-pc", { opacity: 0, x: 50, duration: 0.5 }, 24.5);
+
+            tl.fromTo("#text-science-1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", immediateRender: false }, 25.52);
+            tl.fromTo("#text-science-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, 32.40);
+            tl.to("#text-science-1", { opacity: 0, y: -20, duration: 0.5 }, 31.5);
+            tl.to("#text-science-2", { opacity: 0, y: -20, duration: 0.5 }, 36.5);
+            tl.to("#sound-wave", { opacity: 0, duration: 0.5 }, 36.5);
+
+            tl.fromTo("#text-app-1", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out", immediateRender: false }, 37.23);
+            tl.to("#text-app-1", { opacity: 0, duration: 0.5 }, 45.5);
+            tl.fromTo("#text-app-2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.7)", immediateRender: false }, 46.24);
+            tl.to("#text-app-2", { opacity: 0, duration: 0.4 }, 49.5);
+            tl.fromTo("#text-app-3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 50.78);
+            tl.to("#text-app-3", { opacity: 0, duration: 0.5 }, 55.0);
+
+            tl.fromTo("#text-wife-1", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out", immediateRender: false }, 53.83);
+            tl.to("#text-wife-1", { opacity: 0, x: -50, duration: 0.5 }, 60.0);
+            tl.fromTo("#text-wife-2", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out", immediateRender: false }, 60.67);
+            tl.to("#text-wife-2", { opacity: 0, duration: 0.5 }, 66.5);
+
+            tl.fromTo("#text-sol-1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", immediateRender: false }, 67.67);
+            tl.to("#text-sol-1", { opacity: 0, duration: 0.5 }, 75.5);
+            tl.fromTo("#text-sol-2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", immediateRender: false }, 76.19);
+            tl.to("#text-sol-2", { opacity: 0, duration: 0.5 }, 81.5);
+            tl.fromTo("#text-caveat", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out", immediateRender: false }, 82.27);
+            tl.to("#text-caveat", { opacity: 0, duration: 0.5 }, 87.5);
+
+            tl.fromTo("#text-cta-1", { opacity: 0, y: 50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: "power3.out", immediateRender: false }, 88.27);
+            tl.fromTo("#text-cta-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.7)", immediateRender: false }, 96.27);
+
+            // ============================================
+            // REGISTER TIMELINE
+            // ============================================
+            window.__timelines = window.__timelines || {};
+            window.__timelines['memorigema'] = tl;
+        });
+    </script>
+</body>
+</html>
