@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" width="1000" height="1200">
+<title>MEMORIGEMA — Pose dan Gesture Library</title>
+<desc>Overlay gesture modular. Titik pivot dan nama ID disediakan untuk rigging GSAP.</desc>
+<g id="pose-guides" fill="none" stroke="#F4C96C" stroke-width="5" stroke-dasharray="10 12" opacity=".65">
+ <circle cx="365" cy="475" r="18"/><circle cx="635" cy="475" r="18"/>
+ <circle cx="500" cy="425" r="18"/><path d="M365 475 L500 425 L635 475"/>
+</g>
+<g id="gesture-right-hand-on-ear" transform="translate(635 475)">
+ <path d="M0 0 Q70 -15 90 55 L105 125 Q110 160 80 170 Q55 180 45 145 L20 80Z" fill="#55B6B0" stroke="#1D5963" stroke-width="8"/>
+ <path d="M80 160 Q55 205 20 240 L-15 270 Q-35 285 -52 263 Q-68 242 -45 220 L10 160Z" fill="#F0B991" stroke="#A96E58" stroke-width="7"/>
+ <path d="M-48 235 Q-85 200 -68 178 Q-50 158 -30 182 L-5 210 Q10 185 25 195 Q40 208 22 230 L-5 265 Q-28 280 -48 235Z" fill="#F0B991" stroke="#A96E58" stroke-width="7"/>
+</g>
+<g id="gesture-left-palm-up" transform="translate(365 475)">
+ <path d="M0 0 Q-70 -15 -90 55 L-105 125 Q-110 160 -80 170 Q-55 180 -45 145 L-20 80Z" fill="#55B6B0" stroke="#1D5963" stroke-width="8"/>
+ <path d="M-80 160 Q-50 205 -10 225 L40 230 Q65 230 65 208 Q65 185 40 185 L5 180 Q40 160 25 140 Q10 125 -10 145 L-45 145Z" fill="#F0B991" stroke="#A96E58" stroke-width="7"/>
+</g>
+<g id="gesture-shrug" transform="translate(500 425)" fill="none" stroke-linecap="round">
+ <path d="M-135 65 Q-180 10 -210 -50" stroke="#55B6B0" stroke-width="56"/>
+ <path d="M135 65 Q180 10 210 -50" stroke="#55B6B0" stroke-width="56"/>
+ <path d="M-210 -50 Q-235 -90 -205 -110 Q-180 -120 -165 -85" stroke="#F0B991" stroke-width="38"/>
+ <path d="M210 -50 Q235 -90 205 -110 Q180 -120 165 -85" stroke="#F0B991" stroke-width="38"/>
+</g>
+<g id="gesture-pointing" transform="translate(635 475)">
+ <path d="M0 0 Q55 0 80 70 L100 140 Q100 165 75 175 Q50 185 35 155 L5 90Z" fill="#55B6B0" stroke="#1D5963" stroke-width="8"/>
+ <path d="M70 160 Q60 100 95 40 L145 -40 Q160 -65 180 -50 Q200 -35 180 -10 L135 75 L120 180 Q105 210 80 195Z" fill="#F0B991" stroke="#A96E58" stroke-width="7"/>
+</g>
+</svg>
