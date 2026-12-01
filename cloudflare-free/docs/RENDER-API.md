@@ -70,8 +70,14 @@ Field:
 - `id`: opsional; ID hanya boleh digunakan satu kali. Jika kosong, Worker membuat UUID acak.
 - `sha`: opsional untuk komposisi/aset GitHub yang sudah ada; gunakan `commit_sha` terbaru dari upload aset.
 - `html`: opsional, HTML komposisi baru maksimum 256 KiB.
+- `overwrite`: opsional, boolean. `true` hanya sah bersama `html` dan mengganti `index.html` komposisi yang sudah ada (berkas di `assets/` tidak disentuh). Tanpa `overwrite`, nama yang sudah ada ditolak `409 composition_already_exists`. Komposisi `contoh` dilindungi. Setiap penimpaan menambah satu commit di default branch, jadi versi lama bisa dipulihkan dari riwayat GitHub.
 
 Balasan `202` memuat `id`, `status_url`, `video_url`, dan jumlah/ukuran aset R2 yang disnapshot. ID render yang sudah pernah dipesan menghasilkan `409 id_already_exists`; gunakan ID baru untuk render ulang. Ini mencegah dua workflow menimpa output dengan ID yang sama.
+
+Galat khusus `overwrite`:
+- `400 invalid_overwrite`: nilai bukan boolean, atau `overwrite: true` tanpa `html`.
+- `403 composition_protected`: `overwrite: true` pada komposisi `contoh`; dicek sebelum menyentuh R2 atau GitHub.
+- `409 composition_changed`: `index.html` berubah di antara pembacaan dan penulisan. Reservasi ID dilepas, jadi permintaan yang sama aman diulang.
 
 ### Status dan hasil
 
