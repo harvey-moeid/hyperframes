@@ -71,6 +71,19 @@ pada `wrangler.jsonc` maupun workflow deploy.
 2. Buka URL `*.workers.dev` Worker di browser (halaman web) atau lewat `curl` (JSON info).
 3. Uji di HP, atau di Chrome DevTools > Toggle device toolbar (iPhone SE 375px dan Pixel 7 412px).
 
+## Timpa komposisi
+
+Di mode **Tulis baru**, kotak centang **Timpa komposisi bila nama sudah ada** muncul tepat di bawah kolom nama komposisi.
+Kode ada di `worker/src/ui/client-overwrite.js`; kotak dibuat lewat JS (`initCompositionOverwrite`), jadi `markup.js` tidak berubah.
+
+- Tanpa centang, perilaku lama tetap: nama yang sudah ada ditolak (`409 composition_already_exists`).
+- Dicentang: dialog konfirmasi tampil, lalu payload dikirim dengan `overwrite: true` (lihat `RENDER-API.md`). Yang diganti hanya `index.html`; berkas di `assets/` tidak disentuh, dan versi lama tetap ada di riwayat commit GitHub.
+- Kotak hanya berlaku bila nama komposisi diisi dan payload memuat `html`. Tombol **Coba lagi** (tanpa `html`) dan nama otomatis (`web-ID`) tidak terpengaruh.
+- Komposisi `contoh` dilindungi: klien menolaknya lebih dulu dengan pesan jelas, dan Worker tetap menjawab `403 composition_protected`.
+- Setelah render berhasil dimulai, kotak dikosongkan agar penimpaan berikutnya selalu disengaja. Bila gagal atau dibatalkan di dialog, centang dipertahankan.
+- Pesan galat `composition_changed`, `composition_protected`, dan `invalid_overwrite` diterjemahkan lewat pembungkus `describeError`.
+- Tes: `worker/tests/composition-overwrite-ui.test.mjs` (sandbox `vm` dengan DOM tiruan, tanpa browser).
+
 ## Cinematic Prompt Studio (JalurTarot + studio lain)
 
 Halaman **Buat video** menyediakan Prompt Studio untuk menyusun brief konten dan menghasilkan prompt lengkap bagi AI coding agent.
