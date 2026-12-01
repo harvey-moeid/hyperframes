@@ -5,7 +5,8 @@
  * oleh GitHub Actions (.github/workflows/render-video.yml); Worker hanya
  *   1. menerima permintaan render (POST /render, dilindungi x-api-key),
  *   2. bila body memuat `html`: meng-commit isinya ke repo sebagai komposisi baru
- *      lewat GitHub Contents API (cloudflare-free/compositions/<nama>/index.html),
+ *      lewat GitHub Contents API (cloudflare-free/compositions/<nama>/index.html);
+ *      komposisi yang sudah ada hanya ditimpa bila body memuat `overwrite: true`,
  *   2b. menerima aset biner (mis. video avatar HeyGen) lewat POST /asset dan
  *      meng-commit-nya ke cloudflare-free/compositions/<nama>/assets/<file>,
  *   3. memicu repository_dispatch (event: render-video) ke repo fork,
@@ -206,21 +207,30 @@ async function route(request, env) {
 /**
  * Commit cloudflare-free/compositions/<composition>/index.html ke default branch
  * lewat Contents API. Tanpa `sha` di body, GitHub menolak (422) bila file sudah
- * ada, sehingga komposisi yang sudah ada tidak pernah tertimpa.
+ * ada, sehingga komposisi yang sudah ada tidak tertimpa secara tidak sengaja.
+ * Dengan `overwrite` true, sha file lama (bila ada) dicari dan disertakan di body PUT,
+ * sehingga komposisi yang sudah ada diganti isinya (GitHub membalas 200, bukan 201).
  * Mengembalikan { ok: true, sha } atau { ok: false, status }.
  */
-async function commitComposition(env, composition, html) {
+async function commitComposition(env, composition, html, overwrite = false) {
   const path = `cloudflare-free/compositions/${composition}/index.html`;
+  const body = {
+    message: `chore(cloudflare-free): komposisi ${composition} dari halaman web`,
+    content: toBase64(html),
+  };
+  if (overwrite) {
+    const existingSha = await getExistingSha(env, path);
+    if (existingSha) body.sha = existingSha;
+  }
+
   const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/contents/${path}`, {
     method: "PUT",
     headers: githubHeaders(env),
-    body: JSON.stringify({
-      message: `chore(cloudflare-free): komposisi ${composition} dari halaman web`,
-      content: toBase64(html),
-    }),
+    body: JSON.stringify(body),
   });
 
-  if (res.status !== 201) {
+  // 201 = file baru, 200 = file ditimpa (hanya mungkin bila overwrite).
+  if (res.status !== 201 && !(overwrite && res.status === 200)) {
     const detail = (await res.text()).slice(0, 200);
     console.error("commit_failed", res.status, detail);
     return { ok: false, status: res.status };
@@ -454,7 +464,7 @@ async function handleLargeAsset(request, env, composition, filename) {
   );
 }
 
-/** POST /render  body: { id?, composition?, quality?, html?, sha? } → 202 */
+/** POST /render  body: { id?, composition?, quality?, html?, overwrite?, sha? } → 202 */
 async function handleRender(request, env, origin) {
   if (!env.API_KEY || !env.GITHUB_TOKEN || !env.VIDEOS || !REPO_RE.test(env.GITHUB_REPO ?? "")) {
     return json({ error: "server_not_configured" }, 500);
@@ -508,6 +518,16 @@ async function handleRender(request, env, origin) {
     }
   }
 
+  // `overwrite` hanya bermakna bersama `html` dan harus boolean sungguhan. Komposisi
+  // "contoh" dipakai sebagai templat/default, jadi tidak pernah boleh ditimpa.
+  const overwrite = body.overwrite === true;
+  if (body.overwrite !== undefined && (typeof body.overwrite !== "boolean" || (overwrite && !hasHtml))) {
+    return json({ error: "invalid_overwrite" }, 400);
+  }
+  if (overwrite && composition === DEFAULT_COMPOSITION) {
+    return json({ error: "composition_protected", composition }, 403);
+  }
+
   // Reservasi create-once di R2 bersifat atomik: dua request serentak untuk ID sama
   // tidak dapat sama-sama mengirim GitHub repository_dispatch.
   const reserved = await reserveRender(env.VIDEOS, id, {
@@ -523,9 +543,13 @@ async function handleRender(request, env, origin) {
     // Komposisi baru: commit dahulu, lalu workflow checkout SHA persis ini.
     let commitSha;
     if (hasHtml) {
-      const commit = await commitComposition(env, composition, body.html);
+      const commit = await commitComposition(env, composition, body.html, overwrite);
       if (!commit.ok) {
         await releaseRender(env.VIDEOS, id);
+        if (overwrite && (commit.status === 409 || commit.status === 422)) {
+          // sha file berubah di antara pembacaan dan penulisan: aman diulang.
+          return json({ error: "composition_changed", composition }, 409);
+        }
         if (commit.status === 422) {
           return json({ error: "composition_already_exists", composition }, 409);
         }
