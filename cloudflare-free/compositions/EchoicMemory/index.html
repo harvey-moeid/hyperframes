@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echoic Memory - Byga.AI (Ultimate Lip-Sync)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background-color: #000; overflow: hidden; font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        #composition { position: relative; width: 1080px; height: 1920px; background-color: #1a1a2e; overflow: hidden; transform-origin: center center; }
+        #background-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .clip { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; visibility: hidden; z-index: 2; }
+        .char-wrapper { position: absolute; bottom: 320px; width: 700px; height: 1400px; z-index: 10; }
+        .char-wrapper.wife { left: 50%; transform: translateX(-50%); }
+        .char-wrapper.husband { left: 50%; transform: translateX(-50%); }
+        .character-img { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.4)); }
+        .face-overlay { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; }
+        .viseme { visibility: hidden; }
+        .eye-lid { transform-origin: center; }
+        .text-overlay { position: absolute; top: 150px; width: 80%; text-align: center; color: #ffffff; font-size: 64px; font-weight: 800; line-height: 1.2; text-shadow: 0 4px 12px rgba(0,0,0,0.8); z-index: 20; opacity: 0; }
+        .sub-text { font-size: 48px; font-weight: 600; color: #ffd166; margin-top: 20px; }
+        .hah-text { font-size: 160px; font-weight: 900; color: #ef476f; text-shadow: 0 8px 24px rgba(0,0,0,0.8); position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); z-index: 30; opacity: 0; }
+        .visual-metaphor { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; z-index: 15; opacity: 0; }
+        .cta-box { position: absolute; bottom: 320px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 2px solid #ffd166; border-radius: 24px; padding: 30px 50px; text-align: center; color: #fff; font-size: 40px; font-weight: 600; z-index: 40; opacity: 0; }
+    </style>
+</head>
+<body>
+<div id="composition" data-composition-id="byga-echoic-memory" data-width="1080" data-height="1920">
+
+    <!-- Latar (sama seperti sebelumnya) -->
+    <svg id="background-layer" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2A2438"/><stop offset="100%" stop-color="#1A1526"/></linearGradient>
+            <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3D3559"/><stop offset="100%" stop-color="#1E1A2E"/></linearGradient>
+            <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFD166" stop-opacity="0.6"/><stop offset="100%" stop-color="#FFD166" stop-opacity="0"/></radialGradient>
+            <linearGradient id="nightSky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+            <radialGradient id="vignette" cx="50%" cy="50%" r="70%"><stop offset="60%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#000000" stop-opacity="0.7"/></radialGradient>
+        </defs>
+        <rect x="0" y="0" width="1080" height="1400" fill="url(#wallGrad)"/>
+        <rect x="0" y="1400" width="1080" height="520" fill="url(#floorGrad)"/>
+        <line x1="0" y1="1400" x2="1080" y2="1400" stroke="#4A4166" stroke-width="8"/>
+        <ellipse cx="540" cy="1650" rx="450" ry="120" fill="#4A3F6B" opacity="0.6"/>
+        <g transform="translate(150, 300)">
+            <rect x="0" y="0" width="300" height="400" rx="10" fill="url(#nightSky)" stroke="#5A4F7B" stroke-width="12"/>
+            <circle cx="200" cy="100" r="40" fill="#FFF8DC"/><circle cx="215" cy="90" r="35" fill="url(#nightSky)"/>
+            <circle cx="80" cy="80" r="3" fill="#FFF"/><circle cx="120" cy="150" r="2" fill="#FFF"/><circle cx="60" cy="200" r="2.5" fill="#FFF"/><circle cx="250" cy="250" r="2" fill="#FFF"/><circle cx="100" cy="300" r="3" fill="#FFF"/>
+            <path d="M-20 0 Q 20 200 -20 400 L0 400 L0 0 Z" fill="#6B5B95" opacity="0.8"/>
+            <path d="M320 0 Q 280 200 320 400 L300 400 L300 0 Z" fill="#6B5B95" opacity="0.8"/>
+        </g>
+        <g transform="translate(540, 1250)">
+            <rect x="-350" y="-50" width="700" height="200" rx="30" fill="#5B4A6B"/>
+            <rect x="-350" y="-80" width="700" height="80" rx="30" fill="#6B5A7B"/>
+            <rect x="-280" y="-20" width="150" height="100" rx="15" fill="#7A6A8B" opacity="0.8"/>
+            <rect x="-100" y="-20" width="150" height="100" rx="15" fill="#7A6A8B" opacity="0.8"/>
+            <rect x="80" y="-20" width="150" height="100" rx="15" fill="#7A6A8B" opacity="0.8"/>
+            <rect x="-380" y="-30" width="60" height="180" rx="20" fill="#5B4A6B"/>
+            <rect x="320" y="-30" width="60" height="180" rx="20" fill="#5B4A6B"/>
+        </g>
+        <g transform="translate(540, 200)">
+            <line x1="0" y1="-200" x2="0" y2="0" stroke="#2A2438" stroke-width="4"/>
+            <path d="M-80 0 Q 0 60 80 0 L 60 -20 L -60 -20 Z" fill="#FFD166"/>
+            <ellipse cx="0" cy="30" rx="60" ry="15" fill="#FFD166" opacity="0.5"/>
+        </g>
+        <circle cx="540" cy="250" r="300" fill="url(#lampGlow)"/>
+        <g transform="translate(950, 1200)">
+            <path d="M-40 0 L40 0 L30 100 L-30 100 Z" fill="#8B5A3C"/>
+            <rect x="-45" y="-10" width="90" height="20" rx="5" fill="#A06A4C"/>
+            <ellipse cx="-30" cy="-30" rx="20" ry="50" fill="#2D6B4F" transform="rotate(-20 -30 -30)"/>
+            <ellipse cx="30" cy="-30" rx="20" ry="50" fill="#3D7B5F" transform="rotate(20 30 -30)"/>
+            <ellipse cx="0" cy="-50" rx="20" ry="60" fill="#2D6B4F"/>
+        </g>
+        <g transform="translate(130, 1250)">
+            <path d="M-30 0 L30 0 L20 80 L-20 80 Z" fill="#8B5A3C"/>
+            <ellipse cx="-20" cy="-25" rx="15" ry="40" fill="#2D6B4F" transform="rotate(-15 -20 -25)"/>
+            <ellipse cx="20" cy="-25" rx="15" ry="40" fill="#3D7B5F" transform="rotate(15 20 -25)"/>
+            <ellipse cx="0" cy="-40" rx="15" ry="50" fill="#2D6B4F"/>
+        </g>
+        <g transform="translate(800, 500)">
+            <rect x="0" y="0" width="150" height="180" fill="#3D3559" stroke="#5A4F7B" stroke-width="8"/>
+            <rect x="15" y="15" width="120" height="150" fill="#2A2438"/>
+            <path d="M15 150 L 50 100 L 80 120 L 110 80 L 135 150 Z" fill="#4A4166"/>
+            <circle cx="100" cy="50" r="15" fill="#FFD166" opacity="0.8"/>
+        </g>
+        <rect x="0" y="0" width="1080" height="1920" fill="url(#vignette)" pointer-events="none"/>
+    </svg>
+
+    <audio id="main-audio" src="assets/omnivoice-930002c0.wav" data-start="0" data-duration="98.04" data-track-index="0"></audio>
+
+    <!-- ============================================================
+         TEMPLATE VISEME (12 bentuk mulut) — dipakai berulang
+         ============================================================ -->
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <g id="viseme-set">
+                <!-- sil: mulut tertutup -->
+                <path class="viseme v-sil" d="M180 208 Q200 218 220 208" fill="none" stroke="#5B3A2A" stroke-width="4" stroke-linecap="round"/>
+                <!-- A: buka lebar -->
+                <ellipse class="viseme v-A" cx="200" cy="210" rx="28" ry="18" fill="#5B3A2A"/>
+                <path class="viseme v-A" d="M172 210 Q200 200 228 210" fill="none" stroke="#7A3B2E" stroke-width="2"/>
+                <!-- E: sedang, melebar -->
+                <ellipse class="viseme v-E" cx="200" cy="210" rx="22" ry="10" fill="#5B3A2A"/>
+                <!-- I: sempit melebar -->
+                <ellipse class="viseme v-I" cx="200" cy="210" rx="24" ry="6" fill="#5B3A2A"/>
+                <!-- O: bulat -->
+                <ellipse class="viseme v-O" cx="200" cy="210" rx="14" ry="14" fill="#5B3A2A"/>
+                <!-- U: monyong -->
+                <ellipse class="viseme v-U" cx="200" cy="210" rx="12" ry="12" fill="#5B3A2A"/>
+                <!-- M: bibir rapat -->
+                <path class="viseme v-M" d="M182 208 L218 208" stroke="#5B3A2A" stroke-width="6" stroke-linecap="round"/>
+                <!-- F: bibir bawah ke gigi -->
+                <path class="viseme v-F" d="M182 206 Q200 214 218 206" fill="#FFF" stroke="#5B3A2A" stroke-width="3"/>
+                <!-- L: lidah -->
+                <ellipse class="viseme v-L" cx="200" cy="212" rx="18" ry="12" fill="#5B3A2A"/>
+                <ellipse class="viseme v-L" cx="200" cy="208" rx="10" ry="5" fill="#E88B7B"/>
+                <!-- S: gigi rapat -->
+                <path class="viseme v-S" d="M182 208 Q200 212 218 208" fill="#FFF" stroke="#5B3A2A" stroke-width="3"/>
+                <!-- R: bergetar -->
+                <ellipse class="viseme v-R" cx="200" cy="210" rx="16" ry="10" fill="#5B3A2A"/>
+                <!-- K: belakang -->
+                <ellipse class="viseme v-K" cx="200" cy="212" rx="20" ry="14" fill="#5B3A2A"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- ============ SCENE 1 ============ -->
+    <div id="scene1" class="clip" data-start="0" data-duration="5" data-track-index="1">
+        <div class="char-wrapper husband" id="wrap-h1">
+            <img src="assets/suami.svg" class="character-img">
+            <svg class="face-overlay" viewBox="0 0 400 800">
+                <g id="mouth-h1"><use href="#viseme-set"/></g>
+                <ellipse id="eye-lid-h1-l" class="eye-lid" cx="165" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+                <ellipse id="eye-lid-h1-r" class="eye-lid" cx="235" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+            </svg>
+        </div>
+        <div class="char-wrapper wife" id="wrap-w1" style="transform: translateX(-50%) scale(0.9); left: 30%; bottom: 350px; opacity: 0.8;">
+            <img src="assets/istri.svg" class="character-img">
+            <svg class="face-overlay" viewBox="0 0 400 800">
+                <g id="mouth-w1"><use href="#viseme-set"/></g>
+                <ellipse id="eye-lid-w1-l" class="eye-lid" cx="165" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+                <ellipse id="eye-lid-w1-r" class="eye-lid" cx="235" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+            </svg>
+        </div>
+        <div class="text-overlay" id="text-hook">Coba jujur,<br>pernah nggak istrimu nanya?</div>
+    </div>
+
+    <!-- SCENE 2 -->
+    <div id="scene2" class="clip" data-start="5" data-duration="7" data-track-index="1">
+        <div class="char-wrapper husband" id="wrap-h2">
+            <img src="assets/suami.svg" class="character-img">
+            <svg class="face-overlay" viewBox="0 0 400 800">
+                <g id="mouth-h2"><use href="#viseme-set"/></g>
+                <ellipse id="eye-lid-h2-l" class="eye-lid" cx="165" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+                <ellipse id="eye-lid-h2-r" class="eye-lid" cx="235" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+            </svg>
+        </div>
+        <div class="hah-text" id="text-hah">HAH?</div>
+    </div>
+
+    <!-- SCENE 3 -->
+    <div id="scene3" class="clip" data-start="12" data-duration="5" data-track-index="1">
+        <div class="char-wrapper husband" id="wrap-h3">
+            <img src="assets/suami.svg" class="character-img">
+            <svg class="face-overlay" viewBox="0 0 400 800">
+                <g id="mouth-h3"><use href="#viseme-set"/></g>
+                <ellipse id="eye-lid-h3-l" class="eye-lid" cx="165" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+                <ellipse id="eye-lid-h3-r" class="eye-lid" cx="235" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+            </svg>
+        </div>
+        <div class="text-overlay" id="text-relevance">Kamu spontan jawab,<br><span class="sub-text">"HAH?"</span></div>
+    </div>
+
+    <!-- SCENE 4 -->
+    <div id="scene4" class="clip" data-start="17" data-duration="8" data-track-index="1">
+        <div class="char-wrapper husband" id="wrap-h4" style="opacity: 0.3;">
+            <img src="assets/suami.svg" class="character-img">
+            <svg class="face-overlay" viewBox="0 0 400 800">
+                <g id="mouth-h4"><use href="#viseme-set"/></g>
+                <ellipse id="eye-lid-h4-l" class="eye-lid" cx="165" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+                <ellipse id="eye-lid-h4-r" class="eye-lid" cx="235" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+            </svg>
+        </div>
+        <div class="text-overlay" id="text-mic">Telinga = Mikrofon<br>Otak = Komputer</div>
+        <svg class="visual-metaphor" id="svg-metaphor" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#ffd166" stroke-width="4" stroke-dasharray="10 10"/>
+            <path d="M70 100 L130 100 M100 70 L100 130" stroke="#ef476f" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="20" fill="#ef476f"/>
+        </svg>
+    </div>
+
+    <!-- SCENE 5 -->
+    <div id="scene5" class="clip" data-start="25" data-duration="12" data-track-index="1">
+        <div class="text-overlay" id="text-echoic" style="font-size: 80px; top: 20%;">ECHOIC<br>MEMORY<div class="sub-text" style="font-size: 36px; margin-top: 10px;">(Memori Gema)</div></div>
+        <svg class="visual-metaphor" id="svg-waves" viewBox="0 0 200 200" style="top: 60%;">
+            <path d="M20 100 Q 50 50, 80 100 T 140 100 T 180 100" fill="none" stroke="#06d6a0" stroke-width="6" stroke-linecap="round"/>
+            <path d="M20 120 Q 50 70, 80 120 T 140 120 T 180 120" fill="none" stroke="#118ab2" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- SCENE 6 -->
+    <div id="scene6" class="clip" data-start="37" data-duration="9" data-track-index="1">
+        <div class="char-wrapper husband" id="wrap-h6">
+            <img src="assets/suami.svg" class="character-img">
+            <svg class="face-overlay" viewBox="0 0 400 800">
+                <g id="mouth-h6"><use href="#viseme-set"/></g>
+                <ellipse id="eye-lid-h6-l" class="eye-lid" cx="165" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+                <ellipse id="eye-lid-h6-r" class="eye-lid" cx="235" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+            </svg>
+        </div>
+        <div class="text-overlay" id="text-distract">Perhatianmu<br>teralihkan...</div>
+        <div id="distract-glow" style="position: absolute; width: 100%; height: 100%; background: radial-gradient(circle, rgba(255,209,102,0.3) 0%, transparent 70%); opacity: 0; z-index: 5;"></div>
+    </div>
+
+    <!-- SCENE 7 -->
+    <div id="scene7" class="clip" data-start="46" data-duration="4" data-track-index="1">
+        <div class="char-wrapper husband" id="wrap-h7">
+            <img src="assets/suami.svg" class="character-img">
+            <svg class="face-overlay" viewBox="0 0 400 800">
+                <g id="mouth-h7"><use href="#viseme-set"/></g>
+                <ellipse id="eye-lid-h7-l" class="eye-lid" cx="165" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+                <ellipse id="eye-lid-h7-r" class="eye-lid" cx="235" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+            </svg>
+        </div>
+        <div class="hah-text" id="text-hah-2" style="color: #ffd166;">HAH?</div>
+    </div>
+
+    <!-- SCENE 8 -->
+    <div id="scene8" class="clip" data-start="50" data-duration="10" data-track-index="1">
+        <div class="char-wrapper husband" id="wrap-h8">
+            <img src="assets/suami.svg" class="character-img">
+            <svg class="face-overlay" viewBox="0 0 400 800">
+                <g id="mouth-h8"><use href="#viseme-set"/></g>
+                <ellipse id="eye-lid-h8-l" class="eye-lid" cx="165" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+                <ellipse id="eye-lid-h8-r" class="eye-lid" cx="235" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+            </svg>
+        </div>
+        <div class="text-overlay" id="text-payoff">2 detik kemudian...<br><span class="sub-text">"Oh iya, tadi kamu tanya apa?"</span></div>
+    </div>
+
+    <!-- SCENE 9 -->
+    <div id="scene9" class="clip" data-start="60" data-duration="7" data-track-index="1">
+        <div class="char-wrapper wife" id="wrap-w9">
+            <img src="assets/istri.svg" class="character-img">
+            <svg class="face-overlay" viewBox="0 0 400 800">
+                <g id="mouth-w9"><use href="#viseme-set"/></g>
+                <ellipse id="eye-lid-w9-l" class="eye-lid" cx="165" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+                <ellipse id="eye-lid-w9-r" class="eye-lid" cx="235" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+            </svg>
+        </div>
+        <div class="text-overlay" id="text-cta1">Menurutmu, dia bakal percaya<br>penjelasan ilmiah ini?</div>
+    </div>
+
+    <!-- SCENE 10 -->
+    <div id="scene10" class="clip" data-start="67" data-duration="9" data-track-index="1">
+        <div class="text-overlay" id="text-solution" style="font-size: 56px;">
+            <span style="color: #06d6a0;">Suami:</span> Tahan refleks, bilang "Hah?"<br><br>
+            <span style="color: #ef476f;">Istri:</span> Panggil namanya dulu!
+        </div>
+    </div>
+
+    <!-- SCENE 11 -->
+    <div id="scene11" class="clip" data-start="76" data-duration="9" data-track-index="1">
+        <div class="char-wrapper husband" id="wrap-h11" style="opacity: 0.5;">
+            <img src="assets/suami.svg" class="character-img">
+            <svg class="face-overlay" viewBox="0 0 400 800">
+                <g id="mouth-h11"><use href="#viseme-set"/></g>
+                <ellipse id="eye-lid-h11-l" class="eye-lid" cx="165" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+                <ellipse id="eye-lid-h11-r" class="eye-lid" cx="235" cy="140" rx="16" ry="0" fill="#E8B48B"/>
+            </svg>
+        </div>
+        <div class="text-overlay" id="text-interaction">Tim Suami atau Tim Istri?</div>
+    </div>
+
+    <!-- SCENE 12 -->
+    <div id="scene12" class="clip" data-start="85" data-duration="13.04" data-track-index="1">
+        <div class="text-overlay" id="text-final" style="font-size: 72px;">Tulis di Komentar!</div>
+        <div class="cta-box" id="cta-box">👇 KOMENTAR DI BAWAH 👇</div>
+    </div>
+</div>
+
+<script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["byga-echoic-memory"] = tl;
+
+    /* ============================================================
+       HELPER: Viseme toggle
+       ============================================================ */
+    function setViseme(mouthId, viseme, time, duration = 0.06) {
+        const mouthEl = document.querySelector("#" + mouthId);
+        if (!mouthEl) return;
+        const all = mouthEl.querySelectorAll(".viseme");
+        all.forEach(v => {
+            const isTarget = v.classList.contains("v-" + viseme);
+            tl.to(v, { autoAlpha: isTarget ? 1 : 0, duration: duration, ease: "none" }, time);
+        });
+    }
+
+    function blink(eyeL, eyeR, time, duration = 0.15) {
+        tl.to(eyeL, { attr: { ry: 16 }, duration: duration / 2, ease: "power2.in" }, time)
+          .to(eyeL, { attr: { ry: 0 }, duration: duration / 2, ease: "power2.out" }, time + duration / 2)
+          .to(eyeR, { attr: { ry: 16 }, duration: duration / 2, ease: "power2.in" }, time)
+          .to(eyeR, { attr: { ry: 0 }, duration: duration / 2, ease: "power2.out" }, time + duration / 2);
+    }
+
+    /* ============================================================
+       LIP-SYNC GENERATOR
+       Berdasarkan fonem pertama tiap kata dari data `words`
+       ============================================================ */
+    function lipSync(mouthId, text, startTime, endTime) {
+        if (!text) return;
+        const clean = text.replace(/[^a-zA-Z]/g, "").toLowerCase();
+        if (!clean) return;
+        const firstChar = clean[0];
+        let viseme = "sil";
+        if ("ai".includes(firstChar)) viseme = "A";
+        else if ("ei".includes(firstChar)) viseme = "E";
+        else if (firstChar === "i") viseme = "I";
+        else if (firstChar === "o") viseme = "O";
+        else if (firstChar === "u") viseme = "U";
+        else if ("mbp".includes(firstChar)) viseme = "M";
+        else if ("fv".includes(firstChar)) viseme = "F";
+        else if ("lndt".includes(firstChar)) viseme = "L";
+        else if ("szc".includes(firstChar)) viseme = "S";
+        else if (firstChar === "r") viseme = "R";
+        else if ("kg".includes(firstChar)) viseme = "K";
+        else viseme = "E";
+
+        const dur = Math.min(0.15, Math.max(0.06, endTime - startTime));
+        setViseme(mouthId, viseme, startTime, dur * 0.6);
+        setViseme(mouthId, "sil", endTime, dur * 0.4);
+    }
+
+    /* ============================================================
+       SCENE 1 — Hook (0–5s)
+       Istri bicara: "Coba jujur, pernah nggak istrimu nanya..."
+       ============================================================ */
+    tl.fromTo("#scene1", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 0)
+      .fromTo("#wrap-h1", { y: 100, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "back.out(1.7)" }, 0.2)
+      .fromTo("#wrap-w1", { y: 100, autoAlpha: 0 }, { y: 0, autoAlpha: 0.8, duration: 0.8, ease: "power2.out" }, 0.4)
+      .fromTo("#text-hook", { y: -50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out" }, 0.6)
+      .to("#text-hook", { autoAlpha: 0, duration: 0.5 }, 4.5)
+      .to("#scene1", { autoAlpha: 0, duration: 0.5 }, 4.5);
+
+    // Lip-sync istri per kata (timestamp dari data words)
+    [
+        ["Coba", 0.08, 0.33], ["jujur,", 0.33, 0.86], ["pernah", 1.19, 1.39],
+        ["nggak", 1.39, 1.67], ["istrimu", 1.67, 2.38], ["nanya", 2.44, 2.79]
+    ].forEach(([t, s, e]) => lipSync("mouth-w1", t, s, e));
+    blink("#eye-lid-w1-l", "#eye-lid-w1-r", 2.5);
+    blink("#eye-lid-w1-l", "#eye-lid-w1-r", 4.0);
+
+    /* ============================================================
+       SCENE 2 — HAH? (5–12s)
+       Suami: "Kamu spontan jawab, ha?"
+       ============================================================ */
+    tl.fromTo("#scene2", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 5)
+      .fromTo("#wrap-h2", { scale: 1.1, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: "power2.out" }, 5)
+      .fromTo("#text-hah", { scale: 0, autoAlpha: 0, rotation: -15 }, { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 6.75)
+      .to("#text-hah", { y: -20, duration: 0.3, yoyo: true, repeat: 1 }, 7.5)
+      .to("#text-hah", { autoAlpha: 0, duration: 0.5 }, 8.5)
+      .to("#scene2", { autoAlpha: 0, duration: 0.5 }, 11.5);
+
+    [
+        ["Kamu", 5.31, 5.48], ["spontan", 5.48, 6.19], ["jawab,", 6.27, 6.75], ["ha?", 6.75, 7.64]
+    ].forEach(([t, s, e]) => lipSync("mouth-h2", t, s, e));
+    blink("#eye-lid-h2-l", "#eye-lid-h2-r", 5.5);
+    blink("#eye-lid-h2-l", "#eye-lid-h2-r", 8.5);
+
+    /* ============================================================
+       SCENE 3 — Relevance (12–17s)
+       Suami: "Tapi anehnya belum sempat dia mengulang, kamu malah bisa menjawab pertanyaannya."
+       ============================================================ */
+    tl.fromTo("#scene3", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 12)
+      .fromTo("#wrap-h3", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6 }, 12.2)
+      .fromTo("#text-relevance", { x: -50, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6 }, 12.5)
+      .to("#text-relevance", { autoAlpha: 0, duration: 0.5 }, 16.5)
+      .to("#scene3", { autoAlpha: 0, duration: 0.5 }, 16.5);
+
+    [
+        ["Tapi", 7.87, 7.91], ["anehnya", 7.91, 8.37], ["belum", 8.37, 8.51],
+        ["sempat", 8.83, 9.1], ["dia", 9.1, 9.3], ["mengulang,", 9.3, 10.12],
+        ["kamu", 10.12, 10.36], ["malah", 10.36, 10.66], ["bisa", 10.66, 10.86],
+        ["menjawab", 10.89, 11.38], ["pertanyaannya.", 11.5, 12.24]
+    ].forEach(([t, s, e]) => lipSync("mouth-h3", t, s, e));
+    blink("#eye-lid-h3-l", "#eye-lid-h3-r", 14.5);
+
+    /* ============================================================
+       SCENE 4 — Metaphor (17–25s)
+       ============================================================ */
+    tl.fromTo("#scene4", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 17)
+      .fromTo("#wrap-h4", { scale: 0.9, autoAlpha: 0 }, { scale: 0.9, autoAlpha: 0.3, duration: 0.5 }, 17.2)
+      .fromTo("#text-mic", { y: -30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6 }, 17.5)
+      .fromTo("#svg-metaphor", { scale: 0.5, autoAlpha: 0, rotation: 0 }, { scale: 1, autoAlpha: 1, rotation: 180, duration: 1.5, ease: "power2.inOut" }, 18)
+      .to("#text-mic", { autoAlpha: 0, duration: 0.5 }, 24.5)
+      .to("#scene4", { autoAlpha: 0, duration: 0.5 }, 24.5);
+
+    /* ============================================================
+       SCENE 5 — Echoic Memory (25–37s)
+       ============================================================ */
+    tl.fromTo("#scene5", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 25)
+      .fromTo("#text-echoic", { scale: 0.8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.8, ease: "back.out(1.5)" }, 25.2)
+      .fromTo("#svg-waves", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 25.5)
+      .to("#svg-waves", { rotation: 360, duration: 4, ease: "none" }, 26)
+      .to("#text-echoic", { autoAlpha: 0, duration: 0.5 }, 36.5)
+      .to("#scene5", { autoAlpha: 0, duration: 0.5 }, 36.5);
+
+    /* ============================================================
+       SCENE 6 — Distraction (37–46s)
+       ============================================================ */
+    tl.fromTo("#scene6", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 37)
+      .fromTo("#wrap-h6", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 37.2)
+      .fromTo("#text-distract", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 37.5)
+      .fromTo("#distract-glow", { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1.5, duration: 2 }, 39)
+      .to("#text-distract", { autoAlpha: 0, duration: 0.5 }, 45.5)
+      .to("#scene6", { autoAlpha: 0, duration: 0.5 }, 45.5);
+
+    [
+        ["Jadi", 37.23, 37.25], ["ketika", 37.25, 37.58], ["perhatianmu", 37.62, 38.32],
+        ["sedang", 38.32, 38.67], ["teralihkan,", 38.69, 39.44], ["suara", 39.44, 39.75],
+        ["istrimu", 39.75, 40.19], ["sebenarnya", 40.19, 40.75], ["sudah", 40.86, 41.15],
+        ["tertangkap.", 41.15, 42.08]
+    ].forEach(([t, s, e]) => lipSync("mouth-h6", t, s, e));
+    blink("#eye-lid-h6-l", "#eye-lid-h6-r", 38.5);
+    blink("#eye-lid-h6-l", "#eye-lid-h6-r", 41.0);
+    blink("#eye-lid-h6-l", "#eye-lid-h6-r", 44.0);
+
+    /* ============================================================
+       SCENE 7 — Payoff HAH? (46–50s)
+       Suami: "Makanya mulutmu keburu bilang, hah?"
+       ============================================================ */
+    tl.fromTo("#scene7", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 46)
+      .fromTo("#wrap-h7", { scale: 1.05, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5 }, 46)
+      .fromTo("#text-hah-2", { scale: 0, autoAlpha: 0 }, { scale: 1.2, autoAlpha: 1, duration: 0.5, ease: "back.out(2)" }, 48.5)
+      .to("#text-hah-2", { scale: 1, duration: 0.3 }, 49.5)
+      .to("#scene7", { autoAlpha: 0, duration: 0.5 }, 49.5);
+
+    [
+        ["Makanya", 46.24, 46.53], ["mulutmu", 46.53, 46.93], ["keburu", 47.16, 47.44],
+        ["bilang,", 47.44, 47.89], ["hah?", 48.47, 49.04]
+    ].forEach(([t, s, e]) => lipSync("mouth-h7", t, s, e));
+    blink("#eye-lid-h7-l", "#eye-lid-h7-r", 46.8);
+    blink("#eye-lid-h7-l", "#eye-lid-h7-r", 49.0);
+
+    /* ============================================================
+       SCENE 8 — 2 Detik Kemudian (50–60s)
+       Suami: "Lalu 2 detik kemudian. Oh iya, tadi kamu tanya apa, sekarang..."
+       ============================================================ */
+    tl.fromTo("#scene8", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 50)
+      .fromTo("#wrap-h8", { y: -20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6 }, 50.2)
+      .fromTo("#text-payoff", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 50.8)
+      .to("#text-payoff", { autoAlpha: 0, duration: 0.5 }, 59.5)
+      .to("#scene8", { autoAlpha: 0, duration: 0.5 }, 59.5);
+
+    [
+        ["Lalu", 49.12, 49.38], ["2", 49.38, 49.62], ["detik", 49.66, 49.94],
+        ["kemudian.", 50.23, 50.78], ["Oh", 50.78, 51.27], ["iya,", 51.27, 51.62],
+        ["tadi", 51.62, 51.89], ["kamu", 52.23, 52.31], ["tanya", 52.31, 52.71],
+        ["apa,", 52.71, 53.15], ["sekarang", 53.48, 53.83]
+    ].forEach(([t, s, e]) => lipSync("mouth-h8", t, s, e));
+    blink("#eye-lid-h8-l", "#eye-lid-h8-r", 53.0);
+    blink("#eye-lid-h8-l", "#eye-lid-h8-r", 56.0);
+
+    /* ============================================================
+       SCENE 9 — CTA Istri (60–67s)
+       ============================================================ */
+    tl.fromTo("#scene9", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 60)
+      .fromTo("#wrap-w9", { scale: 0.9, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: "back.out(1.5)" }, 60.2)
+      .fromTo("#text-cta1", { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 60.8)
+      .to("#text-cta1", { autoAlpha: 0, duration: 0.5 }, 66.5)
+      .to("#scene9", { autoAlpha: 0, duration: 0.5 }, 66.5);
+
+    [
+        ["bayangkan", 53.83, 54.54], ["posisi", 54.58, 55.08], ["istrimu.", 55.08, 55.76],
+        ["Sudah", 56.2, 56.35], ["bertanya", 56.35, 56.85], ["sekali", 57.19, 57.36],
+        ["kamu", 57.36, 57.64], ["bilang", 57.64, 57.72], ["nggak", 58.43, 58.44],
+        ["dengar,", 58.44, 59.02], ["tapi", 59.02, 59.22], ["tiba-tiba", 59.22, 59.68],
+        ["bisa", 59.68, 59.89], ["menjawab.", 59.89, 60.44], ["Menurutmu,", 60.67, 61.3],
+        ["dia", 61.3, 61.33], ["bakal", 61.63, 61.99], ["percaya", 61.99, 62.55],
+        ["perjelasan", 62.81, 63.38], ["ilmiah", 63.38, 63.86], ["ini?", 63.86, 64.44]
+    ].forEach(([t, s, e]) => lipSync("mouth-w9", t, s, e));
+    blink("#eye-lid-w9-l", "#eye-lid-w9-r", 62.8);
+    blink("#eye-lid-w9-l", "#eye-lid-w9-r", 65.5);
+
+    /* ============================================================
+       SCENE 10 — Solusi (67–76s)
+       ============================================================ */
+    tl.fromTo("#scene10", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 67)
+      .fromTo("#text-solution", { autoAlpha: 0, scale: 0.95 }, { autoAlpha: 1, scale: 1, duration: 0.6 }, 67.5)
+      .to("#text-solution", { autoAlpha: 0, duration: 0.5 }, 75.5)
+      .to("#scene10", { autoAlpha: 0, duration: 0.5 }, 75.5);
+
+    /* ============================================================
+       SCENE 11 — Interaksi (76–85s)
+       ============================================================ */
+    tl.fromTo("#scene11", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 76)
+      .fromTo("#wrap-h11", { autoAlpha: 0 }, { autoAlpha: 0.5, duration: 0.5 }, 76.2)
+      .fromTo("#text-interaction", { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 76.8)
+      .to("#text-interaction", { autoAlpha: 0, duration: 0.5 }, 84.5)
+      .to("#scene11", { autoAlpha: 0, duration: 0.5 }, 84.5);
+
+    /* ============================================================
+       SCENE 12 — Final CTA (85–98.04s)
+       ============================================================ */
+    tl.fromTo("#scene12", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 85)
+      .fromTo("#text-final", { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: "elastic.out(1, 0.5)" }, 85.5)
+      .fromTo("#cta-box", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "back.out(1.5)" }, 86.5)
+      .to("#cta-box", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 1 }, 90)
+      .to("#cta-box", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 1 }, 94);
+</script>
+</body>
+</html>
