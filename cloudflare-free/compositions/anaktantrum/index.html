@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #1A1A1A;
+      color: #1E1E1E;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F7F3EC;
+    }
+
+    /* =========================================
+       BACKGROUND: SUASANA RUMAH (INLINE SVG)
+       ========================================= */
+    #room-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    /* Overlay untuk mengubah mood/suasana ruangan */
+    #mood-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: rgba(0,0,0,0); /* Default transparan */
+      transition: background 0.5s ease;
+    }
+
+    /* Ambient Floating Shapes (Efek Cahaya) */
+    .ambient-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 1;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+    .shape-1 { width: 500px; height: 500px; background: rgba(255, 255, 255, 0.6); top: -100px; left: -100px; }
+    .shape-2 { width: 400px; height: 400px; background: rgba(217, 93, 57, 0.4); bottom: 10%; right: -50px; }
+    .shape-3 { width: 600px; height: 600px; background: rgba(46, 94, 78, 0.3); top: 30%; left: -200px; }
+
+    /* =========================================
+       CONTENT & SCENE LAYOUT
+       ========================================= */
+    .clip {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 150px 120px 320px; /* Safe Zone */
+      z-index: 2;
+    }
+    .safe {
+      width: 100%;
+      max-width: 840px;
+      text-align: center;
+      position: relative;
+    }
+    
+    /* Typography */
+    .hook-text { font-size: 96px; font-weight: 800; color: #D95D39; text-transform: uppercase; line-height: 1.1; letter-spacing: -0.02em;}
+    .hook-text-dark { color: #F7F3EC; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+    .sub-text { font-size: 48px; font-weight: 500; color: #5A5A5A; margin-top: 24px; }
+    .sub-text-light { color: #E0E0E0; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+    .big-question { font-size: 140px; font-weight: 800; color: #D95D39; opacity: 0; text-shadow: 0 4px 20px rgba(217,93,57,0.3); }
+    .label { font-size: 56px; font-weight: 700; color: #2E5E4E; }
+    .label-light { color: #A5D6A7; }
+    .caption { font-size: 44px; font-weight: 500; color: #1E1E1E; line-height: 1.3; background: rgba(255,255,255,0.8); padding: 12px 24px; border-radius: 16px; display: inline-block;}
+    .caption-light { color: #F7F3EC; background: rgba(0,0,0,0.5); }
+    .summary-text { font-size: 72px; font-weight: 800; color: #2E5E4E; line-height: 1.15; }
+    .cta-text { font-size: 56px; font-weight: 700; color: #D95D39; }
+
+    /* UI & Icons */
+    .icon-hp { width: 160px; height: 260px; border: 8px solid #1E1E1E; border-radius: 24px; position: relative; margin: 32px auto; background: rgba(255,255,255,0.1); }
+    .icon-hp::after { content: ''; position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: 48px; height: 6px; background: #1E1E1E; border-radius: 3px; }
+    .cross { position: absolute; top: 50%; left: 50%; width: 120%; height: 12px; background: #D95D39; transform: translate(-50%, -50%) rotate(45deg); border-radius: 6px; box-shadow: 0 0 15px #D95D39;}
+    .cross::after { content: ''; position: absolute; inset: 0; background: #D95D39; transform: rotate(90deg); border-radius: 6px; }
+    
+    .character { width: 420px; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2)); }
+    .duo-layout { display: flex; justify-content: center; align-items: flex-end; gap: 20px; width: 100%; }
+    .duo-layout .father { width: 260px; }
+    .duo-layout .child { width: 200px; }
+
+    /* Waveform & Cycles */
+    .waveform { width: 100%; height: 120px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 32px; }
+    .waveform span { display: block; width: 12px; background: #D95D39; border-radius: 6px; height: 20px; box-shadow: 0 0 10px rgba(217,93,57,0.5);}
+    
+    .cycle-arrow { width: 400px; height: 400px; border: 8px dashed #2E5E4E; border-radius: 50%; position: relative; margin: 40px auto; }
+    .cycle-arrow::after { content: '↻'; position: absolute; top: -30px; right: 40px; font-size: 72px; color: #2E5E4E; }
+    
+    .brain-diagram { width: 300px; height: 240px; border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; background: #FFF; position: relative; margin: 24px auto; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 4px solid #E0E0E0;}
+    .brain-emo { position: absolute; right: 20%; top: 30%; width: 40%; height: 40%; background: #D95D39; border-radius: 50%; opacity: 0.8; }
+    .brain-logic { position: absolute; left: 20%; top: 30%; width: 40%; height: 40%; background: #2E5E4E; border-radius: 50%; opacity: 0.25; }
+
+    .two-panel { display: flex; gap: 24px; width: 100%; justify-content: center; }
+    .panel { flex: 1; padding: 32px 24px; border-radius: 24px; text-align: center; font-size: 40px; font-weight: 600; box-shadow: 0 10px 20px rgba(0,0,0,0.1);}
+    .panel.dark { background: #2A2A2A; color: #F7F3EC; }
+    .panel.light { background: #E8F0EA; color: #2E5E4E; }
+
+    .comment-icon { width: 120px; height: 96px; border: 6px solid #D95D39; border-radius: 24px; position: relative; margin: 32px auto; background: #FFF; }
+    .comment-icon::after { content: ''; position: absolute; bottom: -20px; left: 30px; width: 24px; height: 24px; background: #D95D39; clip-path: polygon(0 0, 100% 0, 0 100%); }
+  </style>
+</head>
+<body>
+
+  <!-- DEFINISI INLINE SVG KARAKTER -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <!-- KARAKTER ANAK -->
+      <g id="child-character">
+        <rect x="160" y="680" width="24" height="60" fill="#D88A5A" />
+        <rect x="216" y="680" width="24" height="60" fill="#D88A5A" />
+        <path d="M 140 740 Q 150 720 180 740 L 180 760 L 140 760 Z" fill="#333" />
+        <path d="M 220 740 Q 250 720 260 740 L 260 760 L 220 760 Z" fill="#333" />
+        <path d="M 130 440 L 270 440 L 290 700 L 110 700 Z" fill="#1A4A2E" stroke="#111" stroke-width="4"/>
+        <polygon points="150,500 160,520 150,540 140,520" fill="#3B8E53" />
+        <polygon points="210,530 220,550 210,570 200,550" fill="#3B8E53" />
+        <polygon points="250,600 260,620 250,640 240,620" fill="#3B8E53" />
+        <polygon points="150,630 160,650 150,670 140,650" fill="#3B8E53" />
+        <path d="M 140 220 Q 200 210 260 220 L 280 450 L 120 450 Z" fill="#5A5C38" stroke="#111" stroke-width="4"/>
+        <line x1="200" y1="215" x2="200" y2="450" stroke="#111" stroke-width="3" />
+        <path d="M 130 230 Q 100 260 100 350 L 120 380 L 140 350 Z" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <path d="M 270 230 Q 300 260 300 350 L 280 380 L 260 350 Z" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <rect x="185" y="180" width="30" height="30" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <ellipse cx="135" cy="150" rx="10" ry="18" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <ellipse cx="265" cy="150" rx="10" ry="18" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <rect x="140" y="80" width="120" height="110" rx="40" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <path d="M 135 90 Q 200 40 265 90 L 265 60 Q 200 10 135 60 Z" fill="#6B3E1B" stroke="#111" stroke-width="4" />
+        <line x1="140" y1="75" x2="260" y2="75" stroke="#111" stroke-width="2" />
+        <line x1="145" y1="60" x2="255" y2="60" stroke="#111" stroke-width="2" />
+        <line x1="155" y1="45" x2="245" y2="45" stroke="#111" stroke-width="2" />
+        <circle cx="170" cy="135" r="10" fill="#FFF" stroke="#111" stroke-width="3" />
+        <circle cx="170" cy="135" r="4" fill="#111" />
+        <circle cx="230" cy="135" r="10" fill="#FFF" stroke="#111" stroke-width="3" />
+        <circle cx="230" cy="135" r="4" fill="#111" />
+        <path d="M 200 140 L 195 155 L 205 155" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" />
+        <path d="M 180 170 Q 200 185 220 170" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" />
+      </g>
+
+      <!-- KARAKTER AYAH -->
+      <g id="father-character">
+        <rect x="150" y="500" width="40" height="200" fill="#1E1E1E" />
+        <rect x="210" y="500" width="40" height="200" fill="#1E1E1E" />
+        <path d="M 130 700 Q 150 680 190 700 L 190 730 L 130 730 Z" fill="#111" />
+        <path d="M 210 700 Q 250 680 270 700 L 270 730 L 210 730 Z" fill="#111" />
+        <path d="M 110 250 Q 200 220 290 250 L 270 520 L 130 520 Z" fill="#8B4513" stroke="#111" stroke-width="4"/>
+        <circle cx="160" cy="300" r="8" fill="#D4AF37" />
+        <circle cx="240" cy="300" r="8" fill="#D4AF37" />
+        <circle cx="200" cy="380" r="8" fill="#D4AF37" />
+        <circle cx="160" cy="460" r="8" fill="#D4AF37" />
+        <circle cx="240" cy="460" r="8" fill="#D4AF37" />
+        <path d="M 110 260 Q 80 350 90 450 L 120 450 L 130 320 Z" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <path d="M 290 260 Q 320 350 310 450 L 280 450 L 270 320 Z" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <rect x="175" y="200" width="50" height="40" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <rect x="130" y="80" width="140" height="130" rx="20" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <ellipse cx="125" cy="150" rx="10" ry="20" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <ellipse cx="275" cy="150" rx="10" ry="20" fill="#D88A5A" stroke="#111" stroke-width="4" />
+        <path d="M 130 100 Q 200 40 270 100 L 270 70 Q 200 10 130 70 Z" fill="#1E1E1E" stroke="#111" stroke-width="4" />
+        <circle cx="170" cy="140" r="8" fill="#FFF" stroke="#111" stroke-width="3" />
+        <circle cx="170" cy="140" r="3" fill="#111" />
+        <circle cx="230" cy="140" r="8" fill="#FFF" stroke="#111" stroke-width="3" />
+        <circle cx="230" cy="140" r="3" fill="#111" />
+        <path d="M 200 145 L 195 165 L 205 165" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" />
+        <path d="M 180 180 Q 200 195 220 180" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" />
+      </g>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="anaktantrum" data-start="0" data-duration="100" data-width="1080" data-height="1920">
+
+    <!-- BACKGROUND: SUASANA RUMAH (INLINE SVG) -->
+    <svg id="room-bg" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+      <!-- Dinding -->
+      <rect width="1080" height="1400" fill="#E8DFD1" />
+      <!-- Lantai -->
+      <rect y="1400" width="1080" height="520" fill="#C19A6B" />
+      <!-- Listplang (Baseboard) -->
+      <rect y="1380" width="1080" height="40" fill="#8B5A2B" />
+      
+      <!-- Karpet -->
+      <ellipse cx="540" cy="1650" rx="400" ry="150" fill="#A0522D" opacity="0.4" />
+      <ellipse cx="540" cy="1650" rx="350" ry="120" fill="#D2691E" opacity="0.3" />
+
+      <!-- Jendela -->
+      <rect x="120" y="250" width="300" height="400" rx="10" fill="#87CEEB" stroke="#5C3A21" stroke-width="20" />
+      <!-- Kaca Jendela -->
+      <line x1="270" y1="250" x2="270" y2="650" stroke="#5C3A21" stroke-width="12" />
+      <line x1="120" y1="450" x2="420" y2="450" stroke="#5C3A21" stroke-width="12" />
+      <!-- Awan di Jendela -->
+      <path d="M 150 350 Q 200 300 250 350 Q 300 320 350 380 Q 400 400 350 420 L 150 420 Z" fill="#FFF" opacity="0.8" />
+      
+      <!-- Bingkai Foto di Dinding -->
+      <rect x="700" y="300" width="240" height="300" fill="#FFF" stroke="#5C3A21" stroke-width="15" />
+      <rect x="730" y="330" width="180" height="240" fill="#D3D3D3" />
+      <!-- Gambar Abstrak dalam Bingkai -->
+      <circle cx="820" cy="450" r="60" fill="#A9A9A9" />
+      <path d="M 730 570 L 820 450 L 910 570 Z" fill="#808080" />
+
+      <!-- Tanaman Hias (Kiri Bawah) -->
+      <rect x="80" y="1250" width="100" height="150" rx="10" fill="#8B4513" />
+      <path d="M 130 1250 Q 80 1100 130 1050 Q 180 1100 130 1250 Z" fill="#2E8B57" />
+      <path d="M 130 1250 Q 50 1150 90 1100 Q 140 1150 130 1250 Z" fill="#3CB371" />
+      <path d="M 130 1250 Q 180 1150 170 1100 Q 120 1150 130 1250 Z" fill="#2E8B57" />
+
+      <!-- Lampu Gantung (Atas) -->
+      <line x1="540" y1="0" x2="540" y2="150" stroke="#333" stroke-width="6" />
+      <path d="M 480 150 L 600 150 L 560 250 L 520 250 Z" fill="#FFD700" opacity="0.8" />
+      <ellipse cx="540" cy="250" rx="20" ry="10" fill="#FFD700" />
+      <!-- Cahaya Lampu -->
+      <polygon points="480,150 600,150 800,1400 280,1400" fill="url(#lamp-glow)" opacity="0.15" />
+    </svg>
+
+    <!-- DEFINISI GRADIENT UNTUK CAHAYA LAMPU -->
+    <svg width="0" height="0" style="position:absolute;">
+      <defs>
+        <linearGradient id="lamp-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFD700" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FFD700" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- OVERLAY MOOD (Mengubah Suasana Ruangan) -->
+    <div id="mood-overlay"></div>
+
+    <!-- AMBIENT SHAPES -->
+    <div id="shape-1" class="ambient-shape shape-1"></div>
+    <div id="shape-2" class="ambient-shape shape-2"></div>
+    <div id="shape-3" class="ambient-shape shape-3"></div>
+
+    <!-- AUDIO -->
+    <audio id="narasi" class="clip" src="assets/omnivoice-4ede2286.wav"
+           data-start="0" data-duration="100" data-track-index="0"></audio>
+
+    <!-- SCENE 0: HOOK (0.2–4.6) -->
+    <section id="scene-hook" class="clip" data-start="0" data-duration="5" data-track-index="1">
+      <div class="safe">
+        <div id="hook-title" class="hook-text hook-text-dark">JANGAN<br>BENTAK</div>
+        <div class="icon-hp" style="border-color: #F7F3EC;">
+          <div class="cross"></div>
+        </div>
+        <div id="hook-sub" class="sub-text sub-text-light">atau langsung kasih HP</div>
+      </div>
+    </section>
+
+    <!-- SCENE 1: CURIOSITY GAP (4.6–10.7) -->
+    <section id="scene-curiosity" class="clip" data-start="4.6" data-duration="6.1" data-track-index="1">
+      <div class="safe">
+        <div id="curiosity-q" class="big-question">?</div>
+        <div class="character" id="char-cry-1">
+          <svg viewBox="0 0 400 800" style="width:100%; height:auto;">
+            <use href="#child-character" />
+          </svg>
+        </div>
+        <div id="curiosity-sub" class="caption" style="margin-top:32px;">Kenapa makin sulit dinasihati?</div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: CURIOSITY GAP — GULING (11.2–16.0) -->
+    <section id="scene-guling" class="clip" data-start="11.2" data-duration="4.8" data-track-index="1">
+      <div class="safe">
+        <div class="character" id="char-roll" style="transform:rotate(90deg);">
+          <svg viewBox="0 0 400 800" style="width:100%; height:auto;">
+            <use href="#child-character" />
+          </svg>
+        </div>
+        <div id="guling-sub" class="caption" style="margin-top:32px;">Minta sesuatu, lalu guling-guling</div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: RELEVANCE — BENTAK (16.0–21.3) -->
+    <section id="scene-bentak" class="clip" data-start="16.0" data-duration="5.3" data-track-index="1">
+      <div class="safe" style="position:relative; height: 800px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;">
+        <!-- Bayangan Ayah -->
+        <div id="father-angry" style="position:absolute; bottom: 150px; left: 50%; transform: translateX(-50%) scale(1.5); opacity: 0; filter: drop-shadow(0 0 40px rgba(217, 93, 57, 0.9));">
+          <svg viewBox="0 0 400 800" style="width:300px; height:auto;">
+            <use href="#father-character" />
+          </svg>
+        </div>
+        <!-- Anak -->
+        <div class="character" id="char-cry-loud" style="position:relative; z-index:2;">
+          <svg viewBox="0 0 400 800" style="width:100%; height:auto;">
+            <use href="#child-character" />
+          </svg>
+        </div>
+        <!-- Gelombang Suara -->
+        <div class="waveform" id="waveform" style="z-index:2;">
+          <span style="height:30px;"></span><span style="height:60px;"></span><span style="height:90px;"></span>
+          <span style="height:120px;"></span><span style="height:80px;"></span><span style="height:100px;"></span>
+          <span style="height:50px;"></span><span style="height:70px;"></span><span style="height:40px;"></span>
+        </div>
+        <div id="bentak-sub" class="caption caption-light" style="margin-top:24px; z-index:2;">Tangisannya makin kencang</div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: STAGED VALUE — HADIAH (21.5–25.5) -->
+    <section id="scene-hadiah" class="clip" data-start="21.5" data-duration="4.0" data-track-index="1">
+      <div class="safe">
+        <div id="hadiah-icon" class="icon-hp" style="border-color:#2E5E4E; width:120px; height:200px;"></div>
+        <div class="character" id="char-smile-1">
+          <svg viewBox="0 0 400 800" style="width:100%; height:auto;">
+            <use href="#child-character" />
+          </svg>
+        </div>
+        <div id="hadiah-sub" class="caption" style="margin-top:24px;">Dia langsung tenang</div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: CURIOSITY GAP — TAPI (25.5–30.3) -->
+    <section id="scene-tapi" class="clip" data-start="25.5" data-duration="4.8" data-track-index="1">
+      <div class="safe">
+        <div id="tapi-text" class="hook-text hook-text-dark" style="font-size:120px;">TAPI...</div>
+        <div id="tapi-sub" class="caption caption-light" style="margin-top:32px;">Ada hal penting yang terlewat</div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: STAGED VALUE — OTAK (30.4–44.3) -->
+    <section id="scene-otak" class="clip" data-start="30.4" data-duration="13.9" data-track-index="1">
+      <div class="safe">
+        <div class="label label-light">Pertama</div>
+        <div class="brain-diagram" id="brain">
+          <div class="brain-emo"></div>
+          <div class="brain-logic"></div>
+        </div>
+        <div id="otak-sub" class="caption caption-light">Emosi memuncak, logika belum bekerja optimal</div>
+      </div>
+    </section>
+
+    <!-- SCENE 7: STAGED VALUE — SIKLUS (44.4–53.3) -->
+    <section id="scene-siklus" class="clip" data-start="44.4" data-duration="8.9" data-track-index="1">
+      <div class="safe">
+        <div class="label label-light">Kedua</div>
+        <div class="cycle-arrow" id="cycle" style="border-color: #A5D6A7;"></div>
+        <div id="siklus-sub" class="caption caption-light">Tantrum → hadiah → tantrum lagi</div>
+      </div>
+    </section>
+
+    <!-- SCENE 8: RELEVANCE — BUKAN MANIPULASI (53.4–59.9) -->
+    <section id="scene-manipulasi" class="clip" data-start="53.4" data-duration="6.5" data-track-index="1">
+      <div class="safe">
+        <div id="manipulasi-text" class="hook-text" style="font-size:72px; color:#2E5E4E;">BUKAN MANIPULASI</div>
+        <div class="character" style="margin-top:24px;">
+          <svg viewBox="0 0 400 800" style="width:100%; height:auto;">
+            <use href="#child-character" />
+          </svg>
+        </div>
+        <div id="manipulasi-sub" class="caption">Dia mengulang pola yang pernah berhasil</div>
+      </div>
+    </section>
+
+    <!-- SCENE 9: STAGED VALUE — SOLUSI (60.0–68.9) -->
+    <section id="scene-solusi" class="clip" data-start="60.0" data-duration="8.9" data-track-index="1">
+      <div class="safe">
+        <div class="label">Ketiga</div>
+        <div class="duo-layout" id="solusi-layout" style="margin-top: 40px; opacity: 0;">
+          <!-- Ayah Duduk (Kiri) -->
+          <div class="father" style="transform: scale(0.8) translateY(80px);">
+            <svg viewBox="0 0 400 800" style="width:100%; height:auto;">
+              <use href="#father-character" />
+            </svg>
+          </div>
+          <!-- Anak Duduk (Kanan) -->
+          <div class="child" style="transform: scale(0.8) translateY(120px);">
+            <svg viewBox="0 0 400 800" style="width:100%; height:auto;">
+              <use href="#child-character" />
+            </svg>
+          </div>
+        </div>
+        <div id="solusi-sub" class="caption" style="margin-top:32px;">Turunkan badan sejajar, tarik napas,<br>jaga suara tetap tenang</div>
+      </div>
+    </section>
+
+    <!-- SCENE 10: PAYOFF — KUNCI (69.0–73.5) -->
+    <section id="scene-payoff" class="clip" data-start="69.0" data-duration="4.5" data-track-index="1">
+      <div class="safe">
+        <div id="payoff-text" class="summary-text">KUNCINYA</div>
+        <div id="payoff-sub" class="caption" style="margin-top:32px;">Sikap tenangmu membuat anak merasa aman</div>
+        <div id="payoff-glow" style="width:200px; height:200px; border-radius:50%; background:#2E5E4E; opacity:0.15; margin:32px auto;"></div>
+      </div>
+    </section>
+
+    <!-- SCENE 11: STAGED VALUE — JANGAN AJARKAN DULU (73.5–79.0) -->
+    <section id="scene-jangan" class="clip" data-start="73.5" data-duration="5.5" data-track-index="1">
+      <div class="safe">
+        <div class="hook-text" style="font-size:64px; color:#D95D39;">JANGAN AJARKAN DULU</div>
+        <div id="jangan-sub" class="caption" style="margin-top:32px;">Saat badan emosinya masih berlangsung</div>
+      </div>
+    </section>
+
+    <!-- SCENE 12: PAYOFF — DUA PANEL (79.1–86.9) -->
+    <section id="scene-panel" class="clip" data-start="79.1" data-duration="7.8" data-track-index="1">
+      <div class="safe">
+        <div class="two-panel">
+          <div id="panel-dark" class="panel dark">Masih emosi</div>
+          <div id="panel-light" class="panel light">Sudah tenang</div>
+        </div>
+        <div id="panel-sub" class="caption" style="margin-top:32px;">Baru jelaskan batasan dengan kalimat sederhana</div>
+      </div>
+    </section>
+
+    <!-- SCENE 13: PAYOFF — RINGKASAN (87.0–91.9) -->
+    <section id="scene-ringkasan" class="clip" data-start="87.0" data-duration="4.9" data-track-index="1">
+      <div class="safe">
+        <div id="ringkasan-text" class="summary-text">TENANGKAN DULU,<br>AJARKAN KEMUDIAN</div>
+      </div>
+    </section>
+
+    <!-- SCENE 14: CTA (92.0–99.9) -->
+    <section id="scene-cta" class="clip" data-start="92.0" data-duration="7.9" data-track-index="1">
+      <div class="safe">
+        <div class="comment-icon" id="comment-icon"></div>
+        <div id="cta-text" class="cta-text">CERITAKAN DI KOMENTAR</div>
+        <div id="cta-sub" class="sub-text" style="font-size:40px; margin-top:16px;">Apa pemicu tantrum anakmu?</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ============================================================
+    // GSAP TIMELINE — PAUSED, REGISTERED UNDER COMPOSITION ID
+    // ============================================================
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // ------------------------------------------------------------
+    // MOOD & ATMOSPHERE TRANSITIONS (Warna Overlay Ruangan)
+    // ------------------------------------------------------------
+    // Hook: Gelap (Mencekam)
+    tl.set("#mood-overlay", { backgroundColor: "rgba(20, 10, 10, 0.7)" }, 0);
+    // Curiosity: Hangat (Sore hari)
+    tl.to("#mood-overlay", { backgroundColor: "rgba(255, 180, 100, 0.15)", duration: 1 }, 4.6);
+    // Bentak: Merah Gelap (Tegang)
+    tl.to("#mood-overlay", { backgroundColor: "rgba(150, 0, 0, 0.5)", duration: 0.5 }, 16.0);
+    // Hadiah: Kuning Terang (Artifisial)
+    tl.to("#mood-overlay", { backgroundColor: "rgba(255, 255, 150, 0.3)", duration: 0.5 }, 21.5);
+    // Tapi: Gelap Misterius
+    tl.to("#mood-overlay", { backgroundColor: "rgba(20, 20, 50, 0.7)", duration: 0.5 }, 25.5);
+    // Otak & Siklus: Biru/Teal (Ilmiah)
+    tl.to("#mood-overlay", { backgroundColor: "rgba(0, 100, 100, 0.4)", duration: 1 }, 30.4);
+    // Manipulasi: Pink Lembut (Polos)
+    tl.to("#mood-overlay", { backgroundColor: "rgba(255, 200, 200, 0.2)", duration: 1 }, 53.4);
+    // Solusi & Payoff: Hijau Pastel & Emas (Menenangkan)
+    tl.to("#mood-overlay", { backgroundColor: "rgba(200, 255, 200, 0.1)", duration: 1 }, 60.0);
+    tl.to("#mood-overlay", { backgroundColor: "rgba(255, 220, 150, 0.2)", duration: 1 }, 69.0);
+    // CTA: Oranye Hangat
+    tl.to("#mood-overlay", { backgroundColor: "rgba(255, 150, 100, 0.15)", duration: 1 }, 92.0);
+
+    // Ambient Shapes Movement (Parallax)
+    tl.to("#shape-1", { x: 100, y: 50, duration: 10, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0);
+    tl.to("#shape-2", { x: -80, y: -100, duration: 12, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0);
+    tl.to("#shape-3", { x: 150, y: -50, duration: 15, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0);
+
+    // ------------------------------------------------------------
+    // SCENE 0: HOOK (0.2–4.6)
+    // ------------------------------------------------------------
+    tl.fromTo("#hook-title",
+      { y: 120, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, ease: "back.out(1.7)" },
+      0.2
+    );
+    tl.fromTo(".icon-hp",
+      { scale: 0.6, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" },
+      0.9
+    );
+    tl.fromTo("#hook-sub",
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" },
+      1.6
+    );
+    tl.to(".icon-hp", { x: -8, duration: 0.06, repeat: 5, yoyo: true }, 2.4);
+    tl.to(".icon-hp", { opacity: 0, duration: 0.5, ease: "power2.in" }, 3.2);
+
+    // ------------------------------------------------------------
+    // SCENE 1: CURIOSITY (4.6–10.7)
+    // ------------------------------------------------------------
+    tl.fromTo("#curiosity-q",
+      { scale: 0, opacity: 0, rotate: -20 },
+      { scale: 1, opacity: 1, rotate: 0, duration: 0.8, ease: "elastic.out(1, 0.5)" },
+      4.8
+    );
+    tl.fromTo("#char-cry-1",
+      { y: 60, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+      5.2
+    );
+    tl.fromTo("#curiosity-sub",
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" },
+      6.0
+    );
+    tl.to("#curiosity-q", { scale: 1.15, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, 7.0);
+
+    // ------------------------------------------------------------
+    // SCENE 2: GULING (11.2–16.0)
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-guling",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      11.2
+    );
+    tl.fromTo("#char-roll",
+      { x: -80, rotate: 90 },
+      { x: 80, rotate: 90, duration: 2.5, ease: "sine.inOut" },
+      11.5
+    );
+    tl.fromTo("#guling-sub",
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6 },
+      13.0
+    );
+
+    // ------------------------------------------------------------
+    // SCENE 3: BENTAK (16.0–21.3) — Ayah Muncul
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-bentak",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      16.0
+    );
+    tl.fromTo("#father-angry",
+      { y: 100, opacity: 0 },
+      { y: 0, opacity: 0.8, duration: 0.6, ease: "power2.out" },
+      16.3
+    );
+    tl.fromTo("#char-cry-loud",
+      { scale: 0.9, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.6 },
+      16.6
+    );
+    tl.fromTo("#waveform span",
+      { scaleY: 0.5 },
+      { scaleY: 1.8, duration: 0.4, stagger: 0.08, yoyo: true, repeat: 4, ease: "sine.inOut" },
+      17.5
+    );
+    tl.fromTo("#bentak-sub",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      19.0
+    );
+
+    // ------------------------------------------------------------
+    // SCENE 4: HADIAH (21.5–25.5)
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-hadiah",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      21.5
+    );
+    tl.fromTo("#hadiah-icon",
+      { scale: 0, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(2)" },
+      21.8
+    );
+    tl.fromTo("#char-smile-1",
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6 },
+      22.2
+    );
+    tl.fromTo("#hadiah-sub",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      23.5
+    );
+
+    // ------------------------------------------------------------
+    // SCENE 5: TAPI (25.5–30.3)
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-tapi",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      25.5
+    );
+    tl.fromTo("#tapi-text",
+      { scale: 0.5, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.5)" },
+      25.8
+    );
+    tl.fromTo("#tapi-sub",
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6 },
+      27.0
+    );
+    tl.to("#tapi-text", { opacity: 0.6, duration: 0.4, yoyo: true, repeat: 2 }, 28.0);
+
+    // ------------------------------------------------------------
+    // SCENE 6: OTAK (30.4–44.3)
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-otak",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      30.4
+    );
+    tl.fromTo("#brain",
+      { scale: 0.7, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.8, ease: "power3.out" },
+      30.8
+    );
+    tl.fromTo(".brain-emo",
+      { scale: 0.8, opacity: 0.4 },
+      { scale: 1.2, opacity: 0.9, duration: 1.0, yoyo: true, repeat: 3, ease: "sine.inOut" },
+      32.0
+    );
+    tl.fromTo("#otak-sub",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.6 },
+      35.0
+    );
+
+    // ------------------------------------------------------------
+    // SCENE 7: SIKLUS (44.4–53.3)
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-siklus",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      44.4
+    );
+    tl.fromTo("#cycle",
+      { scale: 0.5, opacity: 0, rotate: -30 },
+      { scale: 1, opacity: 1, rotate: 0, duration: 0.8, ease: "back.out(1.5)" },
+      44.8
+    );
+    tl.to("#cycle", { rotate: 360, duration: 6.0, ease: "none" }, 45.5);
+    tl.fromTo("#siklus-sub",
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6 },
+      47.0
+    );
+
+    // ------------------------------------------------------------
+    // SCENE 8: BUKAN MANIPULASI (53.4–59.9)
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-manipulasi",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      53.4
+    );
+    tl.fromTo("#manipulasi-text",
+      { y: -40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+      53.8
+    );
+    tl.fromTo("#manipulasi-sub",
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6 },
+      55.0
+    );
+
+    // ------------------------------------------------------------
+    // SCENE 9: SOLUSI (60.0–68.9) — Ayah & Anak Duduk Sejajar
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-solusi",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      60.0
+    );
+    tl.fromTo("#solusi-layout",
+      { y: 50, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
+      60.5
+    );
+    tl.fromTo("#solusi-sub",
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7 },
+      62.0
+    );
+
+    // ------------------------------------------------------------
+    // SCENE 10: PAYOFF — KUNCI (69.0–73.5)
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-payoff",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      69.0
+    );
+    tl.fromTo("#payoff-text",
+      { scale: 0.6, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.5)" },
+      69.3
+    );
+    tl.fromTo("#payoff-sub",
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6 },
+      70.2
+    );
+    tl.fromTo("#payoff-glow",
+      { scale: 0.5, opacity: 0 },
+      { scale: 1.5, opacity: 0.15, duration: 1.2, ease: "sine.out" },
+      70.5
+    );
+
+    // ------------------------------------------------------------
+    // SCENE 11: JANGAN AJARKAN DULU (73.5–79.0)
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-jangan",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      73.5
+    );
+    tl.fromTo("#jangan-sub",
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6 },
+      75.0
+    );
+
+    // ------------------------------------------------------------
+    // SCENE 12: DUA PANEL (79.1–86.9)
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-panel",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      79.1
+    );
+    tl.fromTo("#panel-dark",
+      { x: -80, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+      79.5
+    );
+    tl.fromTo("#panel-light",
+      { x: 80, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+      80.2
+    );
+    tl.fromTo("#panel-sub",
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6 },
+      82.0
+    );
+
+    // ------------------------------------------------------------
+    // SCENE 13: RINGKASAN (87.0–91.9)
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-ringkasan",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      87.0
+    );
+    tl.fromTo("#ringkasan-text",
+      { y: 60, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
+      87.3
+    );
+
+    // ------------------------------------------------------------
+    // SCENE 14: CTA (92.0–99.9)
+    // ------------------------------------------------------------
+    tl.fromTo("#scene-cta",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5 },
+      92.0
+    );
+    tl.fromTo("#comment-icon",
+      { scale: 0.5, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2)" },
+      92.3
+    );
+    tl.fromTo("#cta-text",
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7 },
+      93.0
+    );
+    tl.fromTo("#cta-sub",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.6 },
+      94.0
+    );
+    tl.to("#comment-icon", { scale: 1.1, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 94.5);
+
+    // ------------------------------------------------------------
+    // REGISTRASI TIMELINE
+    // ------------------------------------------------------------
+    window.__timelines["anaktantrum"] = tl;
+  </script>
+</body>
+</html>
