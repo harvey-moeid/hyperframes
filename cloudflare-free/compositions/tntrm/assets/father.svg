@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Karakter rig HyperFrames/GSAP — viewBox 1000x1400, latar transparan
+  Konvensi: "left" = kiri layar (viewer), "right" = kanan layar.
+  Hierarki: character > leg-* > foot-*  |  upper-body > neck, body, arm-*-upper > arm-*-lower > hand-*  |  head > semua wajah
+  Pivot: data-pivot="x y" dalam koordinat viewBox. Di GSAP: gsap.set(el, {svgOrigin: el.dataset.pivot})
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" width="1000" height="1400" xmlns:c2pa="http://c2pa.org/manifest">
+<g id="character" data-pivot="500 1320" style="transform-origin:500px 1320px;transform-box:view-box">
+<!-- TUNGKAI LEFT (pivot pinggul) — foot nested -->
+<g id="leg-left" data-pivot="446 935" style="transform-origin:446px 935px;transform-box:view-box">
+<!-- kaki/sepatu left (pivot pergelangan kaki) -->
+<g id="foot-left" data-pivot="454 1266" style="transform-origin:454px 1266px;transform-box:view-box">
+<path d="M404 1252 Q450 1240 494 1252 Q500 1290 498 1312 L384 1318 Q362 1316 366 1298 Q372 1278 404 1252 Z" fill="#eef0f3" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M366 1300 L498 1306 L498 1322 Q440 1332 378 1328 Q362 1324 366 1300 Z" fill="#c4c8d1" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M430 1262 L470 1260 M426 1276 L474 1274" fill="none" stroke="#c4c8d1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M394 925 L498 925 L494 1272 Q455 1282 414 1272 Z" fill="#3a4152" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M416 1250 Q455 1258 494 1250" fill="none" stroke="#2b303d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452 960 L454 1230" fill="none" stroke="#2b303d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<!-- TUNGKAI RIGHT (pivot pinggul) — foot nested -->
+<g id="leg-right" data-pivot="554 935" style="transform-origin:554px 935px;transform-box:view-box">
+<!-- kaki/sepatu right (pivot pergelangan kaki) -->
+<g id="foot-right" data-pivot="546 1266" style="transform-origin:546px 1266px;transform-box:view-box">
+<path d="M 596 1252 Q 550 1240 506 1252 Q 500 1290 502 1312 L 616 1318 Q 638 1316 634 1298 Q 628 1278 596 1252 Z" fill="#eef0f3" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 634 1300 L 502 1306 L 502 1322 Q 560 1332 622 1328 Q 638 1324 634 1300 Z" fill="#c4c8d1" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 570 1262 L 530 1260 M 574 1276 L 526 1274" fill="none" stroke="#c4c8d1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M 606 925 L 502 925 L 506 1272 Q 545 1282 586 1272 Z" fill="#3a4152" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 584 1250 Q 545 1258 506 1250" fill="none" stroke="#2b303d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 548 960 L 546 1230" fill="none" stroke="#2b303d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<!-- === BADAN ATAS (lean/breathing) === -->
+<g id="upper-body" data-pivot="500 940" style="transform-origin:500px 940px;transform-box:view-box">
+<!-- LEHER -->
+<g id="neck" data-pivot="500 630" style="transform-origin:500px 630px;transform-box:view-box">
+<path d="M454 500 L546 500 L548 642 Q500 656 452 642 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M456 530 Q500 572 544 530 L546 562 Q500 594 454 562 Z" fill="#d9a27e"/>
+</g>
+<!-- BADAN / jaket bomber + kaos -->
+<g id="body" data-pivot="500 940" style="transform-origin:500px 940px;transform-box:view-box">
+<path d="M352 618 Q500 596 648 618 Q688 632 684 690 L676 930 Q500 948 324 930 L316 690 Q312 632 352 618 Z" fill="#232a38" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M462 604 Q500 632 538 604 L532 972 L468 972 Z" fill="#0f1116" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M322 905 Q400 918 468 918 L468 970 Q400 972 324 958 Z" fill="#1b202b" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 678 905 Q 600 918 532 918 L 532 970 Q 600 972 676 958 Z" fill="#1b202b" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 914 L350 962 M380 918 L380 966 M410 920 L410 968 M440 920 L440 970 M 650 914 L 650 962 M 620 918 L 620 966 M 590 920 L 590 968 M 560 920 L 560 970" fill="none" stroke="#171c26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M467 612 L467 968" fill="none" stroke="#a9b3c4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<path d="M533 612 L533 968" fill="none" stroke="#a9b3c4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<path d="M418 612 Q430 580 468 586 L474 640 Q446 636 418 612 Z" fill="#1b202b" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 582 612 Q 570 580 532 586 L 526 640 Q 554 636 582 612 Z" fill="#1b202b" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M360 700 Q372 640 420 622 M640 700 Q628 640 580 622" fill="none" stroke="#171c26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M660 640 Q684 660 682 720" fill="none" stroke="#3d7bff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<!-- LENGAN LEFT — upper > lower > hand (nested) -->
+<g id="arm-left-upper" data-pivot="350 648" style="transform-origin:350px 648px;transform-box:view-box">
+<path d="M312 648 Q318 612 352 610 Q390 614 392 655 L368 815 Q334 830 302 812 Z" fill="#232a38" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M330 640 Q322 720 320 790" fill="none" stroke="#171c26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- lengan bawah left (pivot siku) -->
+<g id="arm-left-lower" data-pivot="332 800" style="transform-origin:332px 800px;transform-box:view-box">
+<g id="hand-left" data-pivot="320 940" style="transform-origin:320px 940px;transform-box:view-box">
+<!-- tangan terbuka -->
+<g id="hand-left-open">
+<path d="M296 932 Q320 924 346 932 L350 995 Q350 1032 334 1034 Q325 1035 323 1018 Q321 1037 309 1036 Q297 1035 298 1016 Q291 1030 284 1020 Q280 1012 286 990 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M344 955 Q368 960 366 986 Q362 1002 348 994 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M310 1000 L310 1016" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M323 1000 L323 1016" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<!-- menunjuk -->
+<g id="hand-left-point" display="none">
+<path d="M310 990 L312 1064 Q318 1078 328 1064 L328 990 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M290 932 Q320 922 350 932 Q362 968 350 1000 Q320 1014 290 1000 Q278 966 290 932 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M298 988 Q320 996 342 988" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M334 958 Q356 964 348 984" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<!-- mengepal -->
+<g id="hand-left-fist" display="none">
+<path d="M290 932 Q320 922 350 932 Q362 968 350 1000 Q320 1014 290 1000 Q278 966 290 932 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M298 988 Q320 996 342 988" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M334 958 Q356 964 348 984" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<path d="M300 790 Q332 778 368 792 L352 930 Q322 940 292 930 Z" fill="#232a38" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M290 915 Q322 925 354 915 L352 952 Q322 962 292 952 Z" fill="#1b202b" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M306 922 L306 954 M322 925 L322 958 M338 922 L338 955" fill="none" stroke="#171c26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<!-- LENGAN RIGHT — upper > lower > hand (nested) -->
+<g id="arm-right-upper" data-pivot="650 648" style="transform-origin:650px 648px;transform-box:view-box">
+<path d="M 688 648 Q 682 612 648 610 Q 610 614 608 655 L 632 815 Q 666 830 698 812 Z" fill="#232a38" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 670 640 Q 678 720 680 790" fill="none" stroke="#171c26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- lengan bawah right (pivot siku) -->
+<g id="arm-right-lower" data-pivot="668 800" style="transform-origin:668px 800px;transform-box:view-box">
+<g id="hand-right" data-pivot="680 940" style="transform-origin:680px 940px;transform-box:view-box">
+<!-- tangan terbuka -->
+<g id="hand-right-open">
+<path d="M 704 932 Q 680 924 654 932 L 650 995 Q 650 1032 666 1034 Q 675 1035 677 1018 Q 679 1037 691 1036 Q 703 1035 702 1016 Q 709 1030 716 1020 Q 720 1012 714 990 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 656 955 Q 632 960 634 986 Q 638 1002 652 994 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 690 1000 L 690 1016" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 677 1000 L 677 1016" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<!-- menunjuk -->
+<g id="hand-right-point" display="none">
+<path d="M 690 990 L 688 1064 Q 682 1078 672 1064 L 672 990 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 710 932 Q 680 922 650 932 Q 638 968 650 1000 Q 680 1014 710 1000 Q 722 966 710 932 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 702 988 Q 680 996 658 988" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 666 958 Q 644 964 652 984" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<!-- mengepal -->
+<g id="hand-right-fist" display="none">
+<path d="M 710 932 Q 680 922 650 932 Q 638 968 650 1000 Q 680 1014 710 1000 Q 722 966 710 932 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 702 988 Q 680 996 658 988" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 666 958 Q 644 964 652 984" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<path d="M 700 790 Q 668 778 632 792 L 648 930 Q 678 940 708 930 Z" fill="#232a38" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 710 915 Q 678 925 646 915 L 648 952 Q 678 962 708 952 Z" fill="#1b202b" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 694 922 L 694 954 M 678 925 L 678 958 M 662 922 L 662 955" fill="none" stroke="#171c26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<!-- === KEPALA (pivot pangkal leher) === -->
+<g id="head" data-pivot="500 560" style="transform-origin:500px 560px;transform-box:view-box">
+<!-- RAMBUT BELAKANG -->
+<g id="hair-back">
+<path d="M304 330 Q292 168 400 104 Q500 60 612 100 Q710 150 698 330 Q660 250 500 240 Q340 250 304 330 Z" fill="#16161b" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<!-- TELINGA -->
+<g id="ears">
+<g id="ear-left">
+<ellipse cx="306" cy="352" rx="30" ry="46" fill="#efc19c" stroke="#15161b" stroke-width="4"/>
+<path d="M300 330 Q288 352 302 376" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="ear-right">
+<ellipse cx="694" cy="352" rx="30" ry="46" fill="#efc19c" stroke="#15161b" stroke-width="4"/>
+<path d="M700 330 Q712 352 698 376" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<!-- WAJAH (kulit + bayangan janggut tipis + tahi lalat) -->
+<g id="face">
+<path d="M310 300 C310 170 400 110 500 110 C600 110 690 170 690 300 C690 420 650 520 560 548 Q500 565 440 548 C350 520 310 420 310 300 Z" fill="#efc19c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M438 452 Q500 438 562 452 Q578 520 500 546 Q422 520 438 452 Z" fill="#e2b08e"/>
+<circle id="mole" cx="447" cy="432" r="5" fill="#3a2418"/>
+</g>
+<!-- ALIS LEFT: neutral / up / down / sad -->
+<g id="eyebrow-left" data-pivot="417 284" style="transform-origin:417px 284px;transform-box:view-box">
+<g id="eyebrow-left-neutral">
+<path d="M372 292 Q415 270 462 284" fill="none" stroke="#16161b" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="eyebrow-left-up" display="none">
+<path d="M372 266 Q415 240 462 260" fill="none" stroke="#16161b" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="eyebrow-left-down" display="none">
+<path d="M372 278 Q415 282 462 302" fill="none" stroke="#16161b" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="eyebrow-left-sad" display="none">
+<path d="M372 298 Q415 286 462 268" fill="none" stroke="#16161b" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<!-- ALIS RIGHT: neutral / up / down / sad -->
+<g id="eyebrow-right" data-pivot="583 284" style="transform-origin:583px 284px;transform-box:view-box">
+<g id="eyebrow-right-neutral">
+<path d="M 628 292 Q 585 270 538 284" fill="none" stroke="#16161b" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="eyebrow-right-up" display="none">
+<path d="M 628 266 Q 585 240 538 260" fill="none" stroke="#16161b" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="eyebrow-right-down" display="none">
+<path d="M 628 278 Q 585 282 538 302" fill="none" stroke="#16161b" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="eyebrow-right-sad" display="none">
+<path d="M 628 298 Q 585 286 538 268" fill="none" stroke="#16161b" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<!-- MATA LEFT -->
+<g id="eye-left">
+<g id="eye-left-white">
+<ellipse cx="420" cy="340" rx="34" ry="24" fill="#ffffff" stroke="#15161b" stroke-width="4"/>
+</g>
+<!-- pupil: geser x ±12, y ±6 -->
+<g id="eye-left-pupil" data-pivot="420 340" style="transform-origin:420px 340px;transform-box:view-box">
+<circle cx="420" cy="340" r="16" fill="#3a2216"/>
+<circle cx="420" cy="340" r="8" fill="#0e0a08"/>
+<circle cx="425" cy="334" r="4" fill="#ffffff"/>
+</g>
+<!-- eyelid: open / half / closed -->
+<g id="eye-left-eyelid" data-pivot="420 316" style="transform-origin:420px 316px;transform-box:view-box">
+<g id="eye-left-lid-open">
+<path d="M382 338 Q420 302 458 336" fill="none" stroke="#15161b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="eye-left-lid-half" display="none">
+<path d="M382 341 Q420 282 458 341 Q420 347 382 341 Z" fill="#efc19c"/>
+<path d="M382 341 Q420 347 458 341" fill="none" stroke="#15161b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="eye-left-lid-closed" display="none">
+<path d="M381 340 Q420 280 459 340 Q420 400 381 340 Z" fill="#efc19c"/>
+<path d="M386 342 Q420 356 454 342" fill="none" stroke="#15161b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+<!-- MATA RIGHT -->
+<g id="eye-right">
+<g id="eye-right-white">
+<ellipse cx="580" cy="340" rx="34" ry="24" fill="#ffffff" stroke="#15161b" stroke-width="4"/>
+</g>
+<!-- pupil: geser x ±12, y ±6 -->
+<g id="eye-right-pupil" data-pivot="580 340" style="transform-origin:580px 340px;transform-box:view-box">
+<circle cx="580" cy="340" r="16" fill="#3a2216"/>
+<circle cx="580" cy="340" r="8" fill="#0e0a08"/>
+<circle cx="585" cy="334" r="4" fill="#ffffff"/>
+</g>
+<!-- eyelid: open / half / closed -->
+<g id="eye-right-eyelid" data-pivot="580 316" style="transform-origin:580px 316px;transform-box:view-box">
+<g id="eye-right-lid-open">
+<path d="M542 338 Q580 302 618 336" fill="none" stroke="#15161b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="eye-right-lid-half" display="none">
+<path d="M542 341 Q580 282 618 341 Q580 347 542 341 Z" fill="#efc19c"/>
+<path d="M542 341 Q580 347 618 341" fill="none" stroke="#15161b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="eye-right-lid-closed" display="none">
+<path d="M541 340 Q580 280 619 340 Q580 400 541 340 Z" fill="#efc19c"/>
+<path d="M546 342 Q580 356 614 342" fill="none" stroke="#15161b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+<!-- HIDUNG -->
+<g id="nose">
+<path d="M494 360 Q490 392 484 404" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M478 408 Q464 428 486 431 Q500 438 514 431 Q536 428 522 408" fill="none" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<!-- MULUT / viseme: closed, a, o, e, m, smile — tampilkan satu -->
+<g id="mouth" data-pivot="500 474" style="transform-origin:500px 474px;transform-box:view-box">
+<g id="mouth-closed">
+<path d="M462 470 Q500 482 538 470" fill="none" stroke="#15161b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M484 490 Q500 496 516 490" fill="none" stroke="#d9a27e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="mouth-a" display="none">
+<path d="M455 462 Q500 454 545 462 Q542 512 500 518 Q458 512 455 462 Z" fill="#5a1f24" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M462 464 Q500 458 538 464 L536 476 Q500 470 464 476 Z" fill="#ffffff"/>
+<path d="M472 505 Q500 490 528 505 Q500 518 472 505 Z" fill="#d9706f"/>
+<path d="M455 462 Q500 454 545 462 Q542 512 500 518 Q458 512 455 462 Z" fill="none" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="mouth-o" display="none">
+<ellipse cx="500" cy="480" rx="19" ry="25" fill="#5a1f24" stroke="#15161b" stroke-width="4"/>
+<path d="M488 494 Q500 486 512 494 Q500 502 488 494 Z" fill="#d9706f"/>
+</g>
+<g id="mouth-e" display="none">
+<path d="M446 468 Q500 460 554 468 Q540 492 500 494 Q460 492 446 468 Z" fill="#5a1f24" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452 469 Q500 462 548 469 L544 478 Q500 472 456 478 Z" fill="#ffffff"/>
+<path d="M446 468 Q500 460 554 468 Q540 492 500 494 Q460 492 446 468 Z" fill="none" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="mouth-m" display="none">
+<path d="M466 466 Q500 460 534 466 Q536 476 500 478 Q464 476 466 466 Z" fill="#c9827c" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M462 472 L538 472" fill="none" stroke="#15161b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="mouth-smile" display="none">
+<path d="M452 462 Q500 504 548 462" fill="none" stroke="#15161b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M448 456 Q452 464 456 466" fill="none" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M552 456 Q548 464 544 466" fill="none" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<!-- RAMBUT DEPAN (jambul ke kanan) + cambang -->
+<g id="hair-front">
+<path d="M310 318 Q300 230 340 180 Q380 120 460 98 Q520 70 600 88 Q662 96 702 140 Q726 162 718 182 Q706 174 698 178 Q714 212 700 262 L692 318 Q672 250 640 220 Q600 192 540 196 Q480 196 440 212 Q390 228 360 258 Q330 285 310 318 Z" fill="#16161b" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M646 104 L676 84 L670 116 Z M690 128 L726 118 L708 146 Z" fill="#16161b" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 168 Q470 128 562 126 M440 200 Q520 158 642 166 M560 104 Q630 110 680 150" fill="none" stroke="#34384a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M308 300 L314 364 L330 356 L326 290 Z" fill="#16161b" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 692 300 L 686 364 L 670 356 L 674 290 Z" fill="#16161b" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<!-- AKSESORI (default disembunyikan) -->
+<g id="accessories">
+<!-- opsional -->
+<g id="accessory-peci" display="none">
+<path d="M352 196 Q500 160 648 196 L640 92 Q500 60 360 92 Z" fill="#111216" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M356 176 Q500 142 644 176" fill="none" stroke="#3a3d48" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<!-- opsional -->
+<g id="accessory-glasses" display="none">
+<path d="M376 312 Q378 300 392 300 L452 300 Q466 300 464 314 L460 360 Q458 374 444 374 L396 374 Q380 374 378 360 Z" fill="none" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 624 312 Q 622 300 608 300 L 548 300 Q 534 300 536 314 L 540 360 Q 542 374 556 374 L 604 374 Q 620 374 622 360 Z" fill="none" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M464 320 Q500 306 536 320" fill="none" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M376 316 L314 330" fill="none" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M624 316 L686 330" fill="none" stroke="#15161b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2YTBkYTA3MS1hYjExLTQ0NDUtODQxMi1hMWNkOGRlZmNlMTQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHraAdgZQJAdRvf6ZJc0SBEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphOWVjZjA3Ni00MGZkLTQ5MzUtOWMwYS1jODU2MDljODQ3MTVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoYkFaInCKJdeSQNxmQYzToAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggx8JhJ7K/G93ThaljVKjL29WZiu5q+Gpt4WAFMAXG9pukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCzT1+YK7qKajDrm1iTTQhkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINL7A6eiVSTERwf6BgGUYDFb+ZVUN5RUAEIPWHwhFk1WZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVj1Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjZhMGRhMDcxLWFiMTEtNDQ0NS04NDEyLWExY2Q4ZGVmY2UxNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjhhOGRkZDViLWQwNTctNGRiMS1hMDM2LTRhNGZhMTAxMGFkY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDHwmEnsr8b3dOFqWNUqMvb1ZmK7mr4am3hYAUwBcb2m6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggbWOy5M0i6rV9RAN+ou+Sw5aIUJtfqemh4/Plr3ZbjsCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggOeym4uq+1JsOeS2ENk0Y5LMT7e4mkGgybPq2WzxPHuh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKwHgrJlprPPQpyoY9LMh+s23oS51iN32648trwsnu20bSgkRShncyZZTU8vy3e3bS3i5VY6l2M9Q7N0qs0klBM=</c2pa:manifest></metadata></svg>
