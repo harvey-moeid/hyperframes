@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" width="1000" height="1400">
+  <title>Chibi child character rig</title>
+  <desc>Original clean flat-vector child character inspired by the uploaded reference, with separated animation parts and expression variants.</desc>
+  <g id="character" stroke="#35231f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Hair behind head / beanie rear -->
+    <g id="hair-back">
+      <path id="hair-back-shape" d="M292 300 Q275 155 390 105 Q510 48 627 132 Q704 188 686 340 L660 475 Q622 536 566 535 L363 520 Q300 485 292 300Z" fill="#4b241b"/>
+      <path d="M316 270 Q330 150 430 126 Q540 92 632 166" fill="none" stroke="#8b4a2b" stroke-width="12"/>
+    </g>
+
+    <!-- Torso -->
+    <g id="body">
+      <path id="torso-shirt" d="M365 585 Q500 545 636 585 Q692 624 711 760 L692 930 Q500 986 308 930 L289 756 Q306 630 365 585Z" fill="#172d67"/>
+      <path d="M380 604 L500 690 L620 604" fill="none" stroke="#dce8ff" stroke-width="9"/>
+      <path d="M500 690 L500 932" fill="none" stroke="#dce8ff" stroke-width="6"/>
+      <g id="shirt-graphics" fill="#f5f4ed" stroke="none" font-family="Arial,sans-serif" font-weight="900">
+        <path d="M340 705 l40 -24 24 30 -38 27Z M606 705 l38 -23 23 33 -40 20Z M356 822 l40 -22 23 29 -42 23Z M592 830 l42 -24 21 31 -41 22Z"/>
+        <text x="420" y="770" font-size="29" transform="rotate(-8 420 770)">PLAY</text>
+        <text x="520" y="864" font-size="26" transform="rotate(8 520 864)">HAPPY</text>
+        <path d="M447 715 l18 -18 18 18 -18 18Z M540 744 l17 -17 17 17 -17 17Z"/>
+      </g>
+      <path id="shorts" d="M315 910 Q500 952 685 910 L670 1082 Q600 1115 520 1080 L500 1038 L480 1080 Q398 1115 330 1082Z" fill="#4e9bdc"/>
+      <path d="M500 958 L500 1070" fill="none" stroke="#27669f" stroke-width="7"/>
+      <path d="M355 954 Q500 986 645 954" fill="none" stroke="#9ed5ff" stroke-width="7"/>
+    </g>
+
+    <!-- Neck -->
+    <g id="neck">
+      <path d="M430 520 L570 520 L570 630 Q500 680 430 630Z" fill="#d98b5e"/>
+      <path d="M431 570 Q500 616 569 570" fill="none" stroke="#b96c48" stroke-width="8"/>
+    </g>
+
+    <!-- Left arm: shoulder pivot 330,650; elbow pivot 286,790; wrist pivot 300,900 -->
+    <g id="arm-left-upper" data-pivot="330 650" style="transform-box:view-box;transform-origin:330px 650px">
+      <path d="M345 632 Q290 628 264 682 L238 778 Q238 817 278 825 Q312 827 325 792 L371 700Z" fill="#d98b5e"/>
+      <path d="M267 704 Q286 682 311 691" fill="none" stroke="#efad7e" stroke-width="10"/>
+    </g>
+    <g id="arm-left-lower" data-pivot="278 805" style="transform-box:view-box;transform-origin:278px 805px">
+      <path d="M253 786 Q220 808 237 856 L279 923 Q302 950 333 927 Q355 906 333 878 L304 815Z" fill="#d98b5e"/>
+    </g>
+    <g id="hand-left" data-pivot="310 914" style="transform-box:view-box;transform-origin:310px 914px">
+      <g id="hand-left-open"><path d="M286 900 Q266 884 257 899 Q250 914 270 930 L304 950 Q329 959 341 937 Q349 918 330 906 L309 892 Q296 882 286 900Z" fill="#e69b6c"/><path d="M270 904 l18 18 M285 895 l19 20" fill="none" stroke="#bd704f" stroke-width="5"/></g>
+      <g id="hand-left-point" display="none"><path d="M280 910 Q264 897 253 908 Q247 923 270 941 L311 950 Q335 950 341 930 L323 910 L298 900 L287 860 Q282 846 270 853 Q260 859 267 879Z" fill="#e69b6c"/></g>
+      <g id="hand-left-fist" display="none"><path d="M269 902 Q270 879 291 880 L326 891 Q347 902 336 931 Q327 951 302 943 L276 930Z" fill="#e69b6c"/></g>
+    </g>
+
+    <!-- Right arm -->
+    <g id="arm-right-upper" data-pivot="670 650" style="transform-box:view-box;transform-origin:670px 650px">
+      <path d="M655 632 Q710 628 736 682 L762 778 Q762 817 722 825 Q688 827 675 792 L629 700Z" fill="#d98b5e"/>
+      <path d="M733 704 Q714 682 689 691" fill="none" stroke="#efad7e" stroke-width="10"/>
+    </g>
+    <g id="arm-right-lower" data-pivot="722 805" style="transform-box:view-box;transform-origin:722px 805px">
+      <path d="M747 786 Q780 808 763 856 L721 923 Q698 950 667 927 Q645 906 667 878 L696 815Z" fill="#d98b5e"/>
+    </g>
+    <g id="hand-right" data-pivot="690 914" style="transform-box:view-box;transform-origin:690px 914px">
+      <g id="hand-right-open"><path d="M714 900 Q734 884 743 899 Q750 914 730 930 L696 950 Q671 959 659 937 Q651 918 670 906 L691 892 Q704 882 714 900Z" fill="#e69b6c"/><path d="M730 904 l-18 18 M715 895 l-19 20" fill="none" stroke="#bd704f" stroke-width="5"/></g>
+      <g id="hand-right-point" display="none"><path d="M720 910 Q736 897 747 908 Q753 923 730 941 L689 950 Q665 950 659 930 L677 910 L702 900 L713 860 Q718 846 730 853 Q740 859 733 879Z" fill="#e69b6c"/></g>
+      <g id="hand-right-fist" display="none"><path d="M731 902 Q730 879 709 880 L674 891 Q653 902 664 931 Q673 951 698 943 L724 930Z" fill="#e69b6c"/></g>
+    </g>
+
+    <!-- Legs: hip pivots -->
+    <g id="leg-left" data-pivot="410 1040" style="transform-box:view-box;transform-origin:410px 1040px">
+      <path d="M345 1040 Q415 1060 478 1040 L470 1242 Q456 1280 405 1280 Q360 1278 350 1240Z" fill="#26345d"/>
+      <path d="M370 1080 L445 1080 M365 1110 L445 1110" stroke="#4c5c8c" stroke-width="6" fill="none"/>
+    </g>
+    <g id="leg-right" data-pivot="590 1040" style="transform-box:view-box;transform-origin:590px 1040px">
+      <path d="M522 1040 Q585 1060 655 1040 L650 1242 Q640 1280 595 1280 Q544 1278 530 1240Z" fill="#26345d"/>
+      <path d="M550 1080 L625 1080 M550 1110 L630 1110" stroke="#4c5c8c" stroke-width="6" fill="none"/>
+    </g>
+    <g id="foot-left" data-pivot="405 1245" style="transform-box:view-box;transform-origin:405px 1245px">
+      <path d="M357 1228 Q405 1244 454 1228 L474 1304 Q476 1332 445 1340 L360 1338 Q330 1332 338 1302Z" fill="#f3f5f4"/>
+      <path d="M345 1294 Q405 1310 466 1294 L474 1320 Q465 1340 440 1340 L358 1338 Q335 1332 338 1310Z" fill="#2478c9"/>
+      <path d="M360 1268 L447 1268" stroke="#f4cf37" stroke-width="9"/>
+    </g>
+    <g id="foot-right" data-pivot="595 1245" style="transform-box:view-box;transform-origin:595px 1245px">
+      <path d="M548 1228 Q595 1244 644 1228 L664 1304 Q666 1332 635 1340 L550 1338 Q520 1332 528 1302Z" fill="#f3f5f4"/>
+      <path d="M535 1294 Q595 1310 656 1294 L664 1320 Q655 1340 630 1340 L548 1338 Q525 1332 528 1310Z" fill="#2478c9"/>
+      <path d="M550 1268 L637 1268" stroke="#f4cf37" stroke-width="9"/>
+    </g>
+
+    <!-- Head and ears -->
+    <g id="head" data-pivot="500 600" style="transform-box:view-box;transform-origin:500px 600px">
+      <path id="head-shape" d="M286 318 Q292 180 500 172 Q708 180 714 318 L692 470 Q665 588 500 616 Q335 588 308 470Z" fill="#e9a273"/>
+      <path d="M315 390 Q320 520 405 560 M685 390 Q680 520 595 560" fill="none" stroke="#d8875e" stroke-width="8"/>
+      <path d="M355 438 Q374 452 393 438 M607 438 Q626 452 645 438" fill="none" stroke="#f6c19a" stroke-width="7"/>
+    </g>
+    <g id="ears" display="none">
+      <path id="ear-left" d="M292 365 Q245 340 246 404 Q252 454 309 454Z" fill="#e9a273"/>
+      <path id="ear-right" d="M708 365 Q755 340 754 404 Q748 454 691 454Z" fill="#e9a273"/>
+      <path d="M270 397 Q280 380 296 402 M730 397 Q720 380 704 402" fill="none" stroke="#c97855" stroke-width="8"/>
+    </g>
+
+    <!-- Eyebrows with selectable poses -->
+    <g id="eyebrow-left">
+      <path id="eyebrow-left-neutral" d="M354 320 Q410 282 459 315" fill="none" stroke="#39221e" stroke-width="18"/>
+      <path id="eyebrow-left-raised" d="M354 304 Q410 252 459 300" fill="none" stroke="#39221e" stroke-width="18" display="none"/>
+      <path id="eyebrow-left-angry" d="M354 300 Q410 330 459 324" fill="none" stroke="#39221e" stroke-width="18" display="none"/>
+      <path id="eyebrow-left-sad" d="M354 325 Q410 280 459 320" fill="none" stroke="#39221e" stroke-width="18" display="none"/>
+    </g>
+    <g id="eyebrow-right">
+      <path id="eyebrow-right-neutral" d="M541 315 Q590 282 646 320" fill="none" stroke="#39221e" stroke-width="18"/>
+      <path id="eyebrow-right-raised" d="M541 300 Q590 252 646 304" fill="none" stroke="#39221e" stroke-width="18" display="none"/>
+      <path id="eyebrow-right-angry" d="M541 324 Q590 330 646 300" fill="none" stroke="#39221e" stroke-width="18" display="none"/>
+      <path id="eyebrow-right-sad" d="M541 320 Q590 280 646 325" fill="none" stroke="#39221e" stroke-width="18" display="none"/>
+    </g>
+
+    <!-- Eyes: each has white, independently movable pupil, and pivoting eyelid -->
+    <g id="eye-left">
+      <ellipse id="eye-left-white" cx="410" cy="383" rx="57" ry="67" fill="#fffdf8"/>
+      <g id="eye-left-pupil" data-pivot="410 383" style="transform-box:view-box;transform-origin:410px 383px">
+        <ellipse cx="414" cy="391" rx="30" ry="40" fill="#241b19" stroke="none"/>
+        <ellipse cx="425" cy="374" rx="12" ry="15" fill="#ffffff" stroke="none"/>
+        <circle cx="397" cy="404" r="6" fill="#ffffff" stroke="none"/>
+      </g>
+      <path id="eye-left-eyelid" d="M352 377 Q410 292 468 377 L465 345 Q410 300 355 345Z" fill="#e9a273" data-pivot="410 320" style="transform-box:view-box;transform-origin:410px 320px"/>
+      <path id="eye-left-half" d="M354 378 Q410 342 466 378 L464 396 Q410 418 356 396Z" fill="#e9a273" display="none"/>
+      <path id="eye-left-closed" d="M356 382 Q410 410 464 382" fill="none" stroke="#39221e" stroke-width="10" display="none"/>
+    </g>
+    <g id="eye-right">
+      <ellipse id="eye-right-white" cx="590" cy="383" rx="57" ry="67" fill="#fffdf8"/>
+      <g id="eye-right-pupil" data-pivot="590 383" style="transform-box:view-box;transform-origin:590px 383px">
+        <ellipse cx="586" cy="391" rx="30" ry="40" fill="#241b19" stroke="none"/>
+        <ellipse cx="575" cy="374" rx="12" ry="15" fill="#ffffff" stroke="none"/>
+        <circle cx="603" cy="404" r="6" fill="#ffffff" stroke="none"/>
+      </g>
+      <path id="eye-right-eyelid" d="M532 377 Q590 292 648 377 L645 345 Q590 300 535 345Z" fill="#e9a273" data-pivot="590 320" style="transform-box:view-box;transform-origin:590px 320px"/>
+      <path id="eye-right-half" d="M534 378 Q590 342 646 378 L644 396 Q590 418 536 396Z" fill="#e9a273" display="none"/>
+      <path id="eye-right-closed" d="M536 382 Q590 410 644 382" fill="none" stroke="#39221e" stroke-width="10" display="none"/>
+    </g>
+
+    <!-- Nose -->
+    <g id="nose">
+      <path d="M482 432 Q500 420 518 432 Q520 450 500 455 Q480 450 482 432Z" fill="#c97855" stroke-width="5"/>
+      <path d="M489 435 Q500 429 511 435" fill="none" stroke="#f4c19a" stroke-width="5"/>
+    </g>
+
+    <!-- Mouth visemes: show one group at a time -->
+    <g id="mouth">
+      <g id="mouth-closed"><path d="M455 493 Q500 514 545 493" fill="none" stroke="#783b35" stroke-width="10"/></g>
+      <g id="mouth-a" display="none"><path d="M460 486 Q500 470 540 486 Q536 545 500 548 Q464 545 460 486Z" fill="#702d35"/><path d="M474 501 Q500 489 526 501 Q510 512 490 512Z" fill="#f28b8c" stroke="none"/></g>
+      <g id="mouth-o" display="none"><ellipse cx="500" cy="510" rx="24" ry="31" fill="#702d35"/><ellipse cx="500" cy="500" rx="11" ry="6" fill="#f28b8c" stroke="none"/></g>
+      <g id="mouth-e" display="none"><path d="M458 500 Q500 484 542 500 Q500 529 458 500Z" fill="#702d35"/><path d="M475 500 Q500 493 525 500" fill="none" stroke="#f28b8c" stroke-width="6"/></g>
+      <g id="mouth-m" display="none"><path d="M465 500 Q500 510 535 500" fill="none" stroke="#702d35" stroke-width="13"/></g>
+      <g id="mouth-smile" display="none"><path d="M454 490 Q500 540 546 490 Q535 552 500 552 Q465 552 454 490Z" fill="#702d35"/><path d="M469 503 Q500 521 531 503" fill="none" stroke="#fff4e9" stroke-width="9"/></g>
+    </g>
+
+    <!-- Front hair / fringe -->
+    <g id="hair-front">
+      <path d="M295 322 Q278 194 385 133 Q500 74 615 133 Q713 187 705 325 Q663 280 625 275 Q580 304 535 273 Q475 310 423 276 Q360 310 295 322Z" fill="#4b241b"/>
+      <path d="M320 251 Q360 166 438 148 M475 135 Q560 115 636 178 M615 190 Q650 218 665 252" fill="none" stroke="#8b4a2b" stroke-width="10"/>
+      <path d="M330 286 Q380 260 420 279 M550 272 Q595 249 646 282" fill="none" stroke="#291815" stroke-width="7"/>
+    </g>
+
+    <!-- Beanie accessory, separate and editable -->
+    <g id="accessory-beanie">
+      <path id="beanie-crown" d="M278 288 Q252 132 380 82 Q502 27 625 86 Q744 143 720 300 Q650 265 600 280 Q510 315 420 278 Q350 300 278 288Z" fill="#6b3424"/>
+      <path d="M292 250 Q320 105 435 88 Q560 65 676 133" fill="none" stroke="#9b5635" stroke-width="10"/>
+      <path d="M292 265 Q500 315 708 265 L708 310 Q500 358 292 310Z" fill="#54281f"/>
+      <!-- Side ear-cover panels: extend the beanie down over both ears -->
+      <g id="beanie-ear-covers">
+        <path id="beanie-ear-cover-left" d="M282 260 Q260 310 275 370 Q286 414 330 430 Q360 418 374 386 L358 315Z" fill="#54281f" stroke="#35231f" stroke-width="7" stroke-linejoin="round"/>
+        <path id="beanie-ear-cover-right" d="M718 260 Q740 310 725 370 Q714 414 670 430 Q640 418 626 386 L642 315Z" fill="#54281f" stroke="#35231f" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M286 300 Q300 350 300 397 M315 305 Q330 360 337 414 M714 300 Q700 350 700 397 M685 305 Q670 360 663 414" fill="none" stroke="#9b5635" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g id="beanie-knit-lines" fill="none" stroke="#a45d3b" stroke-width="5">
+        <path d="M330 160 Q350 200 330 244 M370 120 Q390 180 370 260 M415 94 Q435 165 415 270 M460 80 Q480 160 460 275 M505 78 Q525 160 505 280 M550 88 Q570 170 550 280 M595 105 Q615 185 595 270 M640 135 Q660 200 640 260"/>
+        <path d="M310 205 Q500 250 690 205 M300 235 Q500 280 700 235"/>
+      </g>
+      <g id="beanie-bear-patch">
+        <circle cx="500" cy="210" r="45" fill="#f0c98e" stroke="#4c2b22" stroke-width="5"/>
+        <circle cx="469" cy="178" r="15" fill="#f0c98e" stroke="#4c2b22" stroke-width="5"/>
+        <circle cx="531" cy="178" r="15" fill="#f0c98e" stroke="#4c2b22" stroke-width="5"/>
+        <circle cx="486" cy="203" r="5" fill="#39231e" stroke="none"/><circle cx="514" cy="203" r="5" fill="#39231e" stroke="none"/>
+        <ellipse cx="500" cy="218" rx="10" ry="7" fill="#39231e" stroke="none"/>
+        <path d="M490 230 Q500 239 510 230" fill="none" stroke="#39231e" stroke-width="4"/>
+      </g>
+    </g>
+  </g>
+</svg>
