@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1000 1400" width="1000" height="1400" role="img"
+     aria-labelledby="title desc">
+  <title id="title">Karakter perempuan berhijab dusty pink — rig SVG</title>
+  <desc id="desc">Karakter vektor perempuan berhijab dusty pink, inner hitam, wajah lembut, atasan dusty pink berlengan hitam, dan celana gelap.</desc>
+
+  <!-- Palet: rambut #211c20, kulit #f2c5a9, marun #7c3042, hitam #211f24 -->
+  <g id="character">
+    <!-- Rambut belakang -->
+    <g id="hair-back" data-pivot="500 340" transform-origin="500px 340px">
+      <!-- Siluet hijab belakang: kain membingkai kepala dan jatuh ke bahu -->
+      <path id="hijab-back-shape" d="M500 58
+        C350 58 255 165 255 345
+        C255 520 292 680 285 805
+        Q280 865 320 900
+        Q390 935 500 915
+        Q610 935 680 900
+        Q720 865 715 805
+        C708 680 745 520 745 345
+        C745 165 650 58 500 58 Z"
+        fill="#d9b7c0" stroke="#9e7e89" stroke-width="8" stroke-linejoin="round"/>
+      <path id="hijab-back-fold-left" d="M300 260 C292 470 330 680 330 835" fill="none" stroke="#c49eaa" stroke-width="13" stroke-linecap="round"/>
+      <path id="hijab-back-fold-right" d="M700 260 C708 470 670 680 670 835" fill="none" stroke="#c49eaa" stroke-width="13" stroke-linecap="round"/>
+      <path id="hijab-back-lower-fold" d="M335 825 Q500 900 665 825" fill="none" stroke="#c49eaa" stroke-width="12" stroke-linecap="round"/>
+    </g>
+
+    <!-- Kaki belakang / celana -->
+    <g id="leg-left" data-pivot="445 930" transform-origin="445px 930px">
+      <path id="leg-left-shape" d="M405 900 Q480 895 505 930 L492 1210 Q488 1260 438 1260
+        L390 1248 Q392 1150 390 1070 Z" fill="#252229" stroke="#171519" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+    <g id="leg-right" data-pivot="555 930" transform-origin="555px 930px">
+      <path id="leg-right-shape" d="M495 930 Q535 895 600 900 L615 1070 Q615 1160 620 1248
+        L570 1260 Q520 1260 515 1210 Z" fill="#302b32" stroke="#171519" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+    <g id="foot-left" data-pivot="440 1245" transform-origin="440px 1245px">
+      <path id="foot-left-shape" d="M397 1228 Q435 1242 478 1228 Q500 1250 490 1280
+        Q470 1305 370 1300 Q345 1292 360 1268 Z" fill="#f2c5a9" stroke="#171519" stroke-width="8" stroke-linejoin="round"/>
+      <path id="shoe-left" d="M355 1282 Q420 1298 493 1270 L505 1310 Q455 1340 365 1320 Z" fill="#211f24" stroke="#171519" stroke-width="8"/>
+    </g>
+    <g id="foot-right" data-pivot="580 1245" transform-origin="580px 1245px">
+      <path id="foot-right-shape" d="M525 1228 Q570 1242 610 1228 L645 1268 Q660 1292 635 1300
+        Q535 1305 515 1280 Q505 1250 525 1228 Z" fill="#f2c5a9" stroke="#171519" stroke-width="8" stroke-linejoin="round"/>
+      <path id="shoe-right" d="M507 1270 Q580 1298 645 1282 L635 1320 Q545 1340 495 1310 Z" fill="#211f24" stroke="#171519" stroke-width="8"/>
+    </g>
+
+    <!-- Torso -->
+    <g id="body" data-pivot="500 510" transform-origin="500px 510px">
+      <path id="torso-shape" d="M405 470 Q500 430 595 470 Q650 515 662 690
+        L635 965 Q500 1000 365 965 L338 690 Q350 520 405 470 Z"
+        fill="#d9b7c0" stroke="#171519" stroke-width="10" stroke-linejoin="round"/>
+      <path id="shirt-neckline" d="M438 465 Q500 525 562 465" fill="none" stroke="#b58e9a" stroke-width="12" stroke-linecap="round"/>
+      <path id="shirt-fold-left" d="M390 650 Q420 760 405 900" fill="none" stroke="#e8cbd2" stroke-width="8" stroke-linecap="round"/>
+      <path id="shirt-fold-right" d="M610 650 Q585 770 600 900" fill="none" stroke="#c49eaa" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g id="neck" data-pivot="500 455" transform-origin="500px 455px">
+      <path id="neck-shape" d="M450 390 L550 390 L565 510 Q500 560 435 510 Z" fill="#eab99d" stroke="#171519" stroke-width="8" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Lengan kiri (kiri gambar) -->
+    <g id="arm-left-upper" data-pivot="375 535" transform-origin="375px 535px">
+      <path id="arm-left-upper-shape" d="M390 500 Q340 500 320 555 L270 740 Q260 785 300 800
+        Q340 812 360 770 L425 590 Z" fill="#211f24" stroke="#171519" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+    <g id="arm-left-lower" data-pivot="300 785" transform-origin="300px 785px">
+      <path id="arm-left-lower-shape" d="M275 760 Q245 785 260 830 L315 920 Q340 955 375 930
+        Q400 910 375 875 L325 785 Z" fill="#211f24" stroke="#171519" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+    <g id="hand-left" data-pivot="355 910" transform-origin="355px 910px">
+      <g id="hand-left-open">
+        <path id="hand-left-open-shape" d="M330 890 Q310 870 300 845 Q292 825 307 818 Q323 812 335 840
+          L350 860 L340 820 Q337 800 354 798 Q370 798 372 820 L378 855 L382 820
+          Q386 800 402 806 Q416 812 407 835 L400 875 Q422 850 435 865
+          Q447 880 425 900 L390 940 Q365 965 340 940 Z"
+          fill="#f2c5a9" stroke="#171519" stroke-width="8" stroke-linejoin="round"/>
+      </g>
+      <g id="hand-left-point" display="none">
+        <path d="M340 900 Q320 880 310 860 L285 790 Q280 770 298 765 Q315 762 322 785
+          L350 850 L365 810 Q375 790 390 802 L390 900 Q375 950 345 940 Z"
+          fill="#f2c5a9" stroke="#171519" stroke-width="8" stroke-linejoin="round"/>
+      </g>
+      <g id="hand-left-fist" display="none">
+        <path d="M325 865 Q315 835 330 820 Q345 805 360 820 Q380 800 395 820
+          Q415 815 420 840 L410 910 Q380 950 345 925 Z"
+          fill="#f2c5a9" stroke="#171519" stroke-width="8" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- Lengan kanan -->
+    <g id="arm-right-upper" data-pivot="625 535" transform-origin="625px 535px">
+      <path id="arm-right-upper-shape" d="M610 500 Q660 500 680 555 L730 740 Q740 785 700 800
+        Q660 812 640 770 L575 590 Z" fill="#211f24" stroke="#171519" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+    <g id="arm-right-lower" data-pivot="700 785" transform-origin="700px 785px">
+      <path id="arm-right-lower-shape" d="M725 760 Q755 785 740 830 L685 920 Q660 955 625 930
+        Q600 910 625 875 L675 785 Z" fill="#211f24" stroke="#171519" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+    <g id="hand-right" data-pivot="645 910" transform-origin="645px 910px">
+      <g id="hand-right-open">
+        <path d="M670 890 Q690 870 700 845 Q708 825 693 818 Q677 812 665 840
+          L650 860 L660 820 Q663 800 646 798 Q630 798 628 820 L622 855 L618 820
+          Q614 800 598 806 Q584 812 593 835 L600 875 Q578 850 565 865
+          Q553 880 575 900 L610 940 Q635 965 660 940 Z"
+          fill="#f2c5a9" stroke="#171519" stroke-width="8" stroke-linejoin="round"/>
+      </g>
+      <g id="hand-right-point" display="none">
+        <path d="M660 900 Q680 880 690 860 L715 790 Q720 770 702 765 Q685 762 678 785
+          L650 850 L635 810 Q625 790 610 802 L610 900 Q625 950 655 940 Z"
+          fill="#f2c5a9" stroke="#171519" stroke-width="8" stroke-linejoin="round"/>
+      </g>
+      <g id="hand-right-fist" display="none">
+        <path d="M675 865 Q685 835 670 820 Q655 805 640 820 Q620 800 605 820
+          Q585 815 580 840 L590 910 Q620 950 655 925 Z"
+          fill="#f2c5a9" stroke="#171519" stroke-width="8" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- Kepala dan telinga -->
+    <g id="head" data-pivot="500 480" transform-origin="500px 480px" data-animated="head">
+      <path id="head-shape" d="M345 220 Q365 112 500 112 Q635 112 655 220
+        L642 385 Q625 500 500 525 Q375 500 358 385 Z"
+        fill="#f2c5a9" stroke="#171519" stroke-width="9" stroke-linejoin="round"/>
+      <path id="face-shading-left" d="M370 290 Q375 430 450 490" fill="none" stroke="#e6ad91" stroke-width="9" stroke-linecap="round"/>
+      <path id="face-shading-right" d="M630 290 Q625 430 550 490" fill="none" stroke="#e6ad91" stroke-width="9" stroke-linecap="round"/>
+      <g id="ears">
+        <ellipse id="ear-left" cx="354" cy="350" rx="34" ry="48" display="none" fill="#eab99d" stroke="#171519" stroke-width="8"/>
+        <ellipse id="ear-right" cx="646" cy="350" rx="34" ry="48" display="none" fill="#eab99d" stroke="#171519" stroke-width="8"/>
+        <path id="ear-left-inner" d="M350 340 Q370 350 352 375" fill="none" stroke="#bd806d" stroke-width="7" stroke-linecap="round"/>
+        <path id="ear-right-inner" d="M650 340 Q630 350 648 375" fill="none" stroke="#bd806d" stroke-width="7" stroke-linecap="round"/>
+      </g>
+
+      <!-- Alis: empat pose, aktifkan satu grup -->
+      <g id="eyebrow-left" data-pivot="420 285" transform-origin="420px 285px">
+        <path id="eyebrow-left-neutral" d="M382 282 Q420 252 460 280" fill="none" stroke="#302329" stroke-width="13" stroke-linecap="round"/>
+        <path id="eyebrow-left-raised" d="M385 270 Q420 230 458 266" fill="none" stroke="#302329" stroke-width="13" stroke-linecap="round" display="none"/>
+        <path id="eyebrow-left-lowered" d="M385 270 Q420 300 458 280" fill="none" stroke="#302329" stroke-width="13" stroke-linecap="round" display="none"/>
+        <path id="eyebrow-left-sad" d="M385 285 Q420 250 458 290" fill="none" stroke="#302329" stroke-width="13" stroke-linecap="round" display="none"/>
+      </g>
+      <g id="eyebrow-right" data-pivot="580 285" transform-origin="580px 285px">
+        <path id="eyebrow-right-neutral" d="M540 280 Q580 252 618 282" fill="none" stroke="#302329" stroke-width="13" stroke-linecap="round"/>
+        <path id="eyebrow-right-raised" d="M542 266 Q580 230 615 270" fill="none" stroke="#302329" stroke-width="13" stroke-linecap="round" display="none"/>
+        <path id="eyebrow-right-lowered" d="M542 280 Q580 300 615 270" fill="none" stroke="#302329" stroke-width="13" stroke-linecap="round" display="none"/>
+        <path id="eyebrow-right-sad" d="M542 290 Q580 250 615 285" fill="none" stroke="#302329" stroke-width="13" stroke-linecap="round" display="none"/>
+      </g>
+
+      <!-- Mata kiri: putih, pupil, kelopak -->
+      <g id="eye-left" data-pivot="420 330" transform-origin="420px 330px">
+        <g id="eye-left-open">
+          <path id="eye-left-white" d="M376 330 Q418 292 460 330 Q418 367 376 330 Z" fill="#fffaf4" stroke="#302329" stroke-width="7"/>
+          <g id="eye-left-pupil" data-pupil="420 330">
+            <ellipse id="eye-left-iris" cx="420" cy="331" rx="19" ry="23" fill="#211b19"/>
+            <ellipse id="eye-left-glint" cx="414" cy="323" rx="6" ry="7" fill="#ffffff"/>
+          </g>
+          <path id="eye-left-eyelid" data-pivot="418 300" transform-origin="418px 300px" d="M378 330 Q418 292 458 330" fill="none" stroke="#302329" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <g id="eye-left-half" display="none">
+          <path d="M378 330 Q418 310 458 330 Q418 350 378 330 Z" fill="#fffaf4" stroke="#302329" stroke-width="7"/>
+          <ellipse cx="420" cy="333" rx="16" ry="15" fill="#33251f"/>
+          <path d="M378 330 Q418 307 458 330 L458 317 Q418 293 378 317 Z" fill="#211c20"/>
+        </g>
+        <g id="eye-left-closed" display="none">
+          <path d="M380 333 Q418 355 456 333" fill="none" stroke="#302329" stroke-width="9" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- Mata kanan -->
+      <g id="eye-right" data-pivot="580 330" transform-origin="580px 330px">
+        <g id="eye-right-open">
+          <path id="eye-right-white" d="M540 330 Q582 292 624 330 Q582 367 540 330 Z" fill="#fffaf4" stroke="#302329" stroke-width="7"/>
+          <g id="eye-right-pupil" data-pupil="582 330">
+            <ellipse id="eye-right-iris" cx="582" cy="331" rx="19" ry="23" fill="#211b19"/>
+            <ellipse id="eye-right-glint" cx="576" cy="323" rx="6" ry="7" fill="#ffffff"/>
+          </g>
+          <path id="eye-right-eyelid" data-pivot="582 300" transform-origin="582px 300px" d="M542 330 Q582 292 622 330" fill="none" stroke="#302329" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <g id="eye-right-half" display="none">
+          <path d="M542 330 Q582 310 622 330 Q582 350 542 330 Z" fill="#fffaf4" stroke="#302329" stroke-width="7"/>
+          <ellipse cx="582" cy="333" rx="16" ry="15" fill="#33251f"/>
+          <path d="M542 330 Q582 307 622 330 L622 317 Q582 293 542 317 Z" fill="#211c20"/>
+        </g>
+        <g id="eye-right-closed" display="none">
+          <path d="M544 333 Q582 355 620 333" fill="none" stroke="#302329" stroke-width="9" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- Detail wajah: rona pipi lembut dan garis eyeliner -->
+      <g id="face-details">
+        <ellipse id="cheek-left-blush" cx="405" cy="395" rx="28" ry="13" fill="#e89b91" opacity="0.22"/>
+        <ellipse id="cheek-right-blush" cx="595" cy="395" rx="28" ry="13" fill="#e89b91" opacity="0.22"/>
+        <path id="eye-left-lashline" d="M376 330 Q418 292 460 330" fill="none" stroke="#302329" stroke-width="9" stroke-linecap="round"/>
+        <path id="eye-right-lashline" d="M540 330 Q582 292 624 330" fill="none" stroke="#302329" stroke-width="9" stroke-linecap="round"/>
+        <path id="eye-left-lash" d="M388 318 L379 307 M400 308 L395 296" fill="none" stroke="#302329" stroke-width="5" stroke-linecap="round"/>
+        <path id="eye-right-lash" d="M612 318 L621 307 M600 308 L605 296" fill="none" stroke="#302329" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Hidung -->
+      <g id="nose">
+        <path id="nose-bridge" d="M500 340 Q493 380 482 395 Q500 407 518 395" fill="none" stroke="#d99c82" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="nose-tip" d="M484 398 Q500 410 516 398" fill="none" stroke="#c98270" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Mulut / viseme: aktif default smile -->
+      <g id="mouth" data-pivot="500 440" transform-origin="500px 440px" data-viseme-group="true">
+        <path id="mouth-closed" d="M455 442 Q500 455 545 442" fill="none" stroke="#a94f55" stroke-width="10" stroke-linecap="round" display="none"/>
+        <path id="mouth-a" d="M462 438 Q500 510 538 438 Q500 462 462 438 Z" fill="#8f3541" stroke="#71303a" stroke-width="7" display="none"/>
+        <path id="mouth-o" d="M480 438 Q500 420 520 438 Q520 475 500 480 Q480 475 480 438 Z" fill="#8f3541" stroke="#71303a" stroke-width="7" display="none"/>
+        <path id="mouth-e" d="M455 440 Q500 460 545 440 Q500 450 455 440 Z" fill="#a94751" stroke="#71303a" stroke-width="6" display="none"/>
+        <path id="mouth-m" d="M465 445 Q500 455 535 445" fill="none" stroke="#873b46" stroke-width="12" stroke-linecap="round" display="none"/>
+        <path id="mouth-i" d="M468 442 Q500 454 532 442 Q500 448 468 442 Z" fill="#a94751" stroke="#71303a" stroke-width="5" display="none"/>
+        <path id="mouth-u" d="M482 438 Q500 428 518 438 Q518 466 500 470 Q482 466 482 438 Z" fill="#8f3541" stroke="#71303a" stroke-width="6" display="none"/>
+        <path id="mouth-f" d="M462 444 Q500 452 538 444" fill="none" stroke="#a94751" stroke-width="8" stroke-linecap="round" display="none"/>
+        <path id="mouth-v" d="M462 440 Q500 454 538 440" fill="none" stroke="#a94751" stroke-width="7" stroke-linecap="round" display="none"/>
+        <path id="mouth-l" d="M462 440 Q500 470 538 440 Q500 455 462 440 Z" fill="#a94751" stroke="#71303a" stroke-width="5" display="none"/>
+        <path id="mouth-s" d="M470 444 Q500 450 530 444" fill="none" stroke="#a94751" stroke-width="5" stroke-linecap="round" display="none"/>
+        <path id="mouth-th" d="M465 440 Q500 468 535 440 Q500 450 465 440 Z" fill="#a94751" stroke="#71303a" stroke-width="5" display="none"/>
+        <path id="mouth-smile" d="M452 438 Q500 495 548 438 Q500 468 452 438 Z" fill="#bd5961" stroke="#91434b" stroke-width="7"/>
+      </g>
+
+      <!-- Rambut depan / poni -->
+      <g id="hair-front" data-pivot="500 220" transform-origin="500px 220px" data-animated="hair-front">
+        <!-- Inner cap hitam terlihat tipis di garis dahi -->
+        <path id="hijab-inner-cap" d="M390 222
+          Q405 160 500 154 Q595 160 610 222
+          Q565 198 500 196 Q435 198 390 222 Z"
+          fill="#211c20" stroke="#171519" stroke-width="5" stroke-linejoin="round"/>
+        <!-- Kain depan membingkai wajah: tepi dahi melengkung dan sisi pipi -->
+        <path id="hijab-front-frame" d="M365 238
+          C370 145 425 92 500 88
+          C575 92 630 145 635 238
+          C638 310 640 390 625 455
+          C612 515 575 565 535 590
+          Q518 600 500 603
+          Q482 600 465 590
+          C425 565 388 515 375 455
+          C360 390 362 310 365 238
+          M390 245
+          C397 170 442 132 500 128
+          C558 132 603 170 610 245
+          C612 315 612 385 600 440
+          C588 490 555 530 525 550
+          Q512 558 500 560
+          Q488 558 475 550
+          C445 530 412 490 400 440
+          C388 385 388 315 390 245 Z"
+          fill="#d9b7c0" fill-rule="evenodd" stroke="#b58e9a" stroke-width="8" stroke-linejoin="round"/>
+        <path id="hijab-front-fold-left" d="M374 280 Q370 420 420 505 Q450 550 480 570" fill="none" stroke="#c49eaa" stroke-width="12" stroke-linecap="round"/>
+        <path id="hijab-front-fold-right" d="M626 280 Q630 420 580 505 Q550 550 520 570" fill="none" stroke="#c49eaa" stroke-width="12" stroke-linecap="round"/>
+        <path id="hijab-chin-fold" d="M430 560 Q500 610 570 560" fill="none" stroke="#c49eaa" stroke-width="13" stroke-linecap="round"/>
+    </g>
+
+      <!-- Aksesori: anting kecil -->
+      <g id="accessory">
+        
+      </g>
+    </g>
+  </g>
+  <metadata id="rig-metadata">
+    Rig version 2.0. Pivot coordinates use the original 1000x1400 viewBox.
+    Mouth visemes: closed, a, o, e, m, i, u, f, v, l, s, th, smile.
+    Animation hooks: #head, #hair-front, #eye-left-pupil, #eye-right-pupil,
+    #hand-left, #hand-right, #arm-left-upper, #arm-right-upper.
+  </metadata>
+</svg>
