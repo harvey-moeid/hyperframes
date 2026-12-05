@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="character_svg" viewBox="-100 0 1000 1100">
+  <title>Harvey - HyperFrames SVG rig v4</title>
+  <g id="character" data-svg-origin="400 1062" fill="none" stroke="#17151A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="shadow" data-svg-origin="400 1062" stroke="none">
+      <ellipse cx="400" cy="1062" rx="190" ry="18" fill="#17151A" opacity="0.2" />
+    </g>
+    <g id="legs" data-svg-origin="400 620">
+      <g id="leg_left" data-svg-origin="351 630">
+        <path d="M306 608 L397 610 L391 835 L305 835Z" fill="#171922" />
+        <path d="M321 625 L325 810" stroke="#30333E" stroke-width="4" />
+        <g id="shin_left" data-svg-origin="348 830">
+          <path d="M305 814 L391 814 L387 1018 L302 1018Z" fill="#11141C" />
+          <path d="M323 835 L320 991" stroke="#30333E" stroke-width="4" />
+          <circle cx="348" cy="830" r="20" fill="#171922" />
+          <g id="foot_left" data-svg-origin="345 1010">
+            <path d="M303 1000 C324 1008 363 1008 387 999 L397 1043 C400 1054 389 1062 374 1062 L286 1062 C273 1062 269 1053 278 1041Z" fill="#090B10" />
+            <path d="M287 1045 L390 1045" stroke="#555B68" stroke-width="4" />
+          </g>
+        </g>
+      </g>
+      <g id="leg_right" data-svg-origin="449 630">
+        <path d="M402 610 L493 608 L496 835 L407 835Z" fill="#1C1E28" />
+        <path d="M477 625 L474 810" stroke="#30333E" stroke-width="4" />
+        <g id="shin_right" data-svg-origin="451 830">
+          <path d="M407 814 L496 814 L500 1018 L411 1018Z" fill="#11141C" />
+          <path d="M475 835 L480 991" stroke="#30333E" stroke-width="4" />
+          <circle cx="451" cy="830" r="20" fill="#1C1E28" />
+          <g id="foot_right" data-svg-origin="453 1010">
+            <path d="M411 1000 C435 1008 474 1008 496 999 L518 1041 C526 1054 516 1062 501 1062 L411 1062 C397 1062 394 1053 399 1042Z" fill="#090B10" />
+            <path d="M405 1045 L514 1045" stroke="#555B68" stroke-width="4" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="torso" data-svg-origin="400 620">
+      <path d="M300 352 C330 330 365 320 400 320 C440 320 476 332 505 354 L560 390 L536 638 C490 663 310 663 264 638 L240 390Z" fill="#10131B" />
+      <path d="M300 360 C333 337 367 329 400 329 C435 329 469 339 500 360 L473 430 L327 430Z" fill="#171C28" />
+      <path d="M340 355 L315 632 M460 355 L485 632" stroke="#343B4A" stroke-width="5" />
+      <path d="M393 365 L393 640 M407 365 L407 640" stroke="#697080" stroke-width="3" />
+      <path d="M330 426 C360 445 440 445 470 426" stroke="#252B38" stroke-width="5" />
+      <path d="M270 615 Q400 642 530 615" stroke="#303746" stroke-width="5" />
+      <path d="M380 355 L400 392 L420 355" fill="#090B10" />
+      <g id="neck" data-svg-origin="400 320">
+        <path d="M358 265 L442 265 L450 354 C430 378 370 378 350 354Z" fill="#D99B78" />
+        <path d="M365 320 Q400 346 435 320" stroke="#B87960" stroke-width="4" />
+        <g id="head" data-svg-origin="400 310">
+          <g id="ears" data-svg-origin="400 200">
+            <path d="M306 166 C277 143 263 176 275 222 C284 252 304 257 319 236Z" fill="#D99B78" />
+            <path d="M494 166 C523 143 537 176 525 222 C516 252 496 257 481 236Z" fill="#D99B78" />
+            <path d="M286 190 Q301 180 307 210 M514 190 Q499 180 493 210" stroke="#A96E57" stroke-width="4" />
+          </g>
+          <g id="hair_back" data-svg-origin="400 150">
+            <path d="M293 188 C278 112 314 47 393 38 C477 27 525 91 510 190 L489 231 L307 231Z" fill="#111016" />
+          </g>
+          <g id="face" data-svg-origin="400 180">
+            <path d="M303 142 C308 84 350 62 400 62 C457 62 493 91 497 150 L489 230 C483 286 446 321 400 325 C354 321 317 286 311 230Z" fill="#E5A782" />
+            <path d="M319 245 C337 281 364 301 400 303 C437 301 465 280 481 245" stroke="#D18F70" stroke-width="3" />
+            <path d="M326 155 Q354 142 382 153 M418 153 Q447 141 474 155" stroke="#C8876A" stroke-width="3" opacity="0.6" />
+          </g>
+          <g id="eyebrows" data-svg-origin="400 150">
+            <g id="eyebrows_neutral" opacity="1">
+              <path d="M331 158 Q354 139 382 151" stroke="#211A18" stroke-width="11" />
+              <path d="M419 151 Q448 137 473 158" stroke="#211A18" stroke-width="11" />
+            </g>
+            <g id="eyebrows_up" opacity="0">
+              <path d="M331 145 Q355 119 382 140" stroke="#211A18" stroke-width="11" />
+              <path d="M419 140 Q448 118 473 145" stroke="#211A18" stroke-width="11" />
+            </g>
+            <g id="eyebrows_down" opacity="0">
+              <path d="M331 165 Q355 153 382 165" stroke="#211A18" stroke-width="11" />
+              <path d="M419 165 Q448 153 473 165" stroke="#211A18" stroke-width="11" />
+            </g>
+          </g>
+          <g id="eyes" data-svg-origin="400 190">
+            <g id="eye_left" data-svg-origin="356 190">
+              <g id="eyes_open" opacity="1">
+                <path id="sclera_left" d="M326 188 Q355 158 384 188 Q357 219 326 188Z" fill="#FFF8F0" />
+                <ellipse id="pupil_left" cx="356" cy="188" rx="12" ry="16" fill="#30221D" stroke="none" />
+                <circle cx="361" cy="181" r="4" fill="#FFFFFF" stroke="none" />
+              </g>
+              <g id="eyes_half" opacity="0">
+                <path d="M326 188 Q355 174 384 188 Q357 204 326 188Z" fill="#FFF8F0" />
+                <ellipse cx="356" cy="188" rx="12" ry="9" fill="#30221D" stroke="none" />
+              </g>
+              <g id="eyes_closed" opacity="0">
+                <path d="M327 190 Q355 205 383 190" fill="none" stroke="#39251F" stroke-width="7" />
+              </g>
+            </g>
+            <g id="eye_right" data-svg-origin="444 190">
+              <g id="eyes_open_right" opacity="1">
+                <path id="sclera_right" d="M416 188 Q445 158 474 188 Q447 219 416 188Z" fill="#FFF8F0" />
+                <ellipse id="pupil_right" cx="444" cy="188" rx="12" ry="16" fill="#30221D" stroke="none" />
+                <circle cx="449" cy="181" r="4" fill="#FFFFFF" stroke="none" />
+              </g>
+              <g id="eyes_half_right" opacity="0">
+                <path d="M416 188 Q445 174 474 188 Q447 204 416 188Z" fill="#FFF8F0" />
+                <ellipse cx="444" cy="188" rx="12" ry="9" fill="#30221D" stroke="none" />
+              </g>
+              <g id="eyes_closed_right" opacity="0">
+                <path d="M417 190 Q445 205 473 190" fill="none" stroke="#39251F" stroke-width="7" />
+              </g>
+            </g>
+          </g>
+          <g id="nose" data-svg-origin="400 220">
+            <path d="M397 190 C393 213 384 235 389 242 C396 250 412 250 419 241" fill="none" stroke="#B97860" stroke-width="5" />
+            <path d="M389 244 Q400 250 411 244" stroke="#A96855" stroke-width="4" />
+          </g>
+          <g id="mouth" data-svg-origin="400 270">
+            <g id="mouth_neutral" opacity="1">
+              <path d="M369 272 Q400 282 431 272" stroke="#8F4E4C" stroke-width="6" />
+              <path d="M379 274 Q400 279 421 274" stroke="#C66E6E" stroke-width="3" />
+            </g>
+            <g id="mouth_open" opacity="0">
+              <path d="M374 269 Q400 300 426 269 Q423 310 400 310 Q377 307 374 269Z" fill="#682D36" />
+              <path d="M383 278 Q400 284 417 278" stroke="#F3C3B4" stroke-width="5" />
+            </g>
+            <g id="mouth_smile" opacity="0">
+              <path d="M366 269 Q400 305 434 269" stroke="#8F4E4C" stroke-width="7" />
+              <path d="M380 282 Q400 291 420 282" stroke="#F4D0C3" stroke-width="4" />
+            </g>
+            <g id="mouth_talking" opacity="0">
+              <path d="M378 270 Q400 291 422 270 Q420 296 400 298 Q380 296 378 270Z" fill="#733640" />
+              <path d="M387 278 Q400 283 413 278" stroke="#F5D2C4" stroke-width="4" />
+            </g>
+            <g id="mouth_surprised" opacity="0">
+              <ellipse cx="400" cy="282" rx="13" ry="20" fill="#6E3038" />
+            </g>
+            <g id="mouth_A" opacity="0">
+              <ellipse cx="400" cy="282" rx="20" ry="17" fill="#6E3038" />
+            </g>
+            <g id="mouth_E" opacity="0">
+              <path d="M374 278 Q400 266 426 278 Q400 296 374 278Z" fill="#6E3038" />
+            </g>
+            <g id="mouth_O" opacity="0">
+              <ellipse cx="400" cy="282" rx="12" ry="19" fill="#6E3038" />
+            </g>
+            <g id="mouth_M" opacity="0">
+              <path d="M372 277 Q400 286 428 277" stroke="#8F4E4C" stroke-width="8" />
+            </g>
+          </g>
+          <g id="hair_front" data-svg-origin="400 90">
+            <path d="M299 173 C288 123 302 78 345 57 C379 28 445 35 478 65 C500 83 510 117 503 155 C484 127 465 111 439 105 C405 96 376 104 350 125 C331 140 318 160 299 173Z" fill="#111016" />
+            <path d="M311 139 C338 78 393 56 449 70 C415 68 382 91 363 111 C347 127 331 140 311 151Z" fill="#29242A" stroke="none" />
+            <path d="M330 106 Q377 56 440 62 M350 125 Q400 77 472 91 M375 139 Q426 95 487 116" fill="none" stroke="#48434B" stroke-width="5" />
+            <path d="M307 165 Q302 132 323 101" fill="none" stroke="#08090D" stroke-width="8" />
+          </g>
+        </g>
+      </g>
+      <g id="arm_right" data-svg-origin="511 380">
+        <g id="upperarm_right" data-svg-origin="511 380">
+          <path d="M510 365 C555 372 578 404 585 455 L602 565 C605 592 589 608 568 608 C548 608 537 593 533 570 L508 465 C498 425 489 393 488 378Z" fill="#10131B" />
+          <path d="M524 392 C549 418 553 455 559 490" stroke="#303847" stroke-width="4" />
+          <circle cx="511" cy="380" r="19" fill="#10131B" />
+          <g id="forearm_right" data-svg-origin="570 588">
+            <path d="M568 580 C589 573 607 584 610 606 L626 690 C631 715 618 732 596 733 C575 733 565 719 561 698 L545 625 C540 604 547 588 568 580Z" fill="#10131B" />
+            <path d="M576 603 C586 628 592 660 599 690" stroke="#303847" stroke-width="4" />
+            <g id="hand_right" data-svg-origin="594 710">
+              <path d="M584 710 C592 696 610 699 615 715 L620 742 C624 758 614 776 600 780 C584 784 574 772 574 756 L572 732Z" fill="#D99B78" />
+              <path d="M589 728 L592 755 M603 726 L606 751" stroke="#A96E57" stroke-width="3" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g id="arm_left" data-svg-origin="289 380">
+        <g id="upperarm_left" data-svg-origin="289 380">
+          <path d="M290 365 C245 372 222 404 215 455 L198 565 C195 592 211 608 232 608 C252 608 263 593 267 570 L292 465 C302 425 311 393 312 378Z" fill="#10131B" />
+          <path d="M276 392 C251 418 247 455 241 490" stroke="#303847" stroke-width="4" />
+          <circle cx="289" cy="380" r="19" fill="#10131B" />
+          <g id="forearm_left" data-svg-origin="230 588">
+            <path d="M232 580 C211 573 193 584 190 606 L174 690 C169 715 182 732 204 733 C225 733 235 719 239 698 L255 625 C260 604 253 588 232 580Z" fill="#10131B" />
+            <path d="M224 603 C214 628 208 660 201 690" stroke="#303847" stroke-width="4" />
+            <g id="hand_left" data-svg-origin="206 710">
+              <path d="M216 710 C208 696 190 699 185 715 L180 742 C176 758 186 776 200 780 C216 784 226 772 226 756 L228 732Z" fill="#D99B78" />
+              <path d="M211 728 L208 755 M197 726 L194 751" stroke="#A96E57" stroke-width="3" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
