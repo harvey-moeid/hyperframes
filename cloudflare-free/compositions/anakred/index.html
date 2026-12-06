@@ -1,462 +1,309 @@
 <!doctype html>
 <html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=1080,height=1920,initial-scale=1">
-<title>anakred</title>
-<style>
-:root{--navy:#17243D;--cream:#FFF8F0;--gold:#F2C94C;--rose:#DDAEAE;--red:#E24B4B;--green:#2E8B65;--ink:#202B3C}
-*{box-sizing:border-box}
-html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--navy);font-family:Arial,Helvetica,sans-serif}
-#main{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream);isolation:isolate}
-.clip{position:absolute}
-.scene{inset:0;opacity:0;overflow:hidden;z-index:1}
-.environment{position:absolute;inset:0;background:linear-gradient(160deg,#fff8f0 0%,#f5e5d7 58%,#d9bda9 100%);overflow:hidden}
-.scene:nth-of-type(3n) .environment{background:linear-gradient(160deg,#dbe8ed,#a9c5cf 60%,#7b9da9)}
-.scene:nth-of-type(4n) .environment{background:linear-gradient(150deg,#fff7df,#ead4a9 70%,#c9a77b)}
-.scene:nth-of-type(5n) .environment{background:linear-gradient(150deg,#e1eee5,#b7d2c0 70%,#82aa91)}
-.sunlight{position:absolute;width:900px;height:900px;left:320px;top:-250px;border-radius:50%;background:radial-gradient(circle,rgba(255,237,183,.75),rgba(255,237,183,0) 68%);filter:blur(5px)}
-.window{position:absolute;right:105px;top:210px;width:360px;height:430px;border:18px solid rgba(255,255,255,.52);border-radius:12px;background:linear-gradient(90deg,transparent 48%,rgba(255,255,255,.65) 49%,rgba(255,255,255,.65) 52%,transparent 53%),linear-gradient(0deg,transparent 48%,rgba(255,255,255,.65) 49%,rgba(255,255,255,.65) 52%,transparent 53%),rgba(146,190,199,.22);box-shadow:0 22px 50px rgba(23,36,61,.08)}
-.floor{position:absolute;left:-100px;right:-100px;bottom:-120px;height:520px;background:linear-gradient(180deg,rgba(133,97,72,.12),rgba(96,66,51,.22));transform:skewY(-4deg)}
-.furniture{position:absolute;border-radius:35px;background:rgba(255,255,255,.38);box-shadow:0 25px 60px rgba(23,36,61,.08)}
-.furniture-a{left:80px;bottom:380px;width:430px;height:250px}
-.furniture-b{right:70px;bottom:300px;width:270px;height:170px;background:rgba(23,36,61,.09)}
-.scene-symbol{position:absolute;left:95px;top:255px;font-size:150px;font-weight:800;color:rgba(226,75,75,.78);text-shadow:0 12px 24px rgba(23,36,61,.12)}
-.environment-label{position:absolute;left:92px;right:92px;top:480px;font-size:43px;line-height:1.2;font-weight:700;color:rgba(23,36,61,.72);max-width:800px}
-.scene-number{position:absolute;top:155px;right:100px;color:rgba(23,36,61,.55);font-size:30px;font-weight:700;letter-spacing:3px}
-.character{position:absolute;z-index:4;bottom:250px;width:440px;height:620px;transform-origin:50% 100%;filter:drop-shadow(0 20px 15px rgba(23,36,61,.16));opacity:0}
-.character svg{width:100%;height:100%;overflow:visible}
-#father{left:560px} #boy{left:130px;width:390px;height:550px;bottom:250px} #mother{left:590px;width:420px;height:590px;bottom:250px}
-#father svg #mouth_talking,#father svg #mouth_open,#father svg #mouth_A,#father svg #mouth_E,#father svg #mouth_O,#father svg #mouth_M{opacity:0}
-#boy svg #mouth_open,#boy svg #mouth_talking,#boy svg #viseme_A,#boy svg #viseme_E,#boy svg #viseme_I,#boy svg #viseme_O,#boy svg #viseme_U,#boy svg #viseme_FV,#boy svg #viseme_L{opacity:0}
-#mother svg #mouth_talking,#mother svg #mouth_open,#mother svg #mouth_A,#mother svg #mouth_E,#mother svg #mouth_O,#mother svg #mouth_M{opacity:0}
-#camera{position:absolute;inset:0;z-index:0;transform-origin:50% 50%}
-.scene{z-index:1} .character{z-index:5}
-.subtitle{left:120px;right:120px;bottom:390px;z-index:20;min-height:90px;padding:20px 28px;text-align:center;color:#fff;background:rgba(23,36,61,.92);border-radius:24px;font-size:48px;line-height:1.18;font-weight:800;letter-spacing:.2px;text-shadow:0 2px 2px rgba(0,0,0,.15);opacity:0;max-width:900px;margin:auto}
-.title-card{position:absolute;left:120px;right:120px;top:780px;text-align:center;z-index:12;color:var(--navy);font-weight:900;font-size:74px;line-height:1.04;opacity:0}
-.title-card span{color:var(--red)}
-.decor{position:absolute;z-index:3;border-radius:50%;background:rgba(242,201,76,.55)}
-#decor1{width:180px;height:180px;right:95px;top:790px}
-#decor2{width:110px;height:110px;left:80px;top:1050px;background:rgba(46,139,101,.25)}
-#voiceover{display:none}
-</style>
-</head>
-<body>
-<div id="main" data-composition-id="main" data-start="0" data-duration="97.23" data-width="1080" data-height="1920">
-  <div id="camera">
-    
-    <section class="clip scene scene-01" id="scene01" data-start="0.11" data-duration="3.96" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">⚑</div>
-        <div class="environment-label">Rumah — bayangan bendera merah membesar di dinding.</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>anakred</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #1B2A41;
+        --ink: #FFF4E0;
+        --accent: #F4A259;
+        --red: #D1495B;
+        --green: #3FA46A;
+        --muted: #5C7A99;
+        --wall: #2A3B57;
+        --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      .abs { position: absolute; }
+      .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .scene-inner { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .char { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .char-inner { position: absolute; left: 190px; top: 560px; width: 700px; height: 770px; transform-origin: 50% 100%; }
+      .char-inner svg { width: 100%; height: 100%; overflow: visible; display: block; }
+      .char.sil .char-inner { opacity: 0; }
+      .char.int .char-inner { opacity: 0; }
+      .cap { position: absolute; left: 60px; top: 1400px; width: 960px; height: 180px; }
+      .cap-inner {
+        position: absolute; left: 0; top: 0; width: 960px; text-align: center;
+        font-size: 64px; font-weight: 800; line-height: 1.22; color: var(--ink);
+        text-shadow: 0 4px 18px rgba(10, 16, 28, 0.85);
+        opacity: 0;
+      }
+      .cap-inner .hl { color: var(--accent); }
+      .marker {
+        position: absolute; left: 470px; top: 230px; width: 140px; height: 140px;
+        border-radius: 70px; background: var(--accent); color: var(--ground);
+        font-size: 92px; font-weight: 900; text-align: center; line-height: 140px;
+        opacity: 0;
+      }
+      .flag { position: absolute; width: 300px; height: 460px; }
+      .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .flag svg { width: 100%; height: 100%; overflow: visible; display: block; }
+      .block { position: absolute; }
+      .wall { position: absolute; background: #3B4A63; }
+      .brick { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 3px, transparent 3px 120px), repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 3px, transparent 3px 180px); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="97.23"
+      data-width="1080"
+      data-height="1920"
+    >
+
+      <!-- ============ SCENES (track 0) ============ -->
+
+      <!-- S01 0.00–3.55 Hook -->
+      <div id="s01" class="clip scene" data-start="0" data-duration="3.55" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background: radial-gradient(ellipse at 50% 85%, #D1495B 0%, #7A2A3E 35%, #1B2A41 75%);">
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#14203A;"></div>
+          <div class="block" style="left:700px;top:260px;width:220px;height:220px;border-radius:110px;background:#F4A259;opacity:0.35;"></div>
+        </div>
       </div>
-      <div class="scene-number">01 / 23</div>
-    </section>
-    <section class="clip scene scene-02" id="scene02" data-start="4.32" data-duration="3.74" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">◉</div>
-        <div class="environment-label">Ruang keluarga — ayah mengamati anak yang memegang bola.</div>
+
+      <!-- S02 3.55–6.78 Ruang keluarga -->
+      <div id="s02" class="clip scene" data-start="3.55" data-duration="3.23" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#2A3B57;">
+          <div class="block" style="left:0;top:1280px;width:1080px;height:640px;background:#3B2F2A;"></div>
+          <div class="block" style="left:640px;top:260px;width:300px;height:340px;background:#F4A259;opacity:0.3;border-radius:6px;"></div>
+          <div class="block" style="left:60px;top:1080px;width:460px;height:230px;background:#5C7A99;border-radius:40px;"></div>
+          <div class="block" style="left:60px;top:1040px;width:460px;height:90px;background:#6F8DAE;border-radius:40px;"></div>
+          <div class="block" style="left:600px;top:1250px;width:360px;height:26px;background:#5C4034;"></div>
+          <div class="block" style="left:830px;top:1020px;width:12px;height:250px;background:#5C4034;"></div>
+          <div class="block" style="left:820px;top:880px;width:6px;height:150px;background:#E8E1D2;"></div>
+          <div class="block" style="left:826px;top:884px;width:90px;height:50px;background:#D1495B;clip-path:polygon(0 0,100% 50%,0 100%);"></div>
+        </div>
       </div>
-      <div class="scene-number">02 / 23</div>
-    </section>
-    <section class="clip scene scene-03" id="scene03" data-start="8.36" data-duration="4.62" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">⚽</div>
-        <div class="environment-label">Lapangan kecil — bola meleset dari gawang.</div>
+
+      <!-- S03 6.78–9.77 Lapangan sore -->
+      <div id="s03" class="clip scene" data-start="6.78" data-duration="2.99" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background: linear-gradient(180deg, #F4A259 0%, #B5654E 35%, #1B2A41 70%);">
+          <div class="block" style="left:0;top:1180px;width:1080px;height:740px;background:#2F5D4A;"></div>
+          <div class="block" style="left:880px;top:1120px;width:4px;height:120px;background:#FFF4E0;opacity:0.7;"></div>
+          <div class="block" style="left:120px;top:1120px;width:4px;height:120px;background:#FFF4E0;opacity:0.7;"></div>
+          <div class="block" style="left:120px;top:1120px;width:180px;height:4px;background:#FFF4E0;opacity:0.7;"></div>
+          <div class="block" style="left:760px;top:1250px;width:120px;height:120px;border-radius:60px;background:#FFF4E0;" id="ball"></div>
+        </div>
       </div>
-      <div class="scene-number">03 / 23</div>
-    </section>
-    <section class="clip scene scene-04" id="scene04" data-start="12.98" data-duration="4.62" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">♡</div>
-        <div class="environment-label">Lapangan — anak mengulurkan tangan membantu temannya.</div>
+
+      <!-- S04 9.77–13.63 Papan skor -->
+      <div id="s04" class="clip scene" data-start="9.77" data-duration="3.86" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#0F1828;">
+          <div class="block" style="left:120px;top:640px;width:840px;height:420px;background:#111B2B;border:6px solid #5C7A99;border-radius:24px;"></div>
+          <div class="block" id="lamp1" style="left:220px;top:760px;width:120px;height:120px;border-radius:60px;background:#F4A259;"></div>
+          <div class="block" id="lamp2" style="left:380px;top:760px;width:120px;height:120px;border-radius:60px;background:#F4A259;"></div>
+          <div class="block" id="lamp3" style="left:540px;top:760px;width:120px;height:120px;border-radius:60px;background:#F4A259;"></div>
+          <div class="block" id="lamp4" style="left:700px;top:760px;width:120px;height:120px;border-radius:60px;background:#F4A259;"></div>
+          <div class="block" id="lamp5" style="left:220px;top:900px;width:120px;height:120px;border-radius:60px;background:#F4A259;"></div>
+          <div class="block" id="lamp6" style="left:380px;top:900px;width:120px;height:120px;border-radius:60px;background:#F4A259;"></div>
+        </div>
       </div>
-      <div class="scene-number">04 / 23</div>
-    </section>
-    <section class="clip scene scene-05" id="scene05" data-start="17.83" data-duration="3.83" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">1 · 2 · 3</div>
-        <div class="environment-label">Ruang keluarga — tiga simbol langkah muncul berurutan.</div>
+
+      <!-- S05 13.63–17.60 Ruang kosong -->
+      <div id="s05" class="clip scene" data-start="13.63" data-duration="3.97" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#1B2A41;">
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#15223A;"></div>
+          <div class="block" style="left:0;top:1330px;width:1080px;height:3px;background:#5C7A99;opacity:0.5;"></div>
+        </div>
       </div>
-      <div class="scene-number">05 / 23</div>
-    </section>
-    <section class="clip scene scene-06" id="scene06" data-start="21.66" data-duration="4.14" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">✦</div>
-        <div class="environment-label">Ruang keluarga — ayah dan anak berdampingan.</div>
+
+      <!-- S06 17.60–21.66 Gradasi hangat, bendera berganti -->
+      <div id="s06" class="clip scene" data-start="17.60" data-duration="4.06" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background: linear-gradient(180deg, #F4A259 0%, #1B2A41 80%);">
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#15223A;"></div>
+        </div>
       </div>
-      <div class="scene-number">06 / 23</div>
-    </section>
-    <section class="clip scene scene-07" id="scene07" data-start="25.89" data-duration="3.51" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">⌂</div>
-        <div class="environment-label">Dapur — ayah mengajak anak ikut membantu.</div>
+
+      <!-- S07 21.66–25.80 Ruang tamu hangat -->
+      <div id="s07" class="clip scene" data-start="21.66" data-duration="4.14" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#2A3B57;">
+          <div class="block" style="left:0;top:1280px;width:1080px;height:640px;background:#3B2F2A;"></div>
+          <div class="block" style="left:-120px;top:0;width:520px;height:1500px;background:#F4A259;opacity:0.12;transform:skewX(-14deg);"></div>
+          <div class="block" style="left:60px;top:1080px;width:460px;height:230px;background:#5C7A99;border-radius:40px;"></div>
+        </div>
       </div>
-      <div class="scene-number">07 / 23</div>
-    </section>
-    <section class="clip scene scene-08" id="scene08" data-start="29.48" data-duration="3.82" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">≋</div>
-        <div class="environment-label">Dapur — sapu dan piring menjadi fokus.</div>
+
+      <!-- S08 25.80–31.90 Dapur -->
+      <div id="s08" class="clip scene" data-start="25.80" data-duration="6.10" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#2A3B57;">
+          <div class="block" style="left:0;top:1160px;width:1080px;height:760px;background:#3B2F2A;"></div>
+          <div class="block" style="left:0;top:1120px;width:1080px;height:70px;background:#5C7A99;"></div>
+          <div class="block" style="left:640px;top:1020px;width:200px;height:110px;background:#8FA7C2;border-radius:10px;"></div>
+          <div class="block" style="left:700px;top:1040px;width:50px;height:50px;border-radius:25px;background:#E8E1D2;"></div>
+          <div class="block" style="left:770px;top:1040px;width:50px;height:50px;border-radius:25px;background:#E8E1D2;"></div>
+          <div class="block" id="broom" style="left:120px;top:880px;width:14px;height:520px;background:#8B6A4F;transform-origin:50% 100%;"></div>
+          <div class="block" style="left:80px;top:1360px;width:110px;height:50px;background:#E8C27A;border-radius:6px;"></div>
+        </div>
       </div>
-      <div class="scene-number">08 / 23</div>
-    </section>
-    <section class="clip scene scene-09" id="scene09" data-start="33.77" data-duration="4.33" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">♡</div>
-        <div class="environment-label">Dapur — ayah, ibu, dan anak berbagi tugas.</div>
+
+      <!-- S09 31.90–38.18 Dapur, istri -->
+      <div id="s09" class="clip scene" data-start="31.90" data-duration="6.28" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#2A3B57;">
+          <div class="block" style="left:0;top:1160px;width:1080px;height:760px;background:#3B2F2A;"></div>
+          <div class="block" style="left:0;top:1120px;width:1080px;height:70px;background:#5C7A99;"></div>
+          <div class="block" style="left:40px;top:1020px;width:200px;height:110px;background:#8FA7C2;border-radius:10px;"></div>
+        </div>
       </div>
-      <div class="scene-number">09 / 23</div>
-    </section>
-    <section class="clip scene scene-10" id="scene10" data-start="38.18" data-duration="3.02" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">…</div>
-        <div class="environment-label">Ruang keluarga — ayah berhenti dan menunduk.</div>
+
+      <!-- S10 38.18–41.20 Ruang editorial -->
+      <div id="s10" class="clip scene" data-start="38.18" data-duration="3.02" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#1B2A41;">
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#15223A;"></div>
+        </div>
       </div>
-      <div class="scene-number">10 / 23</div>
-    </section>
-    <section class="clip scene scene-11" id="scene11" data-start="41.38" data-duration="4.22" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">♡</div>
-        <div class="environment-label">Ruang keluarga — ayah sejajar dengan anak.</div>
+
+      <!-- S11 41.20–45.77 Ruang tamu, cahaya samping -->
+      <div id="s11" class="clip scene" data-start="41.20" data-duration="4.57" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#2A3B57;">
+          <div class="block" style="left:0;top:1280px;width:1080px;height:640px;background:#3B2F2A;"></div>
+          <div class="block" style="left:0;top:0;width:360px;height:1920px;background:linear-gradient(90deg, rgba(244,162,89,0.28), rgba(244,162,89,0));"></div>
+        </div>
       </div>
-      <div class="scene-number">11 / 23</div>
-    </section>
-    <section class="clip scene scene-12" id="scene12" data-start="45.77" data-duration="5.15" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">↘</div>
-        <div class="environment-label">Close-up ruang keluarga — anak memperhatikan ayah.</div>
+
+      <!-- S12 45.77–50.92 Tembok gengsi -->
+      <div id="s12" class="clip scene" data-start="45.77" data-duration="5.15" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#1B2A41;">
+          <div class="wall brick" style="left:0;top:0;width:1080px;height:1330px;background-color:#3B4A63;"></div>
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#15223A;"></div>
+          <svg id="crack" class="abs" style="left:0;top:0;width:1080px;height:1330px;" viewBox="0 0 1080 1330" preserveAspectRatio="none">
+            <polyline points="540,380 560,470 520,540 575,640 540,720 600,830 560,930" fill="none" stroke="#FFF4E0" stroke-width="6" stroke-linejoin="round" opacity="0.7"/>
+            <polyline points="560,470 620,500 650,470" fill="none" stroke="#FFF4E0" stroke-width="4" opacity="0.5"/>
+          </svg>
+        </div>
       </div>
-      <div class="scene-number">12 / 23</div>
-    </section>
-    <section class="clip scene scene-13" id="scene13" data-start="50.92" data-duration="2.26" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">✓</div>
-        <div class="environment-label">Ruang keluarga — ayah membereskan kesalahannya.</div>
+
+      <!-- S13 50.92–53.28 Tembok terbelah -->
+      <div id="s13" class="clip scene" data-start="50.92" data-duration="2.36" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#1B2A41;">
+          <div class="block" id="halfL" style="left:0;top:0;width:540px;height:1330px;background:#3B4A63;"></div>
+          <div class="block" id="halfR" style="left:540px;top:0;width:540px;height:1330px;background:#3B4A63;"></div>
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#15223A;"></div>
+          <div class="block" id="beam" style="left:440px;top:0;width:200px;height:1330px;background:#F4A259;opacity:0;"></div>
+        </div>
       </div>
-      <div class="scene-number">13 / 23</div>
-    </section>
-    <section class="clip scene scene-14" id="scene14" data-start="53.28" data-duration="3.22" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">✋</div>
-        <div class="environment-label">Playground — simbol telapak tangan STOP.</div>
+
+      <!-- S14 53.28–56.63 Ruang minimalis -->
+      <div id="s14" class="clip scene" data-start="53.28" data-duration="3.35" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#1B2A41;">
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#15223A;"></div>
+        </div>
       </div>
-      <div class="scene-number">14 / 23</div>
-    </section>
-    <section class="clip scene scene-15" id="scene15" data-start="56.63" data-duration="3.77" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">×</div>
-        <div class="environment-label">Playground — teman menunjukkan penolakan.</div>
+
+      <!-- S15 56.63–60.83 Lapangan minimalis -->
+      <div id="s15" class="clip scene" data-start="56.63" data-duration="4.20" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background: linear-gradient(180deg, #1B2A41 0%, #2A3B57 100%);">
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#2F5D4A;opacity:0.5;"></div>
+        </div>
       </div>
-      <div class="scene-number">15 / 23</div>
-    </section>
-    <section class="clip scene scene-16" id="scene16" data-start="60.83" data-duration="3.67" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">↔</div>
-        <div class="environment-label">Playground — anak mundur dan memberi ruang.</div>
+
+      <!-- S16 60.83–64.71 Ruang kosong dengan jarak -->
+      <div id="s16" class="clip scene" data-start="60.83" data-duration="3.88" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#1B2A41;">
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#15223A;"></div>
+        </div>
       </div>
-      <div class="scene-number">16 / 23</div>
-    </section>
-    <section class="clip scene scene-17" id="scene17" data-start="64.71" data-duration="6.18" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">🌱</div>
-        <div class="environment-label">Ruang simbolis — benih tumbuh menjadi tanaman hijau.</div>
+
+      <!-- S17 64.71–68.05 Gradasi hijau -->
+      <div id="s17" class="clip scene" data-start="64.71" data-duration="3.34" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background: radial-gradient(ellipse at 50% 60%, #3FA46A 0%, #1F4F3A 45%, #1B2A41 85%);">
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#15223A;"></div>
+        </div>
       </div>
-      <div class="scene-number">17 / 23</div>
-    </section>
-    <section class="clip scene scene-18" id="scene18" data-start="71.12" data-duration="4.58" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">♡</div>
-        <div class="environment-label">Rumah — ayah membantu ibu, anak mengamati.</div>
+
+      <!-- S18 68.05–71.12 Pintu -->
+      <div id="s18" class="clip scene" data-start="68.05" data-duration="3.07" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#2A3B57;">
+          <div class="block" style="left:0;top:1280px;width:1080px;height:640px;background:#3B2F2A;"></div>
+          <div class="block" style="left:460px;top:0;width:620px;height:1330px;background:#F4A259;opacity:0.22;"></div>
+        </div>
       </div>
-      <div class="scene-number">18 / 23</div>
-    </section>
-    <section class="clip scene scene-19" id="scene19" data-start="75.77" data-duration="2.92" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">≠</div>
-        <div class="environment-label">Komposisi editorial — kata-kata instruksi berhadapan dengan tindakan.</div>
+
+      <!-- S19 71.12–75.77 Ruang keluarga, cermin -->
+      <div id="s19" class="clip scene" data-start="71.12" data-duration="4.65" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#2A3B57;">
+          <div class="block" style="left:0;top:1280px;width:1080px;height:640px;background:#3B2F2A;"></div>
+          <div class="block" style="left:60px;top:1080px;width:460px;height:230px;background:#5C7A99;border-radius:40px;"></div>
+        </div>
       </div>
-      <div class="scene-number">19 / 23</div>
-    </section>
-    <section class="clip scene scene-20" id="scene20" data-start="79.02" data-duration="3.23" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">✓</div>
-        <div class="environment-label">Ruang keluarga — ayah memberi contoh nyata.</div>
+
+      <!-- S20 75.77–81.11 Papan perintah -->
+      <div id="s20" class="clip scene" data-start="75.77" data-duration="5.34" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#2A3B57;">
+          <div class="block" style="left:0;top:1280px;width:1080px;height:640px;background:#3B2F2A;"></div>
+        </div>
       </div>
-      <div class="scene-number">20 / 23</div>
-    </section>
-    <section class="clip scene scene-21" id="scene21" data-start="82.57" data-duration="3.98" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">↗</div>
-        <div class="environment-label">Metafora — anak dan bayangan dirinya yang lebih dewasa.</div>
+
+      <!-- S21 81.11–86.55 Fajar, dewasa -->
+      <div id="s21" class="clip scene" data-start="81.11" data-duration="5.44" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background: linear-gradient(180deg, #5C7A99 0%, #F4A259 75%, #D1495B 100%);">
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#15223A;"></div>
+          <div class="block" style="left:340px;top:200px;width:400px;height:400px;border-radius:200px;background:#FFF4E0;opacity:0.18;"></div>
+        </div>
       </div>
-      <div class="scene-number">21 / 23</div>
-    </section>
-    <section class="clip scene scene-22" id="scene22" data-start="86.68" data-duration="5.61" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">▤</div>
-        <div class="environment-label">Ruang keluarga — kartu komentar muncul.</div>
+
+      <!-- S22 86.55–92.29 CTA ruang bersih -->
+      <div id="s22" class="clip scene" data-start="86.55" data-duration="5.97" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background:#1B2A41;">
+          <div class="block" style="left:0;top:1330px;width:1080px;height:590px;background:#15223A;"></div>
+        </div>
       </div>
-      <div class="scene-number">22 / 23</div>
-    </section>
-    <section class="clip scene scene-23" id="scene23" data-start="92.52" data-duration="4.71" data-track-index="1" aria-hidden="true">
-      <div class="environment">
-        <div class="sunlight"></div><div class="window"></div><div class="floor"></div>
-        <div class="furniture furniture-a"></div><div class="furniture furniture-b"></div>
-        <div class="scene-symbol">♡</div>
-        <div class="environment-label">Ruang keluarga — keluarga bersama dalam cahaya hangat.</div>
+
+      <!-- S23 92.52–97.23 Penutup -->
+      <div id="s23" class="clip scene" data-start="92.52" data-duration="4.71" data-track-index="0" style="z-index:1">
+        <div class="scene-inner" style="background: radial-gradient(ellipse at 50% 40%, #F4A259 0%, #2A3B57 70%, #1B2A41 100%);">
+          <div class="block" style="left:0;top:1280px;width:1080px;height:640px;background:#3B2F2A;"></div>
+        </div>
       </div>
-      <div class="scene-number">23 / 23</div>
-    </section>
-    <div class="clip character" id="father" data-start="0" data-duration="97.23" data-track-index="4"><svg xmlns="http://www.w3.org/2000/svg" id="character_svg" viewBox="-100 0 1000 1100">
-  <title>Harvey - HyperFrames SVG rig v4</title>
-  <g id="character" data-svg-origin="400 1062" fill="none" stroke="#17151A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <g id="shadow" data-svg-origin="400 1062" stroke="none">
-      <ellipse cx="400" cy="1062" rx="190" ry="18" fill="#17151A" opacity="0.2" />
-    </g>
-    <g id="legs" data-svg-origin="400 620">
-      <g id="leg_left" data-svg-origin="351 630">
-        <path d="M306 608 L397 610 L391 835 L305 835Z" fill="#171922" />
-        <path d="M321 625 L325 810" stroke="#30333E" stroke-width="4" />
-        <g id="shin_left" data-svg-origin="348 830">
-          <path d="M305 814 L391 814 L387 1018 L302 1018Z" fill="#11141C" />
-          <path d="M323 835 L320 991" stroke="#30333E" stroke-width="4" />
-          <circle cx="348" cy="830" r="20" fill="#171922" />
-          <g id="foot_left" data-svg-origin="345 1010">
-            <path d="M303 1000 C324 1008 363 1008 387 999 L397 1043 C400 1054 389 1062 374 1062 L286 1062 C273 1062 269 1053 278 1041Z" fill="#090B10" />
-            <path d="M287 1045 L390 1045" stroke="#555B68" stroke-width="4" />
-          </g>
-        </g>
-      </g>
-      <g id="leg_right" data-svg-origin="449 630">
-        <path d="M402 610 L493 608 L496 835 L407 835Z" fill="#1C1E28" />
-        <path d="M477 625 L474 810" stroke="#30333E" stroke-width="4" />
-        <g id="shin_right" data-svg-origin="451 830">
-          <path d="M407 814 L496 814 L500 1018 L411 1018Z" fill="#11141C" />
-          <path d="M475 835 L480 991" stroke="#30333E" stroke-width="4" />
-          <circle cx="451" cy="830" r="20" fill="#1C1E28" />
-          <g id="foot_right" data-svg-origin="453 1010">
-            <path d="M411 1000 C435 1008 474 1008 496 999 L518 1041 C526 1054 516 1062 501 1062 L411 1062 C397 1062 394 1053 399 1042Z" fill="#090B10" />
-            <path d="M405 1045 L514 1045" stroke="#555B68" stroke-width="4" />
-          </g>
-        </g>
-      </g>
-    </g>
-    <g id="torso" data-svg-origin="400 620">
-      <path d="M300 352 C330 330 365 320 400 320 C440 320 476 332 505 354 L560 390 L536 638 C490 663 310 663 264 638 L240 390Z" fill="#10131B" />
-      <path d="M300 360 C333 337 367 329 400 329 C435 329 469 339 500 360 L473 430 L327 430Z" fill="#171C28" />
-      <path d="M340 355 L315 632 M460 355 L485 632" stroke="#343B4A" stroke-width="5" />
-      <path d="M393 365 L393 640 M407 365 L407 640" stroke="#697080" stroke-width="3" />
-      <path d="M330 426 C360 445 440 445 470 426" stroke="#252B38" stroke-width="5" />
-      <path d="M270 615 Q400 642 530 615" stroke="#303746" stroke-width="5" />
-      <path d="M380 355 L400 392 L420 355" fill="#090B10" />
-      <g id="neck" data-svg-origin="400 320">
-        <path d="M358 265 L442 265 L450 354 C430 378 370 378 350 354Z" fill="#D99B78" />
-        <path d="M365 320 Q400 346 435 320" stroke="#B87960" stroke-width="4" />
-        <g id="head" data-svg-origin="400 310">
-          <g id="ears" data-svg-origin="400 200">
-            <path d="M306 166 C277 143 263 176 275 222 C284 252 304 257 319 236Z" fill="#D99B78" />
-            <path d="M494 166 C523 143 537 176 525 222 C516 252 496 257 481 236Z" fill="#D99B78" />
-            <path d="M286 190 Q301 180 307 210 M514 190 Q499 180 493 210" stroke="#A96E57" stroke-width="4" />
-          </g>
-          <g id="hair_back" data-svg-origin="400 150">
-            <path d="M293 188 C278 112 314 47 393 38 C477 27 525 91 510 190 L489 231 L307 231Z" fill="#111016" />
-          </g>
-          <g id="face" data-svg-origin="400 180">
-            <path d="M303 142 C308 84 350 62 400 62 C457 62 493 91 497 150 L489 230 C483 286 446 321 400 325 C354 321 317 286 311 230Z" fill="#E5A782" />
-            <path d="M319 245 C337 281 364 301 400 303 C437 301 465 280 481 245" stroke="#D18F70" stroke-width="3" />
-            <path d="M326 155 Q354 142 382 153 M418 153 Q447 141 474 155" stroke="#C8876A" stroke-width="3" opacity="0.6" />
-          </g>
-          <g id="eyebrows" data-svg-origin="400 150">
-            <g id="eyebrows_neutral" opacity="1">
-              <path d="M331 158 Q354 139 382 151" stroke="#211A18" stroke-width="11" />
-              <path d="M419 151 Q448 137 473 158" stroke="#211A18" stroke-width="11" />
-            </g>
-            <g id="eyebrows_up" opacity="0">
-              <path d="M331 145 Q355 119 382 140" stroke="#211A18" stroke-width="11" />
-              <path d="M419 140 Q448 118 473 145" stroke="#211A18" stroke-width="11" />
-            </g>
-            <g id="eyebrows_down" opacity="0">
-              <path d="M331 165 Q355 153 382 165" stroke="#211A18" stroke-width="11" />
-              <path d="M419 165 Q448 153 473 165" stroke="#211A18" stroke-width="11" />
-            </g>
-          </g>
-          <g id="eyes" data-svg-origin="400 190">
-            <g id="eye_left" data-svg-origin="356 190">
-              <g id="eyes_open" opacity="1">
-                <path id="sclera_left" d="M326 188 Q355 158 384 188 Q357 219 326 188Z" fill="#FFF8F0" />
-                <ellipse id="pupil_left" cx="356" cy="188" rx="12" ry="16" fill="#30221D" stroke="none" />
-                <circle cx="361" cy="181" r="4" fill="#FFFFFF" stroke="none" />
-              </g>
-              <g id="eyes_half" opacity="0">
-                <path d="M326 188 Q355 174 384 188 Q357 204 326 188Z" fill="#FFF8F0" />
-                <ellipse cx="356" cy="188" rx="12" ry="9" fill="#30221D" stroke="none" />
-              </g>
-              <g id="eyes_closed" opacity="0">
-                <path d="M327 190 Q355 205 383 190" fill="none" stroke="#39251F" stroke-width="7" />
-              </g>
-            </g>
-            <g id="eye_right" data-svg-origin="444 190">
-              <g id="eyes_open_right" opacity="1">
-                <path id="sclera_right" d="M416 188 Q445 158 474 188 Q447 219 416 188Z" fill="#FFF8F0" />
-                <ellipse id="pupil_right" cx="444" cy="188" rx="12" ry="16" fill="#30221D" stroke="none" />
-                <circle cx="449" cy="181" r="4" fill="#FFFFFF" stroke="none" />
-              </g>
-              <g id="eyes_half_right" opacity="0">
-                <path d="M416 188 Q445 174 474 188 Q447 204 416 188Z" fill="#FFF8F0" />
-                <ellipse cx="444" cy="188" rx="12" ry="9" fill="#30221D" stroke="none" />
-              </g>
-              <g id="eyes_closed_right" opacity="0">
-                <path d="M417 190 Q445 205 473 190" fill="none" stroke="#39251F" stroke-width="7" />
-              </g>
-            </g>
-          </g>
-          <g id="nose" data-svg-origin="400 220">
-            <path d="M397 190 C393 213 384 235 389 242 C396 250 412 250 419 241" fill="none" stroke="#B97860" stroke-width="5" />
-            <path d="M389 244 Q400 250 411 244" stroke="#A96855" stroke-width="4" />
-          </g>
-          <g id="mouth" data-svg-origin="400 270">
-            <g id="mouth_neutral" opacity="1">
-              <path d="M369 272 Q400 282 431 272" stroke="#8F4E4C" stroke-width="6" />
-              <path d="M379 274 Q400 279 421 274" stroke="#C66E6E" stroke-width="3" />
-            </g>
-            <g id="mouth_open" opacity="0">
-              <path d="M374 269 Q400 300 426 269 Q423 310 400 310 Q377 307 374 269Z" fill="#682D36" />
-              <path d="M383 278 Q400 284 417 278" stroke="#F3C3B4" stroke-width="5" />
-            </g>
-            <g id="mouth_smile" opacity="0">
-              <path d="M366 269 Q400 305 434 269" stroke="#8F4E4C" stroke-width="7" />
-              <path d="M380 282 Q400 291 420 282" stroke="#F4D0C3" stroke-width="4" />
-            </g>
-            <g id="mouth_talking" opacity="0">
-              <path d="M378 270 Q400 291 422 270 Q420 296 400 298 Q380 296 378 270Z" fill="#733640" />
-              <path d="M387 278 Q400 283 413 278" stroke="#F5D2C4" stroke-width="4" />
-            </g>
-            <g id="mouth_surprised" opacity="0">
-              <ellipse cx="400" cy="282" rx="13" ry="20" fill="#6E3038" />
-            </g>
-            <g id="mouth_A" opacity="0">
-              <ellipse cx="400" cy="282" rx="20" ry="17" fill="#6E3038" />
-            </g>
-            <g id="mouth_E" opacity="0">
-              <path d="M374 278 Q400 266 426 278 Q400 296 374 278Z" fill="#6E3038" />
-            </g>
-            <g id="mouth_O" opacity="0">
-              <ellipse cx="400" cy="282" rx="12" ry="19" fill="#6E3038" />
-            </g>
-            <g id="mouth_M" opacity="0">
-              <path d="M372 277 Q400 286 428 277" stroke="#8F4E4C" stroke-width="8" />
-            </g>
-          </g>
-          <g id="hair_front" data-svg-origin="400 90">
-            <path d="M299 173 C288 123 302 78 345 57 C379 28 445 35 478 65 C500 83 510 117 503 155 C484 127 465 111 439 105 C405 96 376 104 350 125 C331 140 318 160 299 173Z" fill="#111016" />
-            <path d="M311 139 C338 78 393 56 449 70 C415 68 382 91 363 111 C347 127 331 140 311 151Z" fill="#29242A" stroke="none" />
-            <path d="M330 106 Q377 56 440 62 M350 125 Q400 77 472 91 M375 139 Q426 95 487 116" fill="none" stroke="#48434B" stroke-width="5" />
-            <path d="M307 165 Q302 132 323 101" fill="none" stroke="#08090D" stroke-width="8" />
-          </g>
-        </g>
-      </g>
-      <g id="arm_right" data-svg-origin="511 380">
-        <g id="upperarm_right" data-svg-origin="511 380">
-          <path d="M510 365 C555 372 578 404 585 455 L602 565 C605 592 589 608 568 608 C548 608 537 593 533 570 L508 465 C498 425 489 393 488 378Z" fill="#10131B" />
-          <path d="M524 392 C549 418 553 455 559 490" stroke="#303847" stroke-width="4" />
-          <circle cx="511" cy="380" r="19" fill="#10131B" />
-          <g id="forearm_right" data-svg-origin="570 588">
-            <path d="M568 580 C589 573 607 584 610 606 L626 690 C631 715 618 732 596 733 C575 733 565 719 561 698 L545 625 C540 604 547 588 568 580Z" fill="#10131B" />
-            <path d="M576 603 C586 628 592 660 599 690" stroke="#303847" stroke-width="4" />
-            <g id="hand_right" data-svg-origin="594 710">
-              <path d="M584 710 C592 696 610 699 615 715 L620 742 C624 758 614 776 600 780 C584 784 574 772 574 756 L572 732Z" fill="#D99B78" />
-              <path d="M589 728 L592 755 M603 726 L606 751" stroke="#A96E57" stroke-width="3" />
-            </g>
-          </g>
-        </g>
-      </g>
-      <g id="arm_left" data-svg-origin="289 380">
-        <g id="upperarm_left" data-svg-origin="289 380">
-          <path d="M290 365 C245 372 222 404 215 455 L198 565 C195 592 211 608 232 608 C252 608 263 593 267 570 L292 465 C302 425 311 393 312 378Z" fill="#10131B" />
-          <path d="M276 392 C251 418 247 455 241 490" stroke="#303847" stroke-width="4" />
-          <circle cx="289" cy="380" r="19" fill="#10131B" />
-          <g id="forearm_left" data-svg-origin="230 588">
-            <path d="M232 580 C211 573 193 584 190 606 L174 690 C169 715 182 732 204 733 C225 733 235 719 239 698 L255 625 C260 604 253 588 232 580Z" fill="#10131B" />
-            <path d="M224 603 C214 628 208 660 201 690" stroke="#303847" stroke-width="4" />
-            <g id="hand_left" data-svg-origin="206 710">
-              <path d="M216 710 C208 696 190 699 185 715 L180 742 C176 758 186 776 200 780 C216 784 226 772 226 756 L228 732Z" fill="#D99B78" />
-              <path d="M211 728 L208 755 M197 726 L194 751" stroke="#A96E57" stroke-width="3" />
-            </g>
-          </g>
-        </g>
-      </g>
-    </g>
-  </g>
-</svg></div>
-    <div class="clip character" id="boy" data-start="0" data-duration="97.23" data-track-index="5"><svg id="character_svg" xmlns="http://www.w3.org/2000/svg" viewBox="-100 0 1000 1100" role="img" aria-labelledby="title desc">
-<title id="title">Anak Alby — modular 2D character rig</title><desc id="desc">A ten-year-old boy with short black hair, yellow shirt, navy shorts and white-blue sneakers. Flat vector artwork with modular facial and body groups.</desc>
-<g id="character" data-svg-origin="400 1062">
-  <g id="shadow" data-svg-origin="400 1062" fill="#18233A" stroke="none" opacity="0.16"><ellipse cx="400" cy="1063" rx="178" ry="19"/></g>
-  <g id="body" data-svg-origin="400 610">
-    <g id="legs" data-svg-origin="400 620">
-      <g id="leg_left" data-svg-origin="340 620">
-        <path id="shorts_left" d="M337 570 L405 575 L399 700 L388 739 Q367 752 337 735 L326 700 Z" fill="#263D72" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
-        <path id="thigh_left" d="M340 695 Q365 704 390 694 L384 838 Q380 862 355 862 Q332 857 331 835 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
-        <g id="shin_left" data-svg-origin="350 842">
+
+      <!-- ============ CHARACTERS ============ -->
+
+      <!-- Anak (SVG asli: characterA.svg), tracks 1 -->
+      <div id="boy" class="clip char" data-start="0" data-duration="97.23" data-track-index="1" style="z-index:5">
+        <div class="char-inner">
+<svg viewBox="-100 0 1000 1100" xmlns="http://www.w3.org/2000/svg" aria-label="b">
+
+<g id="b-character" data-svg-origin="400 1062">
+  <g id="b-shadow" data-svg-origin="400 1062" fill="#18233A" stroke="none" opacity="0.16"><ellipse cx="400" cy="1063" rx="178" ry="19"/></g>
+  <g id="b-body" data-svg-origin="400 610">
+    <g id="b-legs" data-svg-origin="400 620">
+      <g id="b-leg_left" data-svg-origin="340 620">
+        <path id="b-shorts_left" d="M337 570 L405 575 L399 700 L388 739 Q367 752 337 735 L326 700 Z" fill="#263D72" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+        <path id="b-thigh_left" d="M340 695 Q365 704 390 694 L384 838 Q380 862 355 862 Q332 857 331 835 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+        <g id="b-shin_left" data-svg-origin="350 842">
           <path d="M334 840 Q359 850 382 838 L378 1000 Q365 1016 341 1004 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
-          <g id="foot_left" data-svg-origin="350 1030">
+          <g id="b-foot_left" data-svg-origin="350 1030">
             <path d="M340 988 Q360 997 378 987 L388 1021 Q411 1027 420 1047 Q422 1060 408 1062 L318 1062 Q307 1057 314 1043 L331 1024 Z" fill="#F7F7F2" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
             <path d="M316 1048 Q358 1055 418 1047 L420 1058 Q413 1062 405 1062 L319 1062 Q309 1061 316 1048Z" fill="#4B78B8" stroke="#17243D" stroke-width="4"/>
             <path d="M350 1017 L378 1025 M346 1028 L376 1036" fill="none" stroke="#4B78B8" stroke-width="5" stroke-linecap="round"/>
           </g>
         </g>
       </g>
-      <g id="leg_right" data-svg-origin="460 620">
-        <path id="shorts_right" d="M395 575 L463 570 L474 700 L464 735 Q435 752 412 739 L401 700 Z" fill="#263D72" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
-        <path id="thigh_right" d="M412 694 Q438 704 463 695 L469 835 Q467 859 443 862 Q418 862 414 838 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
-        <g id="shin_right" data-svg-origin="450 842">
+      <g id="b-leg_right" data-svg-origin="460 620">
+        <path id="b-shorts_right" d="M395 575 L463 570 L474 700 L464 735 Q435 752 412 739 L401 700 Z" fill="#263D72" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+        <path id="b-thigh_right" d="M412 694 Q438 704 463 695 L469 835 Q467 859 443 862 Q418 862 414 838 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+        <g id="b-shin_right" data-svg-origin="450 842">
           <path d="M414 838 Q438 850 466 840 L474 1001 Q457 1016 434 1004 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
-          <g id="foot_right" data-svg-origin="460 1030">
+          <g id="b-foot_right" data-svg-origin="460 1030">
             <path d="M434 988 Q455 997 474 987 L485 1023 Q510 1028 518 1047 Q521 1060 506 1062 L417 1062 Q406 1057 413 1043 L426 1024 Z" fill="#F7F7F2" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
             <path d="M414 1048 Q462 1055 516 1047 L518 1058 Q511 1062 503 1062 L418 1062 Q408 1061 414 1048Z" fill="#4B78B8" stroke="#17243D" stroke-width="4"/>
             <path d="M447 1017 L475 1025 M443 1028 L473 1036" fill="none" stroke="#4B78B8" stroke-width="5" stroke-linecap="round"/>
@@ -464,133 +311,139 @@ html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--n
         </g>
       </g>
     </g>
-    <g id="torso" data-svg-origin="400 610">
-      <path id="shirt_body" d="M321 300 Q350 278 380 278 L420 278 Q453 281 480 300 L512 553 Q514 590 482 607 Q400 631 318 607 Q286 590 289 553 Z" fill="#F2C94C" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
+    <g id="b-torso" data-svg-origin="400 610">
+      <path id="b-shirt_body" d="M321 300 Q350 278 380 278 L420 278 Q453 281 480 300 L512 553 Q514 590 482 607 Q400 631 318 607 Q286 590 289 553 Z" fill="#F2C94C" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
       <path d="M370 294 Q400 309 430 294" fill="none" stroke="#D9A92F" stroke-width="5" stroke-linecap="round"/>
       <path d="M400 325 L400 564" fill="none" stroke="#D9A92F" stroke-width="3" opacity="0.65"/>
       <path d="M339 430 Q355 422 371 430 M429 430 Q445 422 461 430" fill="none" stroke="#E3B53A" stroke-width="4" stroke-linecap="round"/>
-      <path id="shirt_hem" d="M304 578 Q400 602 497 578" fill="none" stroke="#17243D" stroke-width="5" stroke-linecap="round"/>
+      <path id="b-shirt_hem" d="M304 578 Q400 602 497 578" fill="none" stroke="#17243D" stroke-width="5" stroke-linecap="round"/>
     </g>
-    <g id="neck" data-svg-origin="400 280">
+    <g id="b-neck" data-svg-origin="400 280">
       <path d="M367 218 L433 218 L438 306 Q400 331 362 306 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
     </g>
-    <g id="head" data-svg-origin="400 230">
-      <g id="ears" data-svg-origin="400 165">
+    <g id="b-head" data-svg-origin="400 230">
+      <g id="b-ears" data-svg-origin="400 165">
         <path d="M278 148 Q245 130 248 174 Q251 208 286 208 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6"/>
         <path d="M522 148 Q555 130 552 174 Q549 208 514 208 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6"/>
         <path d="M263 169 Q273 157 281 177 M537 169 Q527 157 519 177" fill="none" stroke="#D99F7F" stroke-width="5" stroke-linecap="round"/>
       </g>
-      <g id="hair_back" data-svg-origin="400 140"><path d="M276 167 Q252 76 326 57 Q402 22 478 57 Q550 83 524 175 L508 210 L291 210 Z" fill="#202333" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/></g>
-      <g id="face" data-svg-origin="400 180">
+      <g id="b-hair_back" data-svg-origin="400 140"><path d="M276 167 Q252 76 326 57 Q402 22 478 57 Q550 83 524 175 L508 210 L291 210 Z" fill="#202333" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/></g>
+      <g id="b-face" data-svg-origin="400 180">
         <path d="M285 132 Q285 75 344 66 Q400 51 456 66 Q515 76 515 132 L506 206 Q497 270 443 292 Q400 310 357 292 Q303 270 294 206 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
         <path d="M312 222 Q329 236 348 225 M452 225 Q472 236 489 222" fill="none" stroke="#E9AE91" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
       </g>
-      <g id="eyebrows" data-svg-origin="400 130">
-        <g id="eyebrows_neutral" data-svg-origin="400 130" opacity="1" fill="none" stroke="#202333" stroke-width="9" stroke-linecap="round"><path d="M326 137 Q350 124 374 137"/><path d="M426 137 Q450 124 474 137"/></g>
-        <g id="eyebrows_up" data-svg-origin="400 130" opacity="0" fill="none" stroke="#202333" stroke-width="9" stroke-linecap="round"><path d="M326 126 Q350 104 374 126"/><path d="M426 126 Q450 104 474 126"/></g>
-        <g id="eyebrows_down" data-svg-origin="400 130" opacity="0" fill="none" stroke="#202333" stroke-width="9" stroke-linecap="round"><path d="M326 145 Q350 153 374 139"/><path d="M426 139 Q450 153 474 145"/></g>
+      <g id="b-eyebrows" data-svg-origin="400 130">
+        <g id="b-eyebrows_neutral" data-svg-origin="400 130" opacity="1" fill="none" stroke="#202333" stroke-width="9" stroke-linecap="round"><path d="M326 137 Q350 124 374 137"/><path d="M426 137 Q450 124 474 137"/></g>
+        <g id="b-eyebrows_up" data-svg-origin="400 130" opacity="0" fill="none" stroke="#202333" stroke-width="9" stroke-linecap="round"><path d="M326 126 Q350 104 374 126"/><path d="M426 126 Q450 104 474 126"/></g>
+        <g id="b-eyebrows_down" data-svg-origin="400 130" opacity="0" fill="none" stroke="#202333" stroke-width="9" stroke-linecap="round"><path d="M326 145 Q350 153 374 139"/><path d="M426 139 Q450 153 474 145"/></g>
       </g>
-      <g id="eyes" data-svg-origin="400 166">
-        <g id="eye_left" data-svg-origin="350 166">
-          <g id="eyes_open_left" data-svg-origin="350 170" opacity="1"><ellipse cx="350" cy="170" rx="19" ry="24" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="354" cy="174" rx="9" ry="13" fill="#3A536E"/><ellipse cx="357" cy="169" rx="4" ry="5" fill="#FFFFFF" stroke="none"/></g>
-          <g id="eyes_half_left" data-svg-origin="350 170" opacity="0"><path d="M331 169 Q350 183 369 169" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="353" cy="173" rx="8" ry="8" fill="#3A536E"/></g>
-          <g id="eyes_closed_left" data-svg-origin="350 170" opacity="0"><path d="M331 171 Q350 183 369 171" fill="none" stroke="#17243D" stroke-width="6" stroke-linecap="round"/></g>
+      <g id="b-eyes" data-svg-origin="400 166">
+        <g id="b-eye_left" data-svg-origin="350 166">
+          <g id="b-eyes_open_left" data-svg-origin="350 170" opacity="1"><ellipse cx="350" cy="170" rx="19" ry="24" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="354" cy="174" rx="9" ry="13" fill="#3A536E"/><ellipse cx="357" cy="169" rx="4" ry="5" fill="#FFFFFF" stroke="none"/></g>
+          <g id="b-eyes_half_left" data-svg-origin="350 170" opacity="0"><path d="M331 169 Q350 183 369 169" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="353" cy="173" rx="8" ry="8" fill="#3A536E"/></g>
+          <g id="b-eyes_closed_left" data-svg-origin="350 170" opacity="0"><path d="M331 171 Q350 183 369 171" fill="none" stroke="#17243D" stroke-width="6" stroke-linecap="round"/></g>
         </g>
-        <g id="eye_right" data-svg-origin="450 166">
-          <g id="eyes_open_right" data-svg-origin="450 170" opacity="1"><ellipse cx="450" cy="170" rx="19" ry="24" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="454" cy="174" rx="9" ry="13" fill="#3A536E"/><ellipse cx="457" cy="169" rx="4" ry="5" fill="#FFFFFF" stroke="none"/></g>
-          <g id="eyes_half_right" data-svg-origin="450 170" opacity="0"><path d="M431 169 Q450 183 469 169" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="453" cy="173" rx="8" ry="8" fill="#3A536E"/></g>
-          <g id="eyes_closed_right" data-svg-origin="450 170" opacity="0"><path d="M431 171 Q450 183 469 171" fill="none" stroke="#17243D" stroke-width="6" stroke-linecap="round"/></g>
+        <g id="b-eye_right" data-svg-origin="450 166">
+          <g id="b-eyes_open_right" data-svg-origin="450 170" opacity="1"><ellipse cx="450" cy="170" rx="19" ry="24" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="454" cy="174" rx="9" ry="13" fill="#3A536E"/><ellipse cx="457" cy="169" rx="4" ry="5" fill="#FFFFFF" stroke="none"/></g>
+          <g id="b-eyes_half_right" data-svg-origin="450 170" opacity="0"><path d="M431 169 Q450 183 469 169" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="453" cy="173" rx="8" ry="8" fill="#3A536E"/></g>
+          <g id="b-eyes_closed_right" data-svg-origin="450 170" opacity="0"><path d="M431 171 Q450 183 469 171" fill="none" stroke="#17243D" stroke-width="6" stroke-linecap="round"/></g>
         </g>
       </g>
-      <g id="nose" data-svg-origin="400 194"><path d="M395 179 Q389 204 400 207 Q411 208 415 199" fill="none" stroke="#D99F7F" stroke-width="5" stroke-linecap="round"/></g>
-      <g id="mouth" data-svg-origin="400 246">
-        <g id="mouth_neutral" data-svg-origin="400 250" opacity="1"><path d="M378 250 Q400 258 422 250" fill="none" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/></g>
-        <g id="mouth_open" data-svg-origin="400 250" opacity="0"><path d="M380 244 Q400 235 420 244 Q420 269 400 270 Q380 269 380 244Z" fill="#713C45" stroke="#17243D" stroke-width="4"/><path d="M387 246 Q400 241 413 246" fill="none" stroke="#FFFFFF" stroke-width="4"/></g>
-        <g id="mouth_smile" data-svg-origin="400 250" opacity="0"><path d="M372 244 Q400 277 428 244" fill="#FFFFFF" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/></g>
-        <g id="mouth_talking" data-svg-origin="400 250" opacity="0"><path d="M381 244 Q400 235 419 244 Q416 264 400 264 Q384 264 381 244Z" fill="#A84F55" stroke="#17243D" stroke-width="4"/></g>
-        <g id="mouth_surprised" data-svg-origin="400 250" opacity="0"><ellipse cx="400" cy="250" rx="12" ry="19" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
-        <g id="viseme_A" data-svg-origin="400 250" opacity="0"><path d="M383 243 Q400 232 417 243 Q416 273 400 275 Q384 273 383 243Z" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
-        <g id="viseme_E" data-svg-origin="400 250" opacity="0"><path d="M378 247 Q400 237 422 247 Q400 266 378 247Z" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
-        <g id="viseme_I" data-svg-origin="400 250" opacity="0"><path d="M387 248 Q400 243 413 248 Q400 261 387 248Z" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
-        <g id="viseme_O" data-svg-origin="400 250" opacity="0"><ellipse cx="400" cy="251" rx="13" ry="19" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
-        <g id="viseme_U" data-svg-origin="400 250" opacity="0"><ellipse cx="400" cy="249" rx="10" ry="14" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
-        <g id="viseme_M" data-svg-origin="400 250" opacity="0"><path d="M381 251 Q400 245 419 251" fill="none" stroke="#8E4D4B" stroke-width="7" stroke-linecap="round"/></g>
-        <g id="viseme_FV" data-svg-origin="400 250" opacity="0"><path d="M379 248 Q400 255 421 248" fill="none" stroke="#8E4D4B" stroke-width="7" stroke-linecap="round"/><path d="M383 244 L417 244" stroke="#FFFFFF" stroke-width="4"/></g>
-        <g id="viseme_L" data-svg-origin="400 250" opacity="0"><path d="M382 248 Q400 260 418 248" fill="none" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/><path d="M394 252 Q400 260 406 252" fill="#E77B79" stroke="none"/></g>
-        <g id="viseme_rest" data-svg-origin="400 250" opacity="0"><path d="M378 250 Q400 258 422 250" fill="none" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/></g>
+      <g id="b-nose" data-svg-origin="400 194"><path d="M395 179 Q389 204 400 207 Q411 208 415 199" fill="none" stroke="#D99F7F" stroke-width="5" stroke-linecap="round"/></g>
+      <g id="b-mouth" data-svg-origin="400 246">
+        <g id="b-mouth_neutral" data-svg-origin="400 250" opacity="1"><path d="M378 250 Q400 258 422 250" fill="none" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/></g>
+        <g id="b-mouth_open" data-svg-origin="400 250" opacity="0"><path d="M380 244 Q400 235 420 244 Q420 269 400 270 Q380 269 380 244Z" fill="#713C45" stroke="#17243D" stroke-width="4"/><path d="M387 246 Q400 241 413 246" fill="none" stroke="#FFFFFF" stroke-width="4"/></g>
+        <g id="b-mouth_smile" data-svg-origin="400 250" opacity="0"><path d="M372 244 Q400 277 428 244" fill="#FFFFFF" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/></g>
+        <g id="b-mouth_talking" data-svg-origin="400 250" opacity="0"><path d="M381 244 Q400 235 419 244 Q416 264 400 264 Q384 264 381 244Z" fill="#A84F55" stroke="#17243D" stroke-width="4"/></g>
+        <g id="b-mouth_surprised" data-svg-origin="400 250" opacity="0"><ellipse cx="400" cy="250" rx="12" ry="19" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="b-viseme_A" data-svg-origin="400 250" opacity="0"><path d="M383 243 Q400 232 417 243 Q416 273 400 275 Q384 273 383 243Z" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="b-viseme_E" data-svg-origin="400 250" opacity="0"><path d="M378 247 Q400 237 422 247 Q400 266 378 247Z" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="b-viseme_I" data-svg-origin="400 250" opacity="0"><path d="M387 248 Q400 243 413 248 Q400 261 387 248Z" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="b-viseme_O" data-svg-origin="400 250" opacity="0"><ellipse cx="400" cy="251" rx="13" ry="19" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="b-viseme_U" data-svg-origin="400 250" opacity="0"><ellipse cx="400" cy="249" rx="10" ry="14" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="b-viseme_M" data-svg-origin="400 250" opacity="0"><path d="M381 251 Q400 245 419 251" fill="none" stroke="#8E4D4B" stroke-width="7" stroke-linecap="round"/></g>
+        <g id="b-viseme_FV" data-svg-origin="400 250" opacity="0"><path d="M379 248 Q400 255 421 248" fill="none" stroke="#8E4D4B" stroke-width="7" stroke-linecap="round"/><path d="M383 244 L417 244" stroke="#FFFFFF" stroke-width="4"/></g>
+        <g id="b-viseme_L" data-svg-origin="400 250" opacity="0"><path d="M382 248 Q400 260 418 248" fill="none" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/><path d="M394 252 Q400 260 406 252" fill="#E77B79" stroke="none"/></g>
+        <g id="b-viseme_rest" data-svg-origin="400 250" opacity="0"><path d="M378 250 Q400 258 422 250" fill="none" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/></g>
       </g>
-      <g id="hair_front" data-svg-origin="400 78">
+      <g id="b-hair_front" data-svg-origin="400 78">
         <path d="M282 150 Q268 104 295 78 Q324 47 365 58 Q391 28 426 54 Q464 38 493 73 Q527 102 510 153 Q486 128 467 119 Q447 141 423 120 Q401 144 378 120 Q352 146 331 124 Q308 146 282 150Z" fill="#202333" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
         <path d="M321 82 Q345 62 369 69 M432 68 Q456 59 478 83" fill="none" stroke="#46506A" stroke-width="5" stroke-linecap="round"/>
       </g>
-      <g id="headwear" data-svg-origin="400 70" opacity="0"></g>
+      <g id="b-headwear" data-svg-origin="400 70" opacity="0"></g>
     </g>
-    <g id="arm_right" data-svg-origin="500 370">
-      <g id="upperarm_right" data-svg-origin="500 370">
+    <g id="b-arm_right" data-svg-origin="500 370">
+      <g id="b-upperarm_right" data-svg-origin="500 370">
         <path d="M474 316 Q502 298 526 322 L562 455 Q570 484 544 496 Q518 506 506 480 L470 376Z" fill="#F2C94C" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
-        <g id="forearm_right" data-svg-origin="548 490">
+        <g id="b-forearm_right" data-svg-origin="548 490">
           <path d="M510 474 Q537 485 558 470 L592 604 Q599 630 575 641 Q550 650 539 625 L506 514Z" fill="#F2C94C" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
-          <g id="hand_right" data-svg-origin="580 630">
-            <g id="hand_open_right" data-svg-origin="580 630" opacity="1"><path d="M548 613 Q539 602 540 585 L545 557 Q548 547 556 553 L558 582 L563 540 Q566 529 575 535 L575 579 L583 545 Q590 537 596 547 L590 585 L600 563 Q609 559 612 570 L602 612 Q594 635 575 640Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
-            <g id="hand_fist_right" data-svg-origin="580 630" opacity="0"><path d="M546 585 Q548 558 563 559 L603 566 Q618 571 610 600 Q604 625 579 630 L552 614Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/><path d="M557 574 L601 582 M554 588 L598 595" fill="none" stroke="#D99F7F" stroke-width="4"/></g>
-            <g id="hand_point_right" data-svg-origin="580 630" opacity="0"><path d="M554 600 L560 558 Q563 547 572 551 L571 586 L596 575 Q607 574 609 584 Q610 594 596 603 L582 630 L558 620Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
+          <g id="b-hand_right" data-svg-origin="580 630">
+            <g id="b-hand_open_right" data-svg-origin="580 630" opacity="1"><path d="M548 613 Q539 602 540 585 L545 557 Q548 547 556 553 L558 582 L563 540 Q566 529 575 535 L575 579 L583 545 Q590 537 596 547 L590 585 L600 563 Q609 559 612 570 L602 612 Q594 635 575 640Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
+            <g id="b-hand_fist_right" data-svg-origin="580 630" opacity="0"><path d="M546 585 Q548 558 563 559 L603 566 Q618 571 610 600 Q604 625 579 630 L552 614Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/><path d="M557 574 L601 582 M554 588 L598 595" fill="none" stroke="#D99F7F" stroke-width="4"/></g>
+            <g id="b-hand_point_right" data-svg-origin="580 630" opacity="0"><path d="M554 600 L560 558 Q563 547 572 551 L571 586 L596 575 Q607 574 609 584 Q610 594 596 603 L582 630 L558 620Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
           </g>
         </g>
       </g>
     </g>
-    <g id="arm_left" data-svg-origin="300 370">
-      <g id="upperarm_left" data-svg-origin="300 370">
+    <g id="b-arm_left" data-svg-origin="300 370">
+      <g id="b-upperarm_left" data-svg-origin="300 370">
         <path d="M326 316 Q298 298 274 322 L238 455 Q230 484 256 496 Q282 506 294 480 L330 376Z" fill="#F2C94C" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
-        <g id="forearm_left" data-svg-origin="252 490">
+        <g id="b-forearm_left" data-svg-origin="252 490">
           <path d="M290 474 Q263 485 242 470 L208 604 Q201 630 225 641 Q250 650 261 625 L294 514Z" fill="#F2C94C" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
-          <g id="hand_left" data-svg-origin="220 630">
-            <g id="hand_open_left" data-svg-origin="220 630" opacity="1"><path d="M252 613 Q261 602 260 585 L255 557 Q252 547 244 553 L242 582 L237 540 Q234 529 225 535 L225 579 L217 545 Q210 537 204 547 L210 585 L200 563 Q191 559 188 570 L198 612 Q206 635 225 640Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
-            <g id="hand_fist_left" data-svg-origin="220 630" opacity="0"><path d="M254 585 Q252 558 237 559 L197 566 Q182 571 190 600 Q196 625 221 630 L248 614Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/><path d="M243 574 L199 582 M246 588 L202 595" fill="none" stroke="#D99F7F" stroke-width="4"/></g>
-            <g id="hand_point_left" data-svg-origin="220 630" opacity="0"><path d="M246 600 L240 558 Q237 547 228 551 L229 586 L204 575 Q193 574 191 584 Q190 594 204 603 L218 630 L242 620Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
+          <g id="b-hand_left" data-svg-origin="220 630">
+            <g id="b-hand_open_left" data-svg-origin="220 630" opacity="1"><path d="M252 613 Q261 602 260 585 L255 557 Q252 547 244 553 L242 582 L237 540 Q234 529 225 535 L225 579 L217 545 Q210 537 204 547 L210 585 L200 563 Q191 559 188 570 L198 612 Q206 635 225 640Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
+            <g id="b-hand_fist_left" data-svg-origin="220 630" opacity="0"><path d="M254 585 Q252 558 237 559 L197 566 Q182 571 190 600 Q196 625 221 630 L248 614Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/><path d="M243 574 L199 582 M246 588 L202 595" fill="none" stroke="#D99F7F" stroke-width="4"/></g>
+            <g id="b-hand_point_left" data-svg-origin="220 630" opacity="0"><path d="M246 600 L240 558 Q237 547 228 551 L229 586 L204 575 Q193 574 191 584 Q190 594 204 603 L218 630 L242 620Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
           </g>
         </g>
       </g>
     </g>
   </g>
 </g>
-</svg></div>
-    <div class="clip character" id="mother" data-start="0" data-duration="97.23" data-track-index="6"><svg id="character_svg" xmlns="http://www.w3.org/2000/svg" viewBox="-100 0 1000 1100" role="img" aria-labelledby="title desc">
-<title id="title">Wanita berhijab — karakter rig 2D</title><desc id="desc">Karakter kartun wanita berhijab dusty pink, berdiri netral, dengan layer rig untuk animasi GSAP.</desc>
-<defs><clipPath id="clip_eye_left"><path d="M306 185 Q349 151 391 185 Q350 220 306 185Z"/></clipPath><clipPath id="clip_eye_right"><path d="M409 185 Q451 151 494 185 Q451 220 409 185Z"/></clipPath></defs>
-<g id="character" data-svg-origin="400 1062" fill="none" stroke="#3A3035" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-  <g id="shadow" data-svg-origin="400 1062" stroke="none"><ellipse cx="400" cy="1063" rx="190" ry="20" fill="#332B30" opacity="0.20"/></g>
-  <g id="legs" data-svg-origin="400 620" stroke-width="6">
-    <g id="leg_left" data-svg-origin="340 620">
+</svg>
+        </div>
+      </div>
+
+      <!-- Istri (SVG asli: character2.svg), track 2 -->
+      <div id="istri1" class="clip char int" data-start="31.90" data-duration="6.28" data-track-index="2" style="z-index:5">
+        <div class="char-inner" id="istri1-inner">
+<svg viewBox="-100 0 1000 1100" xmlns="http://www.w3.org/2000/svg" aria-label="i1">
+
+<defs><clipPath id="i1-clip_eye_left"><path d="M306 185 Q349 151 391 185 Q350 220 306 185Z"/></clipPath><clipPath id="i1-clip_eye_right"><path d="M409 185 Q451 151 494 185 Q451 220 409 185Z"/></clipPath></defs>
+<g id="i1-character" data-svg-origin="400 1062" fill="none" stroke="#3A3035" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <g id="i1-shadow" data-svg-origin="400 1062" stroke="none"><ellipse cx="400" cy="1063" rx="190" ry="20" fill="#332B30" opacity="0.20"/></g>
+  <g id="i1-legs" data-svg-origin="400 620" stroke-width="6">
+    <g id="i1-leg_left" data-svg-origin="340 620">
       <path d="M318 605 Q365 594 394 617 L390 827 L315 827 L302 654Z" fill="#39323A"/>
-      <g id="shin_left" data-svg-origin="340 840">
+      <g id="i1-shin_left" data-svg-origin="340 840">
         <path d="M315 805 L390 805 L385 1012 Q351 1030 315 1012Z" fill="#39323A"/>
-        <g id="foot_left" data-svg-origin="340 1030">
+        <g id="i1-foot_left" data-svg-origin="340 1030">
           <path d="M322 1002 Q351 1012 382 1003 L390 1038 Q390 1056 370 1060 L293 1062 Q281 1057 288 1044 L309 1016Z" fill="#262329"/>
           <path d="M294 1048 Q336 1054 385 1046" fill="none" stroke="#151419" stroke-width="4"/>
         </g>
       </g>
     </g>
-    <g id="leg_right" data-svg-origin="460 620">
+    <g id="i1-leg_right" data-svg-origin="460 620">
       <path d="M406 617 Q443 594 489 605 L505 654 L492 827 L417 827Z" fill="#39323A"/>
-      <g id="shin_right" data-svg-origin="460 840">
+      <g id="i1-shin_right" data-svg-origin="460 840">
         <path d="M417 805 L492 805 L492 1012 Q455 1030 420 1012Z" fill="#39323A"/>
-        <g id="foot_right" data-svg-origin="460 1030">
+        <g id="i1-foot_right" data-svg-origin="460 1030">
           <path d="M421 1003 Q452 1012 483 1002 L505 1017 L525 1044 Q531 1057 517 1060 L440 1062 Q419 1058 416 1038Z" fill="#262329"/>
           <path d="M419 1046 Q465 1054 521 1048" fill="none" stroke="#151419" stroke-width="4"/>
         </g>
       </g>
     </g>
   </g>
-  <g id="torso" data-svg-origin="400 620">
-  <g id="arm_right" data-svg-origin="500 370">
-    <g id="upperarm_right" data-svg-origin="500 370">
+  <g id="i1-torso" data-svg-origin="400 620">
+  <g id="i1-arm_right" data-svg-origin="500 370">
+    <g id="i1-upperarm_right" data-svg-origin="500 370">
       <path d="M505 365 Q555 365 573 408 L602 548 Q607 576 582 584 Q555 591 546 565 L510 445 Q493 414 478 405Z" fill="#DDAEAE"/>
       <path d="M505 365 Q555 365 573 408 L602 548 Q607 576 582 584" fill="none"/>
       <ellipse cx="506" cy="385" rx="31" ry="29" fill="#DDAEAE" stroke="none"/>
-      <g id="forearm_right" data-svg-origin="574 560">
+      <g id="i1-forearm_right" data-svg-origin="574 560">
       <path d="M555 555 Q575 540 594 554 L626 733 Q631 758 606 765 Q581 771 573 746 L540 585Z" fill="#DDAEAE"/>
       <ellipse cx="600" cy="746" rx="25" ry="20" fill="#DDAEAE" stroke="none"/>
-        <g id="hand_right" data-svg-origin="600 745">
+        <g id="i1-hand_right" data-svg-origin="600 745">
       <path d="M581 744 Q592 726 611 735 Q629 745 623 767 L617 795 Q611 814 592 811 Q573 808 574 789Z" fill="#E9B9B5"/>
       <path d="M592 764 Q600 778 594 794" fill="none" stroke="#B97E7A" stroke-width="3"/>
         </g>
@@ -601,74 +454,74 @@ html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--n
     <path d="M300 365 Q400 390 500 365" fill="none" stroke="#F5D6D2" stroke-width="7"/>
     <path d="M252 638 Q400 661 548 638" fill="none" stroke="#B98587" stroke-width="4"/>
     <path d="M365 398 Q400 414 435 398" fill="none" stroke="#F0C8C4" stroke-width="4"/>
-  <g id="arm_left" data-svg-origin="300 370">
-    <g id="upperarm_left" data-svg-origin="300 370">
+  <g id="i1-arm_left" data-svg-origin="300 370">
+    <g id="i1-upperarm_left" data-svg-origin="300 370">
       <path d="M295 365 Q245 365 227 408 L198 548 Q193 576 218 584 Q245 591 254 565 L290 445 Q307 414 322 405Z" fill="#DDAEAE"/>
       <ellipse cx="294" cy="385" rx="31" ry="29" fill="#DDAEAE" stroke="none"/>
       <path d="M227 408 L198 548 Q193 576 218 584" fill="none"/>
-      <g id="forearm_left" data-svg-origin="226 560">
+      <g id="i1-forearm_left" data-svg-origin="226 560">
       <path d="M245 555 Q225 540 206 554 L174 733 Q169 758 194 765 Q219 771 227 746 L260 585Z" fill="#DDAEAE"/>
       <ellipse cx="200" cy="746" rx="25" ry="20" fill="#DDAEAE" stroke="none"/>
-        <g id="hand_left" data-svg-origin="200 745">
+        <g id="i1-hand_left" data-svg-origin="200 745">
       <path d="M219 744 Q208 726 189 735 Q171 745 177 767 L183 795 Q189 814 208 811 Q227 808 226 789Z" fill="#E9B9B5"/>
       <path d="M208 764 Q200 778 206 794" fill="none" stroke="#C98E89" stroke-width="3"/>
         </g>
       </g>
     </g>
   </g>
-  <g id="neck" data-svg-origin="400 320">
+  <g id="i1-neck" data-svg-origin="400 320">
     <path d="M355 267 L445 267 L450 356 Q400 382 350 356Z" fill="#E9B9B5"/>
-  <g id="head" data-svg-origin="400 310">
-    <g id="ears" data-svg-origin="400 200">
+  <g id="i1-head" data-svg-origin="400 310">
+    <g id="i1-ears" data-svg-origin="400 200">
       <path d="M276 174 Q242 160 245 205 Q248 238 282 238Z" fill="#E9B9B5"/>
       <path d="M524 174 Q558 160 555 205 Q552 238 518 238Z" fill="#E9B9B5"/>
       <path d="M260 198 Q271 187 278 211 M540 198 Q529 187 522 211" fill="none" stroke="#C98E89" stroke-width="4"/>
     </g>
-    <g id="hair_back" data-svg-origin="400 180">
+    <g id="i1-hair_back" data-svg-origin="400 180">
       <path d="M253 168 Q242 45 400 30 Q558 45 547 168 Q553 235 538 300 L262 300 Q247 235 253 168Z" fill="#211B20"/>
     </g>
-    <g id="hijab_under" data-svg-origin="400 330"><path d="M280 250 L520 250 Q535 300 540 340 Q522 398 463 428 Q396 449 330 414 Q302 393 290 343 Q282 300 280 250Z" fill="#D8B5C0" stroke="none"/></g>
-    <g id="face" data-svg-origin="400 190">
+    <g id="i1-hijab_under" data-svg-origin="400 330"><path d="M280 250 L520 250 Q535 300 540 340 Q522 398 463 428 Q396 449 330 414 Q302 393 290 343 Q282 300 280 250Z" fill="#D8B5C0" stroke="none"/></g>
+    <g id="i1-face" data-svg-origin="400 190">
       <path d="M279 135 Q300 75 400 75 Q500 75 521 135 L514 236 Q506 298 456 326 Q400 355 344 326 Q294 298 286 236Z" fill="#E9B9B5"/>
       <path d="M296 251 Q310 302 355 325 Q400 345 445 325 Q490 302 504 251" fill="none" stroke="#D99E99" stroke-width="3" opacity="0.65"/>
     </g>
-    <g id="eyebrows" data-svg-origin="400 145">
-      <g id="eyebrows_neutral" opacity="1" stroke="#49363A" stroke-width="9"><path d="M315 151 Q350 130 382 148"/><path d="M418 148 Q450 130 485 151"/></g>
-      <g id="eyebrows_up" opacity="0" stroke="#49363A" stroke-width="9"><path d="M315 140 Q350 111 382 140"/><path d="M418 140 Q450 111 485 140"/></g>
-      <g id="eyebrows_down" opacity="0" stroke="#49363A" stroke-width="9"><path d="M315 160 Q350 145 382 160"/><path d="M418 160 Q450 145 485 160"/></g>
+    <g id="i1-eyebrows" data-svg-origin="400 145">
+      <g id="i1-eyebrows_neutral" opacity="1" stroke="#49363A" stroke-width="9"><path d="M315 151 Q350 130 382 148"/><path d="M418 148 Q450 130 485 151"/></g>
+      <g id="i1-eyebrows_up" opacity="0" stroke="#49363A" stroke-width="9"><path d="M315 140 Q350 111 382 140"/><path d="M418 140 Q450 111 485 140"/></g>
+      <g id="i1-eyebrows_down" opacity="0" stroke="#49363A" stroke-width="9"><path d="M315 160 Q350 145 382 160"/><path d="M418 160 Q450 145 485 160"/></g>
     </g>
-    <g id="eyes" data-svg-origin="400 185">
-      <g id="eyes_open" opacity="1">
-        <g id="eye_left" data-svg-origin="350 184">
-          <path id="sclera_left" d="M306 185 Q349 151 391 185 Q350 220 306 185Z" fill="#FFF9F3" stroke="#49363A" stroke-width="5"/>
-          <g clip-path="url(#clip_eye_left)"><g id="pupil_left" data-svg-origin="350 184"><ellipse cx="350" cy="184" rx="17" ry="21" fill="#30252A" stroke="none"/><circle cx="356" cy="176" r="6" fill="#FFFFFF" stroke="none"/></g></g>
+    <g id="i1-eyes" data-svg-origin="400 185">
+      <g id="i1-eyes_open" opacity="1">
+        <g id="i1-eye_left" data-svg-origin="350 184">
+          <path id="i1-sclera_left" d="M306 185 Q349 151 391 185 Q350 220 306 185Z" fill="#FFF9F3" stroke="#49363A" stroke-width="5"/>
+          <g clip-path="url(#i1-clip_eye_left)"><g id="i1-pupil_left" data-svg-origin="350 184"><ellipse cx="350" cy="184" rx="17" ry="21" fill="#30252A" stroke="none"/><circle cx="356" cy="176" r="6" fill="#FFFFFF" stroke="none"/></g></g>
           <path d="M310 179 Q349 150 387 179" fill="none" stroke="#49363A" stroke-width="5"/>
         </g>
-        <g id="eye_right" data-svg-origin="451 184">
-          <path id="sclera_right" d="M409 185 Q451 151 494 185 Q451 220 409 185Z" fill="#FFF9F3" stroke="#49363A" stroke-width="5"/>
-          <g clip-path="url(#clip_eye_right)"><g id="pupil_right" data-svg-origin="451 184"><ellipse cx="451" cy="184" rx="17" ry="21" fill="#30252A" stroke="none"/><circle cx="457" cy="176" r="6" fill="#FFFFFF" stroke="none"/></g></g>
+        <g id="i1-eye_right" data-svg-origin="451 184">
+          <path id="i1-sclera_right" d="M409 185 Q451 151 494 185 Q451 220 409 185Z" fill="#FFF9F3" stroke="#49363A" stroke-width="5"/>
+          <g clip-path="url(#i1-clip_eye_right)"><g id="i1-pupil_right" data-svg-origin="451 184"><ellipse cx="451" cy="184" rx="17" ry="21" fill="#30252A" stroke="none"/><circle cx="457" cy="176" r="6" fill="#FFFFFF" stroke="none"/></g></g>
           <path d="M413 179 Q451 150 490 179" fill="none" stroke="#49363A" stroke-width="5"/>
         </g>
       </g>
-      <g id="eyes_half" opacity="0"><path d="M307 184 Q349 165 391 184 M409 184 Q451 165 494 184" fill="none" stroke="#49363A" stroke-width="9"/><path d="M307 185 Q349 201 391 185 M409 185 Q451 201 494 185" fill="none" stroke="#49363A" stroke-width="4"/></g>
-      <g id="eyes_closed" opacity="0"><path d="M310 184 Q350 207 389 184 M412 184 Q451 207 491 184" fill="none" stroke="#49363A" stroke-width="8"/></g>
+      <g id="i1-eyes_half" opacity="0"><path d="M307 184 Q349 165 391 184 M409 184 Q451 165 494 184" fill="none" stroke="#49363A" stroke-width="9"/><path d="M307 185 Q349 201 391 185 M409 185 Q451 201 494 185" fill="none" stroke="#49363A" stroke-width="4"/></g>
+      <g id="i1-eyes_closed" opacity="0"><path d="M310 184 Q350 207 389 184 M412 184 Q451 207 491 184" fill="none" stroke="#49363A" stroke-width="8"/></g>
     </g>
-    <g id="nose" data-svg-origin="400 210">
+    <g id="i1-nose" data-svg-origin="400 210">
       <path d="M397 193 Q389 222 382 239 Q399 250 418 239" fill="none" stroke="#C98E89" stroke-width="4"/>
       <path d="M390 243 Q400 248 410 243" fill="none" stroke="#B97E7A" stroke-width="3"/>
     </g>
-    <g id="mouth" data-svg-origin="400 275">
-      <g id="mouth_neutral" opacity="1"><path d="M355 278 Q400 289 445 278" fill="none" stroke="#A84F59" stroke-width="7"/></g>
-      <g id="mouth_open" opacity="0"><path d="M360 274 Q400 310 440 274 Q435 316 400 317 Q365 316 360 274Z" fill="#8D3945"/><path d="M374 284 Q400 294 426 284" fill="none" stroke="#F3B5B2" stroke-width="5"/></g>
-      <g id="mouth_smile" opacity="0"><path d="M351 273 Q400 322 449 273 Q441 319 400 321 Q359 319 351 273Z" fill="#B95D66"/><path d="M365 280 Q400 294 435 280" fill="none" stroke="#F7D4D0" stroke-width="5"/></g>
-      <g id="mouth_talking" opacity="0"><path d="M365 276 Q400 300 435 276 Q429 308 400 309 Q371 308 365 276Z" fill="#8D3945"/></g>
-      <g id="mouth_surprised" opacity="0"><ellipse cx="400" cy="291" rx="17" ry="25" fill="#8D3945"/><ellipse cx="400" cy="283" rx="9" ry="5" fill="#F4B9B4" stroke="none"/></g>
-      <g id="mouth_A" opacity="0"><ellipse cx="400" cy="292" rx="24" ry="20" fill="#8D3945"/></g>
-      <g id="mouth_E" opacity="0"><path d="M365 281 Q400 301 435 281 Q400 313 365 281Z" fill="#8D3945"/></g>
-      <g id="mouth_O" opacity="0"><ellipse cx="400" cy="291" rx="15" ry="23" fill="#8D3945"/></g>
-      <g id="mouth_M" opacity="0"><path d="M360 282 Q400 292 440 282" fill="none" stroke="#A84F59" stroke-width="9"/></g>
+    <g id="i1-mouth" data-svg-origin="400 275">
+      <g id="i1-mouth_neutral" opacity="1"><path d="M355 278 Q400 289 445 278" fill="none" stroke="#A84F59" stroke-width="7"/></g>
+      <g id="i1-mouth_open" opacity="0"><path d="M360 274 Q400 310 440 274 Q435 316 400 317 Q365 316 360 274Z" fill="#8D3945"/><path d="M374 284 Q400 294 426 284" fill="none" stroke="#F3B5B2" stroke-width="5"/></g>
+      <g id="i1-mouth_smile" opacity="0"><path d="M351 273 Q400 322 449 273 Q441 319 400 321 Q359 319 351 273Z" fill="#B95D66"/><path d="M365 280 Q400 294 435 280" fill="none" stroke="#F7D4D0" stroke-width="5"/></g>
+      <g id="i1-mouth_talking" opacity="0"><path d="M365 276 Q400 300 435 276 Q429 308 400 309 Q371 308 365 276Z" fill="#8D3945"/></g>
+      <g id="i1-mouth_surprised" opacity="0"><ellipse cx="400" cy="291" rx="17" ry="25" fill="#8D3945"/><ellipse cx="400" cy="283" rx="9" ry="5" fill="#F4B9B4" stroke="none"/></g>
+      <g id="i1-mouth_A" opacity="0"><ellipse cx="400" cy="292" rx="24" ry="20" fill="#8D3945"/></g>
+      <g id="i1-mouth_E" opacity="0"><path d="M365 281 Q400 301 435 281 Q400 313 365 281Z" fill="#8D3945"/></g>
+      <g id="i1-mouth_O" opacity="0"><ellipse cx="400" cy="291" rx="15" ry="23" fill="#8D3945"/></g>
+      <g id="i1-mouth_M" opacity="0"><path d="M360 282 Q400 292 440 282" fill="none" stroke="#A84F59" stroke-width="9"/></g>
     </g>
-    <g id="headwear" data-svg-origin="400 40">
+    <g id="i1-headwear" data-svg-origin="400 40">
       <path d="M239 173 Q225 45 400 25 Q575 45 561 173 Q545 139 523 124 Q493 76 400 77 Q307 76 277 124 Q255 139 239 173Z" fill="#D8B5C0"/>
       <path d="M239 173 Q255 125 278 111 Q302 83 337 77 Q298 117 290 183 Q275 267 295 333 Q304 365 339 391 Q278 382 251 338 Q225 288 239 173Z" fill="#D8B5C0"/>
       <path d="M561 173 Q545 125 522 111 Q498 83 463 77 Q502 117 510 183 Q525 267 505 333 Q496 365 461 391 Q522 382 549 338 Q575 288 561 173Z" fill="#D8B5C0"/>
@@ -682,58 +535,562 @@ html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--n
   </g>
   </g>
 </g>
-</svg></div>
-    <div class="clip decor" id="decor1" data-start="0" data-duration="97.23" data-track-index="3"></div>
-    <div class="clip decor" id="decor2" data-start="0" data-duration="97.23" data-track-index="3"></div>
-    <div class="clip title-card" id="hookTitle" data-start="0.11" data-duration="3.96" data-track-index="7">JANGAN CUMA AJARI<br><span>JADI LAKI-LAKI KUAT</span></div>
-    <div class="clip subtitle" data-start="0.110" data-duration="2.240" data-track-index="8">Biar anak cowokmu gak tumbuh</div><div class="clip subtitle" data-start="2.350" data-duration="1.720" data-track-index="8">jadi red flag saat dewasa,</div><div class="clip subtitle" data-start="4.320" data-duration="2.380" data-track-index="8">mulailah membentuknya sejak kecil.</div><div class="clip subtitle" data-start="6.780" data-duration="2.160" data-track-index="8">Banyak ayah khawatir anaknya gak</div><div class="clip subtitle" data-start="9.010" data-duration="0.760" data-track-index="8">jago bola.</div><div class="clip subtitle" data-start="10.020" data-duration="2.380" data-track-index="8">Padahal kelak orang gak menilai</div><div class="clip subtitle" data-start="12.400" data-duration="2.200" data-track-index="8">berapa gol yang dicetak,</div><div class="clip subtitle" data-start="14.600" data-duration="2.710" data-track-index="8">tetapi bagaimana dia memperlakukan orang</div><div class="clip subtitle" data-start="17.310" data-duration="0.290" data-track-index="8">lain.</div><div class="clip subtitle" data-start="17.830" data-duration="2.050" data-track-index="8">Kita ingin anak tumbuh kuat.</div><div class="clip subtitle" data-start="20.120" data-duration="1.940" data-track-index="8">Ada 3 langkah sederhana untuk</div><div class="clip subtitle" data-start="22.060" data-duration="3.090" data-track-index="8">membentuknya jadi laki-laki yang menghargai</div><div class="clip subtitle" data-start="25.180" data-duration="0.620" data-track-index="8">sesama.</div><div class="clip subtitle" data-start="25.890" data-duration="0.690" data-track-index="8">Pertama,</div><div class="clip subtitle" data-start="26.610" data-duration="2.790" data-track-index="8">lipatkan dia dalam pekerjaan rumah.</div><div class="clip subtitle" data-start="29.480" data-duration="2.420" data-track-index="8">Ajak menyapu atau mencuci piring,</div><div class="clip subtitle" data-start="31.900" data-duration="2.030" data-track-index="8">jelaskan bahwa itu bukan tugas</div><div class="clip subtitle" data-start="33.930" data-duration="0.870" data-track-index="8">perempuan,</div><div class="clip subtitle" data-start="35.010" data-duration="2.420" data-track-index="8">melayinkan tanggung jawab semua penghuni</div><div class="clip subtitle" data-start="37.430" data-duration="0.670" data-track-index="8">rumah.</div><div class="clip subtitle" data-start="38.180" data-duration="0.510" data-track-index="8">Kedua,</div><div class="clip subtitle" data-start="38.690" data-duration="2.510" data-track-index="8">adarkan keberanian meminta maaf.</div><div class="clip subtitle" data-start="41.380" data-duration="1.130" data-track-index="8">Saat ayah salah,</div><div class="clip subtitle" data-start="42.510" data-duration="2.270" data-track-index="8">minta maaflah kepada anak atau</div><div class="clip subtitle" data-start="44.780" data-duration="0.820" data-track-index="8">istri.</div><div class="clip subtitle" data-start="45.770" data-duration="2.250" data-track-index="8">Anak belajar bahwa laki-laki kuat</div><div class="clip subtitle" data-start="48.020" data-duration="2.900" data-track-index="8">bukan yang gengsi mengakui kesalahan,</div><div class="clip subtitle" data-start="50.920" data-duration="2.260" data-track-index="8">tetapi yang berani bertanggung jawab.</div><div class="clip subtitle" data-start="53.280" data-duration="0.550" data-track-index="8">Ketiga,</div><div class="clip subtitle" data-start="53.970" data-duration="2.530" data-track-index="8">ajarkan dia menghormati kata tidak.</div><div class="clip subtitle" data-start="56.630" data-duration="1.650" data-track-index="8">Saat temannya tidak mau bermain</div><div class="clip subtitle" data-start="58.280" data-duration="1.520" data-track-index="8">atau melakukan sesuatu,</div><div class="clip subtitle" data-start="59.800" data-duration="1.800" data-track-index="8">ajari dia berhenti.</div><div class="clip subtitle" data-start="61.600" data-duration="2.330" data-track-index="8">Dia belajar menghormati batasan orang</div><div class="clip subtitle" data-start="63.930" data-duration="0.570" data-track-index="8">lain.</div><div class="clip subtitle" data-start="64.710" data-duration="0.280" data-track-index="8">Ingat,</div><div class="clip subtitle" data-start="64.990" data-duration="1.960" data-track-index="8">cowok green flag tidak terbentuk</div><div class="clip subtitle" data-start="66.950" data-duration="0.950" data-track-index="8">begitu saja.</div><div class="clip subtitle" data-start="68.050" data-duration="1.810" data-track-index="8">Anak belajar dari yang dilihat</div><div class="clip subtitle" data-start="69.860" data-duration="1.030" data-track-index="8">setiap hari.</div><div class="clip subtitle" data-start="71.120" data-duration="2.270" data-track-index="8">Dia bisa meniru caramu memperlakukan</div><div class="clip subtitle" data-start="73.390" data-duration="2.310" data-track-index="8">ibunya dan orang di sekitarmu.</div><div class="clip subtitle" data-start="75.770" data-duration="2.520" data-track-index="8">Jangan cuma menyuruhnya menjadi laki-laki</div><div class="clip subtitle" data-start="78.290" data-duration="0.400" data-track-index="8">baik.</div><div class="clip subtitle" data-start="79.020" data-duration="1.880" data-track-index="8">Tunjukkan lewat sikapmu.</div><div class="clip subtitle" data-start="81.110" data-duration="1.480" data-track-index="8">Teladan ayah hari ini bisa</div><div class="clip subtitle" data-start="82.590" data-duration="2.220" data-track-index="8">menjadi cara anak memperlakukan orang</div><div class="clip subtitle" data-start="85.280" data-duration="1.270" data-track-index="8">lain saat dewasa.</div><div class="clip subtitle" data-start="86.680" data-duration="2.020" data-track-index="8">Coba ceritakan di komentar.</div><div class="clip subtitle" data-start="88.850" data-duration="1.750" data-track-index="8">Kebiasaan baik apa yang sudah</div><div class="clip subtitle" data-start="90.620" data-duration="1.670" data-track-index="8">ayah contohkan di rumah?</div><div class="clip subtitle" data-start="92.520" data-duration="2.200" data-track-index="8">Para istri ikut apresiasi suami</div><div class="clip subtitle" data-start="94.720" data-duration="2.510" data-track-index="8">yang terus memberi teladan baik.</div>
-  </div>
-  <audio id="voiceover" class="clip" src="assets/omnivoice-7d48d3e4.wav" data-start="0" data-duration="97.23" data-track-index="0"></audio>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script>
-(function(){
-  const root=document.getElementById('main');
-  const tl=gsap.timeline({paused:true});
-  const scenes=gsap.utils.toArray('.scene');
-  scenes.forEach((el,i)=>{
-    const start=Number(el.dataset.start), end=start+Number(el.dataset.duration);
-    tl.fromTo(el,{autoAlpha:0,scale:1.035,y:18},{autoAlpha:1,scale:1,y:0,duration:0.38,ease:'power2.out',immediateRender:false},start);
-    if(i<scenes.length-1) tl.to(el,{autoAlpha:0,duration:0.22,ease:'power1.in'},Math.max(start,end-0.22));
-  });
-  tl.fromTo('#father',{autoAlpha:0,y:70,scale:.94},{autoAlpha:1,y:0,scale:1,duration:.65,ease:'power3.out',immediateRender:false},0.2);
-  tl.fromTo('#boy',{autoAlpha:0,y:70,scale:.94},{autoAlpha:1,y:0,scale:1,duration:.65,ease:'power3.out',immediateRender:false},0.45);
-  tl.fromTo('#mother',{autoAlpha:0,y:70,scale:.94},{autoAlpha:1,y:0,scale:1,duration:.65,ease:'power3.out',immediateRender:false},33.77);
-  tl.fromTo('#decor1',{scale:.2,autoAlpha:0},{scale:1,autoAlpha:1,duration:.55,ease:'back.out(1.7)',immediateRender:false},1.2);
-  tl.fromTo('#decor2',{scale:.2,autoAlpha:0},{scale:1,autoAlpha:1,duration:.55,ease:'back.out(1.7)',immediateRender:false},17.83);
-  tl.fromTo('#hookTitle',{autoAlpha:0,y:35,scale:.96},{autoAlpha:1,y:0,scale:1,duration:.5,ease:'power3.out',immediateRender:false},.35);
-  tl.to('#hookTitle',{autoAlpha:0,duration:.25},3.75);
-  gsap.utils.toArray('.subtitle').forEach(el=>{
-    const st=Number(el.dataset.start);
-    tl.fromTo(el,{autoAlpha:0,y:22},{autoAlpha:1,y:0,duration:.12,ease:'power2.out',immediateRender:false},st);
-    tl.to(el,{autoAlpha:0,y:-8,duration:.12,ease:'power1.in'},Math.max(st,st+Number(el.dataset.duration)-.12));
-  });
-  // Father models an apology with a restrained mouth-open/rest cycle; no phoneme-level lip-sync is claimed.
-  [41.38,42.05,42.72,43.39,44.06].forEach((t,i)=>{
-    tl.fromTo('#father svg #mouth_talking',{autoAlpha:0},{autoAlpha:1,duration:.08,immediateRender:false},t);
-    tl.to('#father svg #mouth_talking',{autoAlpha:0,duration:.08},t+.28);
-  });
-  // Small, purposeful character gestures and camera emphasis.
-  [[8.36,0,-12],[12.98,0,12],[25.89,-14,0],[38.18,12,0],[53.28,0,-10],[60.83,-10,0],[71.12,10,0],[92.52,0,8]].forEach(([t,x,r])=>{
-    tl.fromTo('#boy',{x:0,rotation:0},{x:x,rotation:r,duration:.38,ease:'power2.out',immediateRender:false},t);
-  });
-  [[38.18,0,-8],[41.38,-18,0],[71.12,0,8],[79.02,0,-6]].forEach(([t,x,r])=>{
-    tl.fromTo('#father',{x:0,rotation:0},{x:x,rotation:r,duration:.42,ease:'power2.out',immediateRender:false},t);
-  });
-  [[33.77,0,5],[71.12,-8,0],[92.52,0,-4]].forEach(([t,x,r])=>{
-    tl.fromTo('#mother',{x:0,rotation:0},{x:x,rotation:r,duration:.42,ease:'power2.out',immediateRender:false},t);
-  });
-  [[0.11,1.03],[17.83,1.05],[41.38,1.04],[64.71,1.06],[82.57,1.05],[92.52,1.02]].forEach(([t,s])=>{
-    tl.fromTo('#camera',{scale:1},{scale:s,duration:1.0,ease:'power1.inOut',immediateRender:false},t);
-  });
-  window.__timelines=window.__timelines||{};
-  window.__timelines["main"]=tl;
-})();
-</script>
-</body>
+</svg>
+        </div>
+      </div>
+      <div id="istri2" class="clip char int" data-start="92.52" data-duration="4.71" data-track-index="2" style="z-index:5">
+        <div class="char-inner" id="istri2-inner">
+<svg viewBox="-100 0 1000 1100" xmlns="http://www.w3.org/2000/svg" aria-label="i2">
+
+<defs><clipPath id="i2-clip_eye_left"><path d="M306 185 Q349 151 391 185 Q350 220 306 185Z"/></clipPath><clipPath id="i2-clip_eye_right"><path d="M409 185 Q451 151 494 185 Q451 220 409 185Z"/></clipPath></defs>
+<g id="i2-character" data-svg-origin="400 1062" fill="none" stroke="#3A3035" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <g id="i2-shadow" data-svg-origin="400 1062" stroke="none"><ellipse cx="400" cy="1063" rx="190" ry="20" fill="#332B30" opacity="0.20"/></g>
+  <g id="i2-legs" data-svg-origin="400 620" stroke-width="6">
+    <g id="i2-leg_left" data-svg-origin="340 620">
+      <path d="M318 605 Q365 594 394 617 L390 827 L315 827 L302 654Z" fill="#39323A"/>
+      <g id="i2-shin_left" data-svg-origin="340 840">
+        <path d="M315 805 L390 805 L385 1012 Q351 1030 315 1012Z" fill="#39323A"/>
+        <g id="i2-foot_left" data-svg-origin="340 1030">
+          <path d="M322 1002 Q351 1012 382 1003 L390 1038 Q390 1056 370 1060 L293 1062 Q281 1057 288 1044 L309 1016Z" fill="#262329"/>
+          <path d="M294 1048 Q336 1054 385 1046" fill="none" stroke="#151419" stroke-width="4"/>
+        </g>
+      </g>
+    </g>
+    <g id="i2-leg_right" data-svg-origin="460 620">
+      <path d="M406 617 Q443 594 489 605 L505 654 L492 827 L417 827Z" fill="#39323A"/>
+      <g id="i2-shin_right" data-svg-origin="460 840">
+        <path d="M417 805 L492 805 L492 1012 Q455 1030 420 1012Z" fill="#39323A"/>
+        <g id="i2-foot_right" data-svg-origin="460 1030">
+          <path d="M421 1003 Q452 1012 483 1002 L505 1017 L525 1044 Q531 1057 517 1060 L440 1062 Q419 1058 416 1038Z" fill="#262329"/>
+          <path d="M419 1046 Q465 1054 521 1048" fill="none" stroke="#151419" stroke-width="4"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="i2-torso" data-svg-origin="400 620">
+  <g id="i2-arm_right" data-svg-origin="500 370">
+    <g id="i2-upperarm_right" data-svg-origin="500 370">
+      <path d="M505 365 Q555 365 573 408 L602 548 Q607 576 582 584 Q555 591 546 565 L510 445 Q493 414 478 405Z" fill="#DDAEAE"/>
+      <path d="M505 365 Q555 365 573 408 L602 548 Q607 576 582 584" fill="none"/>
+      <ellipse cx="506" cy="385" rx="31" ry="29" fill="#DDAEAE" stroke="none"/>
+      <g id="i2-forearm_right" data-svg-origin="574 560">
+      <path d="M555 555 Q575 540 594 554 L626 733 Q631 758 606 765 Q581 771 573 746 L540 585Z" fill="#DDAEAE"/>
+      <ellipse cx="600" cy="746" rx="25" ry="20" fill="#DDAEAE" stroke="none"/>
+        <g id="i2-hand_right" data-svg-origin="600 745">
+      <path d="M581 744 Q592 726 611 735 Q629 745 623 767 L617 795 Q611 814 592 811 Q573 808 574 789Z" fill="#E9B9B5"/>
+      <path d="M592 764 Q600 778 594 794" fill="none" stroke="#B97E7A" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+    <path d="M300 348 Q340 326 400 326 Q460 326 500 348 Q550 372 566 442 L548 638 Q475 666 400 666 Q325 666 252 638 L234 442 Q250 372 300 348Z" fill="#DDAEAE"/>
+    <path d="M300 365 Q400 390 500 365" fill="none" stroke="#F5D6D2" stroke-width="7"/>
+    <path d="M252 638 Q400 661 548 638" fill="none" stroke="#B98587" stroke-width="4"/>
+    <path d="M365 398 Q400 414 435 398" fill="none" stroke="#F0C8C4" stroke-width="4"/>
+  <g id="i2-arm_left" data-svg-origin="300 370">
+    <g id="i2-upperarm_left" data-svg-origin="300 370">
+      <path d="M295 365 Q245 365 227 408 L198 548 Q193 576 218 584 Q245 591 254 565 L290 445 Q307 414 322 405Z" fill="#DDAEAE"/>
+      <ellipse cx="294" cy="385" rx="31" ry="29" fill="#DDAEAE" stroke="none"/>
+      <path d="M227 408 L198 548 Q193 576 218 584" fill="none"/>
+      <g id="i2-forearm_left" data-svg-origin="226 560">
+      <path d="M245 555 Q225 540 206 554 L174 733 Q169 758 194 765 Q219 771 227 746 L260 585Z" fill="#DDAEAE"/>
+      <ellipse cx="200" cy="746" rx="25" ry="20" fill="#DDAEAE" stroke="none"/>
+        <g id="i2-hand_left" data-svg-origin="200 745">
+      <path d="M219 744 Q208 726 189 735 Q171 745 177 767 L183 795 Q189 814 208 811 Q227 808 226 789Z" fill="#E9B9B5"/>
+      <path d="M208 764 Q200 778 206 794" fill="none" stroke="#C98E89" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="i2-neck" data-svg-origin="400 320">
+    <path d="M355 267 L445 267 L450 356 Q400 382 350 356Z" fill="#E9B9B5"/>
+  <g id="i2-head" data-svg-origin="400 310">
+    <g id="i2-ears" data-svg-origin="400 200">
+      <path d="M276 174 Q242 160 245 205 Q248 238 282 238Z" fill="#E9B9B5"/>
+      <path d="M524 174 Q558 160 555 205 Q552 238 518 238Z" fill="#E9B9B5"/>
+      <path d="M260 198 Q271 187 278 211 M540 198 Q529 187 522 211" fill="none" stroke="#C98E89" stroke-width="4"/>
+    </g>
+    <g id="i2-hair_back" data-svg-origin="400 180">
+      <path d="M253 168 Q242 45 400 30 Q558 45 547 168 Q553 235 538 300 L262 300 Q247 235 253 168Z" fill="#211B20"/>
+    </g>
+    <g id="i2-hijab_under" data-svg-origin="400 330"><path d="M280 250 L520 250 Q535 300 540 340 Q522 398 463 428 Q396 449 330 414 Q302 393 290 343 Q282 300 280 250Z" fill="#D8B5C0" stroke="none"/></g>
+    <g id="i2-face" data-svg-origin="400 190">
+      <path d="M279 135 Q300 75 400 75 Q500 75 521 135 L514 236 Q506 298 456 326 Q400 355 344 326 Q294 298 286 236Z" fill="#E9B9B5"/>
+      <path d="M296 251 Q310 302 355 325 Q400 345 445 325 Q490 302 504 251" fill="none" stroke="#D99E99" stroke-width="3" opacity="0.65"/>
+    </g>
+    <g id="i2-eyebrows" data-svg-origin="400 145">
+      <g id="i2-eyebrows_neutral" opacity="1" stroke="#49363A" stroke-width="9"><path d="M315 151 Q350 130 382 148"/><path d="M418 148 Q450 130 485 151"/></g>
+      <g id="i2-eyebrows_up" opacity="0" stroke="#49363A" stroke-width="9"><path d="M315 140 Q350 111 382 140"/><path d="M418 140 Q450 111 485 140"/></g>
+      <g id="i2-eyebrows_down" opacity="0" stroke="#49363A" stroke-width="9"><path d="M315 160 Q350 145 382 160"/><path d="M418 160 Q450 145 485 160"/></g>
+    </g>
+    <g id="i2-eyes" data-svg-origin="400 185">
+      <g id="i2-eyes_open" opacity="1">
+        <g id="i2-eye_left" data-svg-origin="350 184">
+          <path id="i2-sclera_left" d="M306 185 Q349 151 391 185 Q350 220 306 185Z" fill="#FFF9F3" stroke="#49363A" stroke-width="5"/>
+          <g clip-path="url(#i2-clip_eye_left)"><g id="i2-pupil_left" data-svg-origin="350 184"><ellipse cx="350" cy="184" rx="17" ry="21" fill="#30252A" stroke="none"/><circle cx="356" cy="176" r="6" fill="#FFFFFF" stroke="none"/></g></g>
+          <path d="M310 179 Q349 150 387 179" fill="none" stroke="#49363A" stroke-width="5"/>
+        </g>
+        <g id="i2-eye_right" data-svg-origin="451 184">
+          <path id="i2-sclera_right" d="M409 185 Q451 151 494 185 Q451 220 409 185Z" fill="#FFF9F3" stroke="#49363A" stroke-width="5"/>
+          <g clip-path="url(#i2-clip_eye_right)"><g id="i2-pupil_right" data-svg-origin="451 184"><ellipse cx="451" cy="184" rx="17" ry="21" fill="#30252A" stroke="none"/><circle cx="457" cy="176" r="6" fill="#FFFFFF" stroke="none"/></g></g>
+          <path d="M413 179 Q451 150 490 179" fill="none" stroke="#49363A" stroke-width="5"/>
+        </g>
+      </g>
+      <g id="i2-eyes_half" opacity="0"><path d="M307 184 Q349 165 391 184 M409 184 Q451 165 494 184" fill="none" stroke="#49363A" stroke-width="9"/><path d="M307 185 Q349 201 391 185 M409 185 Q451 201 494 185" fill="none" stroke="#49363A" stroke-width="4"/></g>
+      <g id="i2-eyes_closed" opacity="0"><path d="M310 184 Q350 207 389 184 M412 184 Q451 207 491 184" fill="none" stroke="#49363A" stroke-width="8"/></g>
+    </g>
+    <g id="i2-nose" data-svg-origin="400 210">
+      <path d="M397 193 Q389 222 382 239 Q399 250 418 239" fill="none" stroke="#C98E89" stroke-width="4"/>
+      <path d="M390 243 Q400 248 410 243" fill="none" stroke="#B97E7A" stroke-width="3"/>
+    </g>
+    <g id="i2-mouth" data-svg-origin="400 275">
+      <g id="i2-mouth_neutral" opacity="1"><path d="M355 278 Q400 289 445 278" fill="none" stroke="#A84F59" stroke-width="7"/></g>
+      <g id="i2-mouth_open" opacity="0"><path d="M360 274 Q400 310 440 274 Q435 316 400 317 Q365 316 360 274Z" fill="#8D3945"/><path d="M374 284 Q400 294 426 284" fill="none" stroke="#F3B5B2" stroke-width="5"/></g>
+      <g id="i2-mouth_smile" opacity="0"><path d="M351 273 Q400 322 449 273 Q441 319 400 321 Q359 319 351 273Z" fill="#B95D66"/><path d="M365 280 Q400 294 435 280" fill="none" stroke="#F7D4D0" stroke-width="5"/></g>
+      <g id="i2-mouth_talking" opacity="0"><path d="M365 276 Q400 300 435 276 Q429 308 400 309 Q371 308 365 276Z" fill="#8D3945"/></g>
+      <g id="i2-mouth_surprised" opacity="0"><ellipse cx="400" cy="291" rx="17" ry="25" fill="#8D3945"/><ellipse cx="400" cy="283" rx="9" ry="5" fill="#F4B9B4" stroke="none"/></g>
+      <g id="i2-mouth_A" opacity="0"><ellipse cx="400" cy="292" rx="24" ry="20" fill="#8D3945"/></g>
+      <g id="i2-mouth_E" opacity="0"><path d="M365 281 Q400 301 435 281 Q400 313 365 281Z" fill="#8D3945"/></g>
+      <g id="i2-mouth_O" opacity="0"><ellipse cx="400" cy="291" rx="15" ry="23" fill="#8D3945"/></g>
+      <g id="i2-mouth_M" opacity="0"><path d="M360 282 Q400 292 440 282" fill="none" stroke="#A84F59" stroke-width="9"/></g>
+    </g>
+    <g id="i2-headwear" data-svg-origin="400 40">
+      <path d="M239 173 Q225 45 400 25 Q575 45 561 173 Q545 139 523 124 Q493 76 400 77 Q307 76 277 124 Q255 139 239 173Z" fill="#D8B5C0"/>
+      <path d="M239 173 Q255 125 278 111 Q302 83 337 77 Q298 117 290 183 Q275 267 295 333 Q304 365 339 391 Q278 382 251 338 Q225 288 239 173Z" fill="#D8B5C0"/>
+      <path d="M561 173 Q545 125 522 111 Q498 83 463 77 Q502 117 510 183 Q525 267 505 333 Q496 365 461 391 Q522 382 549 338 Q575 288 561 173Z" fill="#D8B5C0"/>
+      <path d="M278 112 Q301 72 354 67 Q400 62 446 67 Q499 72 522 112" fill="none" stroke="#EBCFD5" stroke-width="7"/>
+      <path d="M530 141 Q552 219 537 297 Q528 348 485 382" fill="none" stroke="#C69EAA" stroke-width="5"/>
+      <path d="M278 149 Q262 237 281 311" fill="none" stroke="#EBCFD5" stroke-width="5"/>
+      <path d="M290 343 Q350 411 420 408 Q493 402 540 340 Q522 398 463 428 Q396 449 330 414 Q302 393 290 343Z" fill="#D8B5C0"/>
+      <path d="M320 370 Q400 425 490 370" fill="none" stroke="#C69EAA" stroke-width="4"/>
+    </g>
+  </g>
+  </g>
+  </g>
+</g>
+</svg>
+        </div>
+      </div>
+
+      <!-- Ayah (PLACEHOLDER siluet, belum ada karakter ayah), track 3 -->
+      <div id="ayah1" class="clip char sil" data-start="6.78" data-duration="2.99" data-track-index="3" style="z-index:5">
+        <div class="char-inner"><svg viewBox="0 0 700 770" aria-hidden="true"><g fill="#0E1729" opacity="0.92"><circle cx="350" cy="150" r="82"/><rect x="300" y="220" width="100" height="90" rx="30"/><rect x="215" y="280" width="270" height="360" rx="90"/><rect x="200" y="300" width="70" height="260" rx="35"/><rect x="430" y="300" width="70" height="260" rx="35"/><rect x="265" y="600" width="78" height="170" rx="30"/><rect x="357" y="600" width="78" height="170" rx="30"/></g></svg></div>
+      </div>
+      <div id="ayah2" class="clip char sil" data-start="41.20" data-duration="4.57" data-track-index="3" style="z-index:5">
+        <div class="char-inner"><svg viewBox="0 0 700 770" aria-hidden="true"><g fill="#0E1729" opacity="0.92"><circle cx="350" cy="150" r="82"/><rect x="300" y="220" width="100" height="90" rx="30"/><rect x="215" y="280" width="270" height="360" rx="90"/><rect x="200" y="300" width="70" height="260" rx="35"/><rect x="430" y="300" width="70" height="260" rx="35"/><rect x="265" y="600" width="78" height="170" rx="30"/><rect x="357" y="600" width="78" height="170" rx="30"/></g></svg></div>
+      </div>
+      <div id="ayah3" class="clip char sil" data-start="71.12" data-duration="10.00" data-track-index="3" style="z-index:5">
+        <div class="char-inner"><svg viewBox="0 0 700 770" aria-hidden="true"><g fill="#0E1729" opacity="0.92"><circle cx="350" cy="150" r="82"/><rect x="300" y="220" width="100" height="90" rx="30"/><rect x="215" y="280" width="270" height="360" rx="90"/><rect x="200" y="300" width="70" height="260" rx="35"/><rect x="430" y="300" width="70" height="260" rx="35"/><rect x="265" y="600" width="78" height="170" rx="30"/><rect x="357" y="600" width="78" height="170" rx="30"/></g></svg></div>
+      </div>
+      <div id="ayah4" class="clip char sil" data-start="92.52" data-duration="4.71" data-track-index="3" style="z-index:5">
+        <div class="char-inner"><svg viewBox="0 0 700 770" aria-hidden="true"><g fill="#0E1729" opacity="0.92"><circle cx="350" cy="150" r="82"/><rect x="300" y="220" width="100" height="90" rx="30"/><rect x="215" y="280" width="270" height="360" rx="90"/><rect x="200" y="300" width="70" height="260" rx="35"/><rect x="430" y="300" width="70" height="260" rx="35"/><rect x="265" y="600" width="78" height="170" rx="30"/><rect x="357" y="600" width="78" height="170" rx="30"/></g></svg></div>
+      </div>
+
+      <!-- Teman (PLACEHOLDER siluet), track 4 -->
+      <div id="teman1" class="clip char sil" data-start="13.63" data-duration="3.97" data-track-index="4" style="z-index:5">
+        <div class="char-inner"><svg viewBox="0 0 700 770" aria-hidden="true"><g fill="#0E1729" opacity="0.92"><circle cx="350" cy="150" r="82"/><rect x="300" y="220" width="100" height="90" rx="30"/><rect x="215" y="280" width="270" height="360" rx="90"/><rect x="200" y="300" width="70" height="260" rx="35"/><rect x="430" y="300" width="70" height="260" rx="35"/><rect x="265" y="600" width="78" height="170" rx="30"/><rect x="357" y="600" width="78" height="170" rx="30"/></g></svg></div>
+      </div>
+      <div id="teman2" class="clip char sil" data-start="53.28" data-duration="11.43" data-track-index="4" style="z-index:5">
+        <div class="char-inner"><svg viewBox="0 0 700 770" aria-hidden="true"><g fill="#0E1729" opacity="0.92"><circle cx="350" cy="150" r="82"/><rect x="300" y="220" width="100" height="90" rx="30"/><rect x="215" y="280" width="270" height="360" rx="90"/><rect x="200" y="300" width="70" height="260" rx="35"/><rect x="430" y="300" width="70" height="260" rx="35"/><rect x="265" y="600" width="78" height="170" rx="30"/><rect x="357" y="600" width="78" height="170" rx="30"/></g></svg></div>
+      </div>
+
+      <!-- Dewasa (PLACEHOLDER siluet untuk payoff), track 5 -->
+      <div id="adult" class="clip char sil" data-start="81.11" data-duration="5.44" data-track-index="5" style="z-index:5">
+        <div class="char-inner"><svg viewBox="0 0 700 770" aria-hidden="true"><g fill="#0E1729" opacity="0.92"><circle cx="350" cy="150" r="82"/><rect x="300" y="220" width="100" height="90" rx="30"/><rect x="215" y="280" width="270" height="360" rx="90"/><rect x="200" y="300" width="70" height="260" rx="35"/><rect x="430" y="300" width="70" height="260" rx="35"/><rect x="265" y="600" width="78" height="170" rx="30"/><rect x="357" y="600" width="78" height="170" rx="30"/></g></svg></div>
+      </div>
+
+      <!-- ============ OVERLAYS ============ -->
+
+      <!-- Bendera merah (hook), track 6 -->
+      <div id="flagRed" class="clip flag" data-start="0" data-duration="21.66" data-track-index="6" style="left:60px;top:900px;z-index:8;">
+        <div class="fi" style="position:relative;width:300px;height:460px;"><svg viewBox="0 0 300 460" width="300" height="460" style="overflow:visible;display:block;"><rect x="20" y="0" width="12" height="460" rx="6" fill="#FFF4E0"/><path d="M32 12 Q170 -10 290 64 Q190 124 290 184 Q170 204 32 174 Z" fill="#D1495B"/></svg></div>
+      </div>
+
+      <!-- Bendera hijau pertama, track 7 -->
+      <div id="flagG1" class="clip flag" data-start="17.60" data-duration="50.45" data-track-index="7" style="left:700px;top:900px;z-index:8;">
+        <div class="fi" style="position:relative;width:300px;height:460px;"><svg viewBox="0 0 300 460" width="300" height="460" style="overflow:visible;display:block;"><rect x="20" y="0" width="12" height="460" rx="6" fill="#FFF4E0"/><path d="M32 12 Q170 -10 290 64 Q190 124 290 184 Q170 204 32 174 Z" fill="#3FA46A"/></svg></div>
+      </div>
+
+      <!-- Bendera hijau kedua (payoff), track 8 -->
+      <div id="flagG2" class="clip flag" data-start="81.11" data-duration="16.12" data-track-index="8" style="left:700px;top:900px;z-index:8;">
+        <div class="fi" style="position:relative;width:300px;height:460px;"><svg viewBox="0 0 300 460" width="300" height="460" style="overflow:visible;display:block;"><rect x="20" y="0" width="12" height="460" rx="6" fill="#FFF4E0"/><path d="M32 12 Q170 -10 290 64 Q190 124 290 184 Q170 204 32 174 Z" fill="#3FA46A"/></svg></div>
+      </div>
+
+      <!-- Penanda langkah, tracks 9–11 -->
+      <div id="mk1" class="clip ov" data-start="21.66" data-duration="16.52" data-track-index="9" style="z-index:9;"><div class="marker">1</div></div>
+      <div id="mk2" class="clip ov" data-start="38.18" data-duration="15.10" data-track-index="10" style="z-index:9;"><div class="marker">2</div></div>
+      <div id="mk3" class="clip ov" data-start="53.28" data-duration="11.43" data-track-index="11" style="z-index:9;"><div class="marker">3</div></div>
+
+      <!-- Pintu (foreground), track 12 -->
+      <div id="door" class="clip block" data-start="68.05" data-duration="3.07" data-track-index="12" style="left:0;top:0;width:1080px;height:1920px;z-index:7;pointer-events:none;">
+        <div class="block" style="left:0;top:0;width:200px;height:1920px;background:#0F1828;"></div>
+        <div class="block" style="left:860px;top:0;width:220px;height:1920px;background:#0F1828;"></div>
+      </div>
+
+      <!-- Papan perintah, track 13 -->
+      <div id="sign" class="clip ov" data-start="75.77" data-duration="5.34" data-track-index="13" style="z-index:9;"><div class="sg block" style="left:300px;top:250px;width:480px;height:300px;">
+        <div class="block" style="left:0;top:0;width:480px;height:300px;background:#FFF4E0;border-radius:24px;"></div>
+        <svg class="block" style="left:120px;top:40px;width:240px;height:220px;" viewBox="0 0 240 220"><path d="M30 30 L210 190 M210 30 L30 190" stroke="#D1495B" stroke-width="30" stroke-linecap="round"/></svg>
+      </div></div>
+
+      <!-- Ikon komentar (CTA), track 14 -->
+      <div id="bubble" class="clip ov" data-start="86.55" data-duration="5.97" data-track-index="14" style="z-index:9;"><div class="bb block" style="left:330px;top:230px;width:420px;height:300px;">
+        <svg style="width:420px;height:300px;overflow:visible;" viewBox="0 0 420 300"><path d="M40 20 H380 Q400 20 400 40 V200 Q400 220 380 220 H180 L110 280 V220 H40 Q20 220 20 200 V40 Q20 20 40 20 Z" fill="#F4A259"/><circle cx="110" cy="110" r="22" fill="#1B2A41"/><circle cx="210" cy="110" r="22" fill="#1B2A41"/><circle cx="310" cy="110" r="22" fill="#1B2A41"/></svg>
+      </div></div>
+
+      <!-- ============ CAPTIONS (track 15) ============ -->
+      <div id="cap000" class="clip cap" data-start="0.110" data-duration="2.230" data-track-index="15" style="z-index:12;"><div class="cap-inner">Biar anak cowokmu gak tumbuh</div></div>
+      <div id="cap001" class="clip cap" data-start="2.350" data-duration="1.800" data-track-index="15" style="z-index:12;"><div class="cap-inner">jadi red <span class="hl">flag</span> saat dewasa,</div></div>
+      <div id="cap002" class="clip cap" data-start="4.320" data-duration="2.450" data-track-index="15" style="z-index:12;"><div class="cap-inner">mulailah membentuknya sejak kecil.</div></div>
+      <div id="cap003" class="clip cap" data-start="6.780" data-duration="2.220" data-track-index="15" style="z-index:12;"><div class="cap-inner">Banyak ayah khawatir anaknya gak</div></div>
+      <div id="cap004" class="clip cap" data-start="9.010" data-duration="0.840" data-track-index="15" style="z-index:12;"><div class="cap-inner">jago bola.</div></div>
+      <div id="cap005" class="clip cap" data-start="10.020" data-duration="2.370" data-track-index="15" style="z-index:12;"><div class="cap-inner">Padahal kelak orang gak menilai</div></div>
+      <div id="cap006" class="clip cap" data-start="12.400" data-duration="2.190" data-track-index="15" style="z-index:12;"><div class="cap-inner">berapa gol yang dicetak,</div></div>
+      <div id="cap007" class="clip cap" data-start="14.600" data-duration="2.700" data-track-index="15" style="z-index:12;"><div class="cap-inner">tetapi bagaimana dia memperlakukan orang</div></div>
+      <div id="cap008" class="clip cap" data-start="17.310" data-duration="0.370" data-track-index="15" style="z-index:12;"><div class="cap-inner">lain.</div></div>
+      <div id="cap009" class="clip cap" data-start="17.830" data-duration="2.130" data-track-index="15" style="z-index:12;"><div class="cap-inner">Kita ingin anak tumbuh kuat.</div></div>
+      <div id="cap010" class="clip cap" data-start="20.120" data-duration="1.930" data-track-index="15" style="z-index:12;"><div class="cap-inner">Ada 3 langkah sederhana untuk</div></div>
+      <div id="cap011" class="clip cap" data-start="22.060" data-duration="1.840" data-track-index="15" style="z-index:12;"><div class="cap-inner">membentuknya jadi laki-laki</div></div>
+      <div id="cap012" class="clip cap" data-start="24.270" data-duration="1.610" data-track-index="15" style="z-index:12;"><div class="cap-inner">yang menghargai sesama.</div></div>
+      <div id="cap013" class="clip cap" data-start="25.890" data-duration="0.710" data-track-index="15" style="z-index:12;"><div class="cap-inner">Pertama,</div></div>
+      <div id="cap014" class="clip cap" data-start="26.610" data-duration="2.860" data-track-index="15" style="z-index:12;"><div class="cap-inner">lipatkan dia dalam pekerjaan rumah.</div></div>
+      <div id="cap015" class="clip cap" data-start="29.480" data-duration="2.410" data-track-index="15" style="z-index:12;"><div class="cap-inner">Ajak menyapu atau mencuci piring,</div></div>
+      <div id="cap016" class="clip cap" data-start="31.900" data-duration="1.480" data-track-index="15" style="z-index:12;"><div class="cap-inner">jelaskan bahwa itu bukan</div></div>
+      <div id="cap017" class="clip cap" data-start="33.770" data-duration="1.110" data-track-index="15" style="z-index:12;"><div class="cap-inner">tugas perempuan,</div></div>
+      <div id="cap018" class="clip cap" data-start="35.010" data-duration="2.410" data-track-index="15" style="z-index:12;"><div class="cap-inner">melayinkan tanggung jawab semua penghuni</div></div>
+      <div id="cap019" class="clip cap" data-start="37.430" data-duration="0.740" data-track-index="15" style="z-index:12;"><div class="cap-inner">rumah.</div></div>
+      <div id="cap020" class="clip cap" data-start="38.180" data-duration="0.500" data-track-index="15" style="z-index:12;"><div class="cap-inner">Kedua,</div></div>
+      <div id="cap021" class="clip cap" data-start="38.690" data-duration="2.590" data-track-index="15" style="z-index:12;"><div class="cap-inner">adarkan keberanian meminta maaf.</div></div>
+      <div id="cap022" class="clip cap" data-start="41.380" data-duration="1.120" data-track-index="15" style="z-index:12;"><div class="cap-inner">Saat ayah salah,</div></div>
+      <div id="cap023" class="clip cap" data-start="42.510" data-duration="2.260" data-track-index="15" style="z-index:12;"><div class="cap-inner">minta maaflah kepada anak atau</div></div>
+      <div id="cap024" class="clip cap" data-start="44.780" data-duration="0.900" data-track-index="15" style="z-index:12;"><div class="cap-inner">istri.</div></div>
+      <div id="cap025" class="clip cap" data-start="45.770" data-duration="2.240" data-track-index="15" style="z-index:12;"><div class="cap-inner">Anak belajar bahwa laki-laki kuat</div></div>
+      <div id="cap026" class="clip cap" data-start="48.020" data-duration="2.890" data-track-index="15" style="z-index:12;"><div class="cap-inner">bukan yang gengsi mengakui kesalahan,</div></div>
+      <div id="cap027" class="clip cap" data-start="50.920" data-duration="2.340" data-track-index="15" style="z-index:12;"><div class="cap-inner">tetapi yang berani bertanggung jawab.</div></div>
+      <div id="cap028" class="clip cap" data-start="53.280" data-duration="0.630" data-track-index="15" style="z-index:12;"><div class="cap-inner">Ketiga,</div></div>
+      <div id="cap029" class="clip cap" data-start="53.970" data-duration="2.610" data-track-index="15" style="z-index:12;"><div class="cap-inner">ajarkan dia menghormati kata tidak.</div></div>
+      <div id="cap030" class="clip cap" data-start="56.630" data-duration="1.640" data-track-index="15" style="z-index:12;"><div class="cap-inner">Saat temannya tidak mau bermain</div></div>
+      <div id="cap031" class="clip cap" data-start="58.280" data-duration="1.510" data-track-index="15" style="z-index:12;"><div class="cap-inner">atau melakukan sesuatu,</div></div>
+      <div id="cap032" class="clip cap" data-start="59.800" data-duration="0.680" data-track-index="15" style="z-index:12;"><div class="cap-inner">ajari dia</div></div>
+      <div id="cap033" class="clip cap" data-start="60.830" data-duration="0.760" data-track-index="15" style="z-index:12;"><div class="cap-inner">berhenti.</div></div>
+      <div id="cap034" class="clip cap" data-start="61.600" data-duration="2.320" data-track-index="15" style="z-index:12;"><div class="cap-inner">Dia belajar menghormati batasan orang</div></div>
+      <div id="cap035" class="clip cap" data-start="63.930" data-duration="0.650" data-track-index="15" style="z-index:12;"><div class="cap-inner">lain.</div></div>
+      <div id="cap036" class="clip cap" data-start="64.710" data-duration="0.270" data-track-index="15" style="z-index:12;"><div class="cap-inner">Ingat,</div></div>
+      <div id="cap037" class="clip cap" data-start="64.990" data-duration="1.950" data-track-index="15" style="z-index:12;"><div class="cap-inner">cowok green <span class="hl">flag</span> tidak terbentuk</div></div>
+      <div id="cap038" class="clip cap" data-start="66.950" data-duration="1.030" data-track-index="15" style="z-index:12;"><div class="cap-inner">begitu saja.</div></div>
+      <div id="cap039" class="clip cap" data-start="68.050" data-duration="1.800" data-track-index="15" style="z-index:12;"><div class="cap-inner">Anak belajar dari yang dilihat</div></div>
+      <div id="cap040" class="clip cap" data-start="69.860" data-duration="1.110" data-track-index="15" style="z-index:12;"><div class="cap-inner">setiap hari.</div></div>
+      <div id="cap041" class="clip cap" data-start="71.120" data-duration="2.260" data-track-index="15" style="z-index:12;"><div class="cap-inner">Dia bisa meniru caramu memperlakukan</div></div>
+      <div id="cap042" class="clip cap" data-start="73.390" data-duration="2.370" data-track-index="15" style="z-index:12;"><div class="cap-inner">ibunya dan orang di sekitarmu.</div></div>
+      <div id="cap043" class="clip cap" data-start="75.770" data-duration="2.510" data-track-index="15" style="z-index:12;"><div class="cap-inner">Jangan cuma menyuruhnya menjadi laki-laki</div></div>
+      <div id="cap044" class="clip cap" data-start="78.290" data-duration="0.480" data-track-index="15" style="z-index:12;"><div class="cap-inner">baik.</div></div>
+      <div id="cap045" class="clip cap" data-start="79.020" data-duration="1.960" data-track-index="15" style="z-index:12;"><div class="cap-inner">Tunjukkan lewat sikapmu.</div></div>
+      <div id="cap046" class="clip cap" data-start="81.110" data-duration="1.470" data-track-index="15" style="z-index:12;"><div class="cap-inner">Teladan ayah hari ini bisa</div></div>
+      <div id="cap047" class="clip cap" data-start="82.590" data-duration="2.300" data-track-index="15" style="z-index:12;"><div class="cap-inner">menjadi cara anak memperlakukan orang</div></div>
+      <div id="cap048" class="clip cap" data-start="85.280" data-duration="1.350" data-track-index="15" style="z-index:12;"><div class="cap-inner">lain saat dewasa.</div></div>
+      <div id="cap049" class="clip cap" data-start="86.680" data-duration="2.100" data-track-index="15" style="z-index:12;"><div class="cap-inner">Coba ceritakan di komentar.</div></div>
+      <div id="cap050" class="clip cap" data-start="88.850" data-duration="1.760" data-track-index="15" style="z-index:12;"><div class="cap-inner">Kebiasaan baik apa yang sudah</div></div>
+      <div id="cap051" class="clip cap" data-start="90.620" data-duration="1.750" data-track-index="15" style="z-index:12;"><div class="cap-inner">ayah contohkan di rumah?</div></div>
+      <div id="cap052" class="clip cap" data-start="92.520" data-duration="2.190" data-track-index="15" style="z-index:12;"><div class="cap-inner">Para istri ikut apresiasi suami</div></div>
+      <div id="cap053" class="clip cap" data-start="94.720" data-duration="2.500" data-track-index="15" style="z-index:12;"><div class="cap-inner">yang terus memberi teladan baik.</div></div>
+
+      <!-- ============ AUDIO (track 16) ============ -->
+      <audio id="voiceover" class="clip" src="assets/omnivoice-7d48d3e4.wav" data-start="0" data-duration="97.23" data-track-index="16"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const EASE = "power2.inOut";
+
+      // Data sinkronisasi dari timestamp kata (narasi.md), dibuat saat build.
+      const VIS = [[0.11, "M"], [0.217, "I"], [0.323, "A"], [0.43, "A"], [0.86, "O"], [1.12, "M"], [1.38, "U"], [1.64, "rest"], [1.67, "A"], [1.86, "rest"], [1.92, "U"], [2.063, "M"], [2.207, "U"], [2.35, "A"], [2.51, "I"], [2.67, "E"], [2.91, "FV"], [3.017, "L"], [3.123, "A"], [3.23, "A"], [3.55, "E"], [3.81, "A"], [4.07, "rest"], [4.32, "M"], [4.377, "U"], [4.434, "L"], [4.491, "A"], [4.549, "I"], [4.606, "L"], [4.663, "A"], [4.72, "M"], [4.875, "E"], [5.03, "M"], [5.185, "E"], [5.34, "U"], [5.495, "A"], [5.65, "rest"], [5.68, "E"], [5.88, "A"], [6.08, "E"], [6.287, "I"], [6.493, "L"], [6.7, "rest"], [6.78, "M"], [6.99, "A"], [7.2, "A"], [7.52, "A"], [7.79, "I"], [8.06, "rest"], [8.36, "A"], [8.75, "A"], [8.94, "rest"], [9.01, "A"], [9.17, "O"], [9.33, "M"], [9.44, "O"], [9.55, "L"], [9.66, "A"], [9.77, "rest"], [10.02, "M"], [10.163, "A"], [10.307, "L"], [10.45, "rest"], [10.57, "E"], [10.697, "L"], [10.823, "A"], [10.95, "O"], [11.05, "A"], [11.15, "rest"], [11.47, "A"], [11.73, "M"], [11.842, "E"], [11.953, "I"], [12.065, "L"], [12.177, "A"], [12.288, "I"], [12.4, "M"], [12.516, "E"], [12.632, "A"], [12.748, "M"], [12.864, "A"], [12.98, "O"], [13.125, "L"], [13.27, "A"], [13.63, "I"], [13.953, "E"], [14.277, "A"], [14.6, "E"], [14.723, "A"], [14.845, "M"], [14.967, "I"], [15.09, "rest"], [15.1, "M"], [15.25, "A"], [15.4, "I"], [15.55, "M"], [15.7, "A"], [15.85, "I"], [15.945, "A"], [16.04, "rest"], [16.11, "M"], [16.219, "E"], [16.328, "M"], [16.436, "E"], [16.545, "L"], [16.654, "A"], [16.762, "U"], [16.871, "A"], [16.98, "O"], [17.145, "A"], [17.31, "L"], [17.407, "A"], [17.503, "I"], [17.6, "rest"], [17.83, "I"], [17.905, "A"], [17.98, "I"], [18.45, "A"], [18.83, "U"], [19.02, "M"], [19.21, "U"], [19.4, "U"], [19.64, "A"], [19.88, "rest"], [20.12, "A"], [20.14, "rest"], [20.17, "E"], [20.38, "L"], [20.655, "A"], [20.93, "rest"], [20.94, "E"], [21.3, "A"], [21.66, "U"], [22.06, "M"], [22.198, "E"], [22.337, "M"], [22.475, "E"], [22.613, "U"], [22.752, "A"], [22.89, "rest"], [23.04, "A"], [23.19, "I"], [23.34, "L"], [23.42, "A"], [23.5, "I"], [23.58, "L"], [23.66, "A"], [23.74, "I"], [23.82, "rest"], [24.27, "A"], [24.38, "M"], [24.572, "E"], [24.765, "A"], [24.957, "I"], [25.15, "rest"], [25.18, "E"], [25.335, "A"], [25.49, "M"], [25.645, "A"], [25.8, "rest"], [25.89, "M"], [26.028, "E"], [26.166, "A"], [26.304, "M"], [26.442, "A"], [26.58, "rest"], [26.61, "L"], [26.747, "I"], [26.885, "M"], [27.023, "A"], [27.16, "rest"], [27.46, "I"], [27.53, "A"], [27.6, "A"], [27.71, "L"], [27.82, "A"], [27.93, "M"], [28.04, "rest"], [28.11, "M"], [28.337, "E"], [28.563, "A"], [28.79, "rest"], [28.94, "U"], [29.093, "M"], [29.247, "A"], [29.4, "rest"], [29.48, "A"], [29.72, "M"], [29.834, "E"], [29.948, "A"], [30.062, "M"], [30.176, "U"], [30.29, "A"], [30.455, "U"], [30.62, "M"], [30.763, "E"], [30.905, "U"], [31.047, "I"], [31.19, "M"], [31.545, "I"], [31.9, "E"], [32.063, "L"], [32.227, "A"], [32.39, "rest"], [32.54, "M"], [32.72, "A"], [32.9, "I"], [33.015, "U"], [33.13, "M"], [33.187, "U"], [33.243, "A"], [33.3, "rest"], [33.77, "U"], [33.85, "A"], [33.93, "M"], [34.104, "E"], [34.278, "M"], [34.452, "U"], [34.626, "A"], [34.8, "rest"], [35.01, "M"], [35.083, "E"], [35.157, "L"], [35.23, "A"], [35.303, "I"], [35.377, "A"], [35.45, "rest"], [35.57, "A"], [35.84, "U"], [36.11, "A"], [36.29, "M"], [36.47, "E"], [36.562, "M"], [36.655, "U"], [36.748, "A"], [36.84, "M"], [36.988, "E"], [37.135, "U"], [37.282, "I"], [37.43, "U"], [37.653, "M"], [37.877, "A"], [38.1, "rest"], [38.18, "E"], [38.35, "U"], [38.52, "A"], [38.69, "A"], [39.3, "E"], [39.443, "M"], [39.587, "E"], [39.73, "A"], [39.873, "I"], [40.017, "A"], [40.16, "M"], [40.282, "E"], [40.404, "M"], [40.526, "I"], [40.648, "A"], [40.77, "M"], [40.913, "A"], [41.057, "FV"], [41.2, "rest"], [41.38, "A"], [41.55, "A"], [41.85, "rest"], [41.97, "A"], [42.15, "L"], [42.33, "A"], [42.51, "M"], [42.657, "I"], [42.803, "A"], [42.95, "M"], [43.072, "A"], [43.194, "FV"], [43.316, "L"], [43.438, "A"], [43.56, "E"], [43.737, "M"], [43.913, "A"], [44.09, "A"], [44.44, "A"], [44.61, "U"], [44.78, "I"], [45.6, "rest"], [45.77, "A"], [45.94, "M"], [46.087, "E"], [46.235, "L"], [46.383, "A"], [46.53, "M"], [46.735, "A"], [46.94, "rest"], [46.95, "L"], [47.073, "A"], [47.197, "I"], [47.32, "L"], [47.443, "A"], [47.567, "I"], [47.69, "U"], [47.855, "A"], [48.02, "M"], [48.163, "U"], [48.307, "A"], [48.45, "A"], [48.79, "E"], [49.0, "I"], [49.21, "rest"], [49.28, "M"], [49.418, "E"], [49.556, "A"], [49.694, "U"], [49.832, "I"], [49.97, "rest"], [49.99, "E"], [50.223, "A"], [50.455, "L"], [50.688, "A"], [50.92, "E"], [51.002, "A"], [51.085, "M"], [51.168, "I"], [51.25, "rest"], [51.35, "A"], [51.54, "rest"], [51.55, "M"], [51.62, "E"], [51.69, "A"], [51.76, "I"], [51.83, "rest"], [51.93, "M"], [52.1, "E"], [52.27, "A"], [52.44, "U"], [52.61, "rest"], [52.65, "A"], [52.915, "M"], [53.18, "rest"], [53.28, "E"], [53.463, "I"], [53.647, "A"], [53.83, "rest"], [53.97, "A"], [54.4, "I"], [54.475, "A"], [54.55, "rest"], [54.86, "M"], [54.97, "E"], [55.08, "O"], [55.19, "M"], [55.3, "A"], [55.41, "I"], [55.52, "A"], [55.84, "I"], [56.17, "A"], [56.5, "rest"], [56.63, "A"], [56.76, "rest"], [56.77, "E"], [56.94, "M"], [57.11, "A"], [57.28, "rest"], [57.31, "I"], [57.465, "A"], [57.62, "M"], [57.687, "A"], [57.753, "U"], [57.82, "M"], [57.912, "E"], [58.004, "M"], [58.096, "A"], [58.188, "I"], [58.28, "A"], [58.41, "U"], [58.54, "M"], [58.64, "E"], [58.74, "L"], [58.84, "A"], [58.94, "U"], [59.04, "A"], [59.14, "E"], [59.305, "U"], [59.47, "A"], [59.635, "U"], [59.8, "A"], [60.035, "I"], [60.27, "I"], [60.335, "A"], [60.4, "rest"], [60.83, "M"], [61.087, "E"], [61.343, "I"], [61.6, "I"], [61.715, "A"], [61.83, "M"], [61.935, "E"], [62.04, "L"], [62.145, "A"], [62.25, "rest"], [62.37, "M"], [62.467, "E"], [62.563, "O"], [62.66, "M"], [62.757, "A"], [62.853, "I"], [62.95, "rest"], [63.26, "M"], [63.415, "A"], [63.57, "O"], [63.75, "A"], [63.93, "L"], [64.12, "A"], [64.31, "I"], [64.5, "rest"], [64.71, "I"], [64.85, "A"], [64.99, "O"], [65.34, "E"], [65.69, "FV"], [65.743, "L"], [65.797, "A"], [65.85, "rest"], [66.16, "I"], [66.24, "A"], [66.32, "E"], [66.477, "M"], [66.635, "E"], [66.793, "U"], [66.95, "M"], [67.055, "E"], [67.16, "I"], [67.265, "U"], [67.37, "A"], [67.9, "rest"], [68.05, "A"], [68.2, "M"], [68.333, "E"], [68.465, "L"], [68.597, "A"], [68.73, "A"], [68.88, "I"], [69.03, "A"], [69.25, "rest"], [69.4, "I"], [69.515, "L"], [69.63, "I"], [69.745, "A"], [69.86, "E"], [69.972, "I"], [70.085, "A"], [70.198, "M"], [70.31, "A"], [70.6, "I"], [70.89, "rest"], [71.12, "I"], [71.13, "A"], [71.14, "rest"], [71.17, "M"], [71.267, "I"], [71.363, "A"], [71.46, "M"], [71.575, "E"], [71.69, "I"], [71.805, "U"], [71.92, "A"], [72.073, "M"], [72.227, "U"], [72.38, "rest"], [72.56, "M"], [72.664, "E"], [72.767, "M"], [72.871, "E"], [72.975, "L"], [73.079, "A"], [73.183, "U"], [73.286, "A"], [73.39, "I"], [73.507, "M"], [73.625, "U"], [73.743, "A"], [73.86, "A"], [74.1, "O"], [74.295, "A"], [74.49, "rest"], [74.5, "I"], [74.66, "E"], [74.868, "I"], [75.076, "A"], [75.284, "M"], [75.492, "U"], [75.7, "rest"], [75.77, "A"], [76.12, "U"], [76.193, "M"], [76.267, "A"], [76.34, "rest"], [76.47, "M"], [76.615, "E"], [76.76, "U"], [76.905, "A"], [77.05, "rest"], [77.37, "M"], [77.442, "E"], [77.515, "A"], [77.588, "I"], [77.66, "L"], [77.765, "A"], [77.87, "I"], [77.975, "L"], [78.08, "A"], [78.185, "I"], [78.29, "M"], [78.423, "A"], [78.557, "I"], [78.69, "rest"], [79.02, "U"], [79.35, "A"], [79.68, "L"], [79.837, "E"], [79.993, "A"], [80.15, "rest"], [80.16, "I"], [80.345, "A"], [80.53, "M"], [80.715, "U"], [80.9, "rest"], [81.11, "E"], [81.22, "L"], [81.33, "A"], [81.44, "A"], [81.74, "A"], [81.895, "I"], [82.05, "I"], [82.25, "rest"], [82.57, "M"], [82.577, "I"], [82.583, "A"], [82.59, "M"], [82.728, "E"], [82.865, "A"], [83.002, "I"], [83.14, "A"], [83.45, "A"], [83.76, "M"], [83.884, "E"], [84.008, "M"], [84.131, "E"], [84.255, "L"], [84.379, "A"], [84.502, "U"], [84.626, "A"], [84.75, "O"], [84.78, "A"], [84.81, "rest"], [85.28, "L"], [85.34, "A"], [85.4, "I"], [85.46, "A"], [85.76, "E"], [86.155, "A"], [86.55, "rest"], [86.68, "O"], [86.767, "M"], [86.853, "A"], [86.94, "E"], [87.197, "I"], [87.453, "A"], [87.71, "I"], [87.88, "O"], [88.085, "M"], [88.29, "E"], [88.495, "A"], [88.7, "rest"], [88.85, "E"], [88.972, "M"], [89.095, "I"], [89.218, "A"], [89.34, "rest"], [89.47, "M"], [89.543, "A"], [89.617, "I"], [89.69, "A"], [89.767, "M"], [89.843, "A"], [89.92, "A"], [90.05, "rest"], [90.37, "U"], [90.485, "A"], [90.6, "rest"], [90.62, "A"], [90.91, "O"], [91.255, "A"], [91.6, "I"], [91.69, "rest"], [91.84, "U"], [91.99, "M"], [92.14, "A"], [92.29, "rest"], [92.52, "M"], [92.59, "A"], [92.66, "I"], [93.08, "rest"], [93.11, "I"], [93.29, "U"], [93.47, "A"], [93.605, "M"], [93.74, "E"], [93.875, "I"], [94.01, "A"], [94.145, "I"], [94.28, "U"], [94.39, "A"], [94.5, "M"], [94.61, "I"], [94.72, "A"], [94.99, "rest"], [95.13, "E"], [95.335, "U"], [95.54, "M"], [95.666, "E"], [95.792, "M"], [95.918, "E"], [96.044, "I"], [96.17, "E"], [96.38, "L"], [96.59, "A"], [96.8, "M"], [96.967, "A"], [97.13, "rest"]];
+      const BLINKS = [2.3, 6.1, 9.7, 13.3, 16.9, 20.5, 24.1, 27.7, 31.3, 34.9, 38.5, 42.1, 45.7, 49.3, 52.9, 56.5, 60.1, 63.7, 67.3, 70.9, 74.5, 78.1, 81.7, 85.1, 88.9, 92.3];
+
+      const MOUTH_ALL = ["#b-mouth_neutral","#b-mouth_open","#b-mouth_smile","#b-mouth_talking","#b-mouth_surprised",
+        "#b-viseme_A","#b-viseme_E","#b-viseme_I","#b-viseme_O","#b-viseme_U","#b-viseme_M","#b-viseme_FV","#b-viseme_L","#b-viseme_rest"];
+      const EYES_OPEN = ["#b-eyes_open_left","#b-eyes_open_right"];
+      const EYES_CLOSED = ["#b-eyes_closed_left","#b-eyes_closed_right"];
+
+      function fade(sel, t, to, d) { tl.to(sel, { opacity: to, duration: d || 0.3, ease: "power1.out" }, t); }
+      function pose(sel, t, props, d) { tl.to(sel, Object.assign({ duration: d || 0.6, ease: EASE }, props), t); }
+      function sceneIn(id, t) { tl.fromTo("#" + id + " .scene-inner", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false }, t); }
+
+      // Bentuk awal (frame 0 harus sudah berisi visual)
+      tl.set(MOUTH_ALL, { opacity: 0 }, 0);
+      tl.set("#b-viseme_rest", { opacity: 1 }, 0);
+      tl.set("#b-eyebrows_neutral", { opacity: 1 }, 0);
+
+      // Scene transisi (fade-in, kecuali scene pertama)
+      ["s02","s03","s04","s05","s06","s07","s08","s09","s10","s11","s12","s13","s14","s15","s16","s17","s18","s19","s20","s21","s22","s23"]
+        .forEach((id) => sceneIn(id, parseFloat(document.getElementById(id).dataset.start)));
+
+      // ---------- Karakter anak: posisi per scene ----------
+      tl.set("#boy .char-inner", { x: 0, scale: 0.92 }, 0);
+      pose("#boy .char-inner", 0, { scale: 1.0 }, 3.5);            // S01 push-in
+      pose("#boy .char-inner", 6.78, { x: -190, scale: 0.78 }, 0.5);  // S03
+      fade("#boy .char-inner", 9.77, 0, 0.2);                       // S04 kosong
+      fade("#boy .char-inner", 13.63, 1, 0.3);
+      pose("#boy .char-inner", 13.63, { x: -170, scale: 0.8 }, 0.3); // S05
+      pose("#boy .char-inner", 17.60, { x: 0, scale: 0.95 }, 0.6);  // S06
+      pose("#boy .char-inner", 21.66, { x: 0, scale: 0.9 }, 0.5);   // S07
+      pose("#boy .char-inner", 25.80, { x: -150, scale: 0.85 }, 0.6); // S08
+      pose("#boy .char-inner", 31.90, { x: -140, scale: 0.85 }, 0.5); // S09
+      pose("#boy .char-inner", 38.18, { x: 0, scale: 0.95 }, 0.5);  // S10
+      pose("#boy .char-inner", 41.20, { x: 150, scale: 0.9 }, 0.6); // S11
+      pose("#boy .char-inner", 45.77, { x: 0, scale: 0.95 }, 0.5);  // S12
+      pose("#boy .char-inner", 50.92, { x: 0, scale: 1.0 }, 0.4);   // S13
+      pose("#boy .char-inner", 53.28, { x: -160, scale: 0.85 }, 0.5); // S14
+      pose("#boy .char-inner", 56.63, { x: -200, scale: 0.8 }, 1.0);  // S15
+      pose("#boy .char-inner", 60.83, { x: -230, scale: 0.8 }, 0.8);  // S16
+      pose("#boy .char-inner", 64.71, { x: -280, y: 0, scale: 0.6 }, 0.6); // S17
+      pose("#boy .char-inner", 68.05, { x: 120, y: 0, scale: 0.85 }, 0.5); // S18
+      pose("#boy .char-inner", 71.12, { x: -170, scale: 0.85 }, 0.5); // S19
+      pose("#boy .char-inner", 75.77, { x: -170, scale: 0.85 }, 0.3); // S20
+      fade("#boy .char-inner", 81.11, 0, 0.3);                        // S21 anak pergi
+      fade("#boy .char-inner", 86.55, 1, 0.4);                        // S22 anak kembali
+      pose("#boy .char-inner", 86.55, { x: 0, scale: 0.95 }, 0.4);
+      pose("#boy .char-inner", 92.52, { x: -230, scale: 0.8 }, 0.6); // S23
+
+      // Ekspresi alis
+      tl.set("#b-eyebrows_neutral", { opacity: 0 }, 6.78);
+      tl.set("#b-eyebrows_down", { opacity: 1 }, 6.78);              // S03 khawatir
+      tl.set("#b-eyebrows_down", { opacity: 0 }, 9.77);
+      tl.set("#b-eyebrows_neutral", { opacity: 1 }, 9.77);
+      tl.set("#b-eyebrows_neutral", { opacity: 0 }, 45.77);
+      tl.set("#b-eyebrows_down", { opacity: 1 }, 45.77);             // S12 gengsi
+      tl.set("#b-eyebrows_down", { opacity: 0 }, 50.92);
+      tl.set("#b-eyebrows_neutral", { opacity: 1 }, 50.92);
+      tl.set("#b-eyebrows_neutral", { opacity: 0 }, 17.60);
+      tl.set("#b-eyebrows_up", { opacity: 1 }, 17.60);               // S06 yakin
+      tl.set("#b-eyebrows_up", { opacity: 0 }, 21.66);
+      tl.set("#b-eyebrows_neutral", { opacity: 1 }, 21.66);
+
+      // Gestur tangan
+      tl.set("#b-hand_open_right", { opacity: 0 }, 18.5);
+      tl.set("#b-hand_point_right", { opacity: 1 }, 18.5);           // S06 menunjuk bendera hijau
+      tl.set("#b-hand_point_right", { opacity: 0 }, 21.3);
+      tl.set("#b-hand_open_right", { opacity: 1 }, 21.3);
+      tl.set("#b-hand_open_right", { opacity: 0 }, 53.6);            // S14 telapak terbuka
+      tl.set("#b-hand_open_right", { opacity: 1 }, 56.0);
+      tl.set("#b-hand_fist_right", { opacity: 1 }, 86.55);           // S22 kepal kecil
+      tl.set("#b-hand_fist_right", { opacity: 0 }, 89.5);
+      tl.set("#b-hand_open_right", { opacity: 1 }, 89.5);
+      // Lengan kanan diangkat ke samping saat telapak terbuka (S14)
+      tl.set("#b-arm_right", { svgOrigin: "500 370" }, 53.28);
+      tl.to("#b-arm_right", { rotation: -55, duration: 0.5, ease: EASE, svgOrigin: "500 370" }, 53.4);
+      tl.to("#b-arm_right", { rotation: 0, duration: 0.6, ease: EASE, svgOrigin: "500 370" }, 56.4);
+      // Menyapu (S08): lengan berayun kecil
+      tl.set("#b-arm_right", { svgOrigin: "500 370" }, 26.0);
+      tl.to("#b-arm_right", { rotation: 10, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 3, svgOrigin: "500 370" }, 26.0);
+      tl.to("#b-arm_right", { rotation: 0, duration: 0.3, ease: EASE, svgOrigin: "500 370" }, 31.4);
+
+      // Bentuk alis dan mulut sudah diatur; sekarang blink mata anak
+      BLINKS.forEach((t) => {
+        tl.set(EYES_OPEN, { opacity: 0 }, t);
+        tl.set(EYES_CLOSED, { opacity: 1 }, t);
+        tl.set(EYES_OPEN, { opacity: 1 }, t + 0.12);
+        tl.set(EYES_CLOSED, { opacity: 0 }, t + 0.12);
+      });
+
+
+      // ---------- Lip-sync anak (viseme dari timestamp kata) ----------
+      VIS.forEach(([t, v]) => {
+        tl.set(MOUTH_ALL, { opacity: 0 }, t);
+        tl.set("#b-viseme_" + v, { opacity: 1 }, t);
+      });
+
+      // ---------- Karakter pendukung ----------
+      // Istri (S09 dan S23)
+      tl.set("#istri1-inner", { x: 200, scale: 0.8 }, 31.90);
+      fade("#istri1 .char-inner", 31.90, 1, 0.4);
+      fade("#istri1 .char-inner", 38.18, 0, 0.2);
+      tl.set("#istri2-inner", { x: 150, scale: 0.85 }, 92.52);
+      fade("#istri2 .char-inner", 92.52, 1, 0.4);
+      // Ayah (placeholder)
+      tl.set("#ayah1 .char-inner", { x: 230, scale: 0.8 }, 6.78);
+      fade("#ayah1 .char-inner", 6.78, 1, 0.3);
+      fade("#ayah1 .char-inner", 9.77, 0, 0.2);
+      tl.set("#ayah2 .char-inner", { x: -150, scale: 0.85 }, 41.20);
+      fade("#ayah2 .char-inner", 41.20, 1, 0.4);
+      fade("#ayah2 .char-inner", 45.77, 0, 0.2);
+      tl.set("#ayah3 .char-inner", { x: 230, scale: 0.85 }, 71.12);
+      fade("#ayah3 .char-inner", 71.12, 1, 0.3);
+      fade("#ayah3 .char-inner", 81.11, 0, 0.2);
+      tl.set("#ayah4 .char-inner", { x: 240, scale: 0.8 }, 92.52);
+      fade("#ayah4 .char-inner", 92.52, 1, 0.4);
+      // Teman (placeholder)
+      tl.set("#teman1 .char-inner", { x: 230, scale: 0.8 }, 13.63);
+      fade("#teman1 .char-inner", 13.63, 1, 0.3);
+      fade("#teman1 .char-inner", 17.60, 0, 0.2);
+      tl.set("#teman2 .char-inner", { x: 230, scale: 0.8 }, 53.28);
+      fade("#teman2 .char-inner", 53.28, 1, 0.3);
+      tl.to("#teman2 .char-inner", { rotation: -6, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 3, transformOrigin: "50% 40%" }, 56.63);
+      fade("#teman2 .char-inner", 64.71, 0, 0.2);
+      // Dewasa (placeholder payoff)
+      tl.set("#adult .char-inner", { x: 0, scale: 0.9 }, 81.11);
+      fade("#adult .char-inner", 81.11, 1, 0.6);
+
+      // ---------- Bendera ----------
+      tl.set("#flagG1 .fi", { opacity: 0 }, 0);
+      tl.set("#flagG2 .fi", { opacity: 0 }, 0);
+            pose("#flagRed .fi", 17.60, { y: 700 }, 3.2);                     // bendera merah turun
+      fade("#flagRed .fi", 20.6, 0, 0.8);
+      fade("#flagG1 .fi", 17.60, 1, 0.4);
+      tl.fromTo("#flagG1 .fi", { y: 400 }, { y: 0, duration: 3.9, ease: EASE, immediateRender: false }, 17.60); // bendera hijau naik
+      pose("#flagG1 .fi", 64.71, { x: -310, y: -340, scale: 1.4 }, 0.8);     // S17 tengah
+      fade("#flagG1 .fi", 31.90, 0, 0.2);                             // S09: bendera disembunyikan agar istri terlihat
+      fade("#flagG1 .fi", 38.18, 1, 0.2);
+      tl.set("#flagG2 .fi", { x: -310, y: -340, scale: 1.5 }, 81.11);
+      fade("#flagG2 .fi", 81.11, 1, 0.6);                                 // S21 tengah
+      fade("#flagG2 .fi", 86.30, 0, 0.2);                             // S22: bendera keluar agar CTA terlihat
+      fade("#flagG2 .fi", 92.20, 1, 0.3);
+      pose("#flagG2 .fi", 92.52, { x: 200, y: -500, scale: 0.7 }, 1.0);     // S23 pojok
+
+      // ---------- Penanda 1-2-3 ----------
+      tl.fromTo("#mk1 .marker", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 21.66);
+      tl.fromTo("#mk2 .marker", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 38.18);
+      tl.fromTo("#mk3 .marker", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 53.28);
+      fade("#mk1 .marker", 38.0, 0, 0.2);
+      fade("#mk2 .marker", 53.1, 0, 0.2);
+      fade("#mk3 .marker", 64.4, 0, 0.3);
+
+      // ---------- Efek scene ----------
+      // Lampu papan skor padam bertahap (S04)
+      fade("#lamp1", 10.0, 0.15, 0.3);
+      fade("#lamp2", 10.6, 0.15, 0.3);
+      fade("#lamp3", 11.2, 0.15, 0.3);
+      fade("#lamp4", 11.8, 0.15, 0.3);
+      fade("#lamp5", 12.4, 0.15, 0.3);
+      fade("#lamp6", 13.0, 0.15, 0.3);
+      // Sapu (S08)
+      tl.to("#broom", { rotation: 8, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 3 }, 26.0);
+      // Bola (S03)
+      tl.to("#ball", { x: -560, duration: 2.4, ease: "power2.out" }, 7.0);
+      // Tembok retak (S12) lalu terbelah (S13)
+      tl.fromTo("#crack", { opacity: 0 }, { opacity: 1, duration: 1.5, ease: "power1.in", immediateRender: false }, 46.0);
+      tl.to("#halfL", { x: -260, duration: 1.2, ease: "power3.in" }, 51.2);
+      tl.to("#halfR", { x: 260, duration: 1.2, ease: "power3.in" }, 51.2);
+      tl.to("#beam", { opacity: 0.55, duration: 0.6, ease: "power1.out" }, 51.8);
+
+      // ---------- Pintu (S18) dan papan perintah (S20) ----------
+      tl.fromTo("#sign .sg", { y: -320 }, { y: 0, duration: 0.8, ease: "power3.in", immediateRender: false }, 75.9);
+      fade("#sign .sg", 80.4, 0, 0.5);
+      tl.fromTo("#bubble .bb", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, 86.9);
+      fade("#bubble .bb", 92.2, 0, 0.3);
+
+      // ---------- Caption: fade in dan fade out per frasa ----------
+      tl.fromTo("#cap000 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 0.110);
+      tl.to("#cap000 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 2.240);
+      tl.fromTo("#cap001 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 2.350);
+      tl.to("#cap001 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 4.050);
+      tl.fromTo("#cap002 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 4.320);
+      tl.to("#cap002 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 6.670);
+      tl.fromTo("#cap003 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 6.780);
+      tl.to("#cap003 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 8.900);
+      tl.fromTo("#cap004 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 9.010);
+      tl.to("#cap004 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 9.750);
+      tl.fromTo("#cap005 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 10.020);
+      tl.to("#cap005 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 12.290);
+      tl.fromTo("#cap006 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 12.400);
+      tl.to("#cap006 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 14.490);
+      tl.fromTo("#cap007 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 14.600);
+      tl.to("#cap007 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 17.200);
+      tl.fromTo("#cap008 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 17.310);
+      tl.to("#cap008 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 17.580);
+      tl.fromTo("#cap009 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 17.830);
+      tl.to("#cap009 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 19.860);
+      tl.fromTo("#cap010 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 20.120);
+      tl.to("#cap010 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 21.950);
+      tl.fromTo("#cap011 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 22.060);
+      tl.to("#cap011 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 23.800);
+      tl.fromTo("#cap012 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 24.270);
+      tl.to("#cap012 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 25.780);
+      tl.fromTo("#cap013 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 25.890);
+      tl.to("#cap013 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 26.500);
+      tl.fromTo("#cap014 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 26.610);
+      tl.to("#cap014 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 29.370);
+      tl.fromTo("#cap015 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 29.480);
+      tl.to("#cap015 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 31.790);
+      tl.fromTo("#cap016 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 31.900);
+      tl.to("#cap016 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 33.280);
+      tl.fromTo("#cap017 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 33.770);
+      tl.to("#cap017 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 34.780);
+      tl.fromTo("#cap018 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 35.010);
+      tl.to("#cap018 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 37.320);
+      tl.fromTo("#cap019 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 37.430);
+      tl.to("#cap019 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 38.070);
+      tl.fromTo("#cap020 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 38.180);
+      tl.to("#cap020 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 38.580);
+      tl.fromTo("#cap021 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 38.690);
+      tl.to("#cap021 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 41.180);
+      tl.fromTo("#cap022 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 41.380);
+      tl.to("#cap022 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 42.400);
+      tl.fromTo("#cap023 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 42.510);
+      tl.to("#cap023 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 44.670);
+      tl.fromTo("#cap024 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 44.780);
+      tl.to("#cap024 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 45.580);
+      tl.fromTo("#cap025 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 45.770);
+      tl.to("#cap025 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 47.910);
+      tl.fromTo("#cap026 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 48.020);
+      tl.to("#cap026 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 50.810);
+      tl.fromTo("#cap027 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 50.920);
+      tl.to("#cap027 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 53.160);
+      tl.fromTo("#cap028 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 53.280);
+      tl.to("#cap028 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 53.810);
+      tl.fromTo("#cap029 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 53.970);
+      tl.to("#cap029 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 56.480);
+      tl.fromTo("#cap030 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 56.630);
+      tl.to("#cap030 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 58.170);
+      tl.fromTo("#cap031 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 58.280);
+      tl.to("#cap031 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 59.690);
+      tl.fromTo("#cap032 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 59.800);
+      tl.to("#cap032 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 60.380);
+      tl.fromTo("#cap033 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 60.830);
+      tl.to("#cap033 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 61.490);
+      tl.fromTo("#cap034 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 61.600);
+      tl.to("#cap034 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 63.820);
+      tl.fromTo("#cap035 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 63.930);
+      tl.to("#cap035 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 64.480);
+      tl.fromTo("#cap036 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.090,ease:"power1.out",immediateRender:false}, 64.710);
+      tl.to("#cap036 .cap-inner", {opacity:0,duration:0.090,ease:"power1.in"}, 64.890);
+      tl.fromTo("#cap037 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 64.990);
+      tl.to("#cap037 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 66.840);
+      tl.fromTo("#cap038 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 66.950);
+      tl.to("#cap038 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 67.880);
+      tl.fromTo("#cap039 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 68.050);
+      tl.to("#cap039 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 69.750);
+      tl.fromTo("#cap040 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 69.860);
+      tl.to("#cap040 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 70.870);
+      tl.fromTo("#cap041 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 71.120);
+      tl.to("#cap041 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 73.280);
+      tl.fromTo("#cap042 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 73.390);
+      tl.to("#cap042 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 75.660);
+      tl.fromTo("#cap043 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 75.770);
+      tl.to("#cap043 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 78.180);
+      tl.fromTo("#cap044 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 78.290);
+      tl.to("#cap044 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 78.670);
+      tl.fromTo("#cap045 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 79.020);
+      tl.to("#cap045 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 80.880);
+      tl.fromTo("#cap046 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 81.110);
+      tl.to("#cap046 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 82.480);
+      tl.fromTo("#cap047 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 82.590);
+      tl.to("#cap047 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 84.790);
+      tl.fromTo("#cap048 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 85.280);
+      tl.to("#cap048 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 86.530);
+      tl.fromTo("#cap049 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 86.680);
+      tl.to("#cap049 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 88.680);
+      tl.fromTo("#cap050 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 88.850);
+      tl.to("#cap050 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 90.510);
+      tl.fromTo("#cap051 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 90.620);
+      tl.to("#cap051 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 92.270);
+      tl.fromTo("#cap052 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 92.520);
+      tl.to("#cap052 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 94.610);
+      tl.fromTo("#cap053 .cap-inner", {opacity:0,y:14}, {opacity:1,y:0,duration:0.120,ease:"power1.out",immediateRender:false}, 94.720);
+      tl.to("#cap053 .cap-inner", {opacity:0,duration:0.100,ease:"power1.in"}, 97.120);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
 </html>
