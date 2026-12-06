@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>anakred - Biar Anak Cowokmu Gak Jadi Red Flag</title>
+<style>
+:root{
+  --c-terracotta:#E8926B; --c-cream:#F7EDE2; --c-navy:#263D72; --c-sage:#6B8F71; --c-ink:#17151A;
+  --font-head:'Baloo 2','Poppins',sans-serif; --font-body:'Inter',sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:var(--font-body);}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;}
+#camera{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:50% 55%;}
+.bg-layer{position:absolute;inset:0;width:1080px;height:1920px;opacity:0;}
+.bg-layer svg{display:block;width:100%;height:100%;}
+.lighting-layer{position:absolute;inset:0;width:1080px;height:1920px;background:var(--lg-color,var(--c-sage));mix-blend-mode:multiply;opacity:0;pointer-events:none;}
+.character-layer{position:absolute;left:50%;bottom:150px;width:620px;height:682px;margin-left:-310px;transform-origin:50% 95%;opacity:0;pointer-events:none;}
+.character-layer svg{width:100%;height:100%;overflow:visible;display:block;}
+.overlay-layer{position:absolute;inset:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;}
+.ov-number{font-family:var(--font-head);font-weight:800;font-size:300px;color:var(--c-terracotta);-webkit-text-stroke:6px var(--c-ink);text-shadow:0 8px 0 rgba(0,0,0,0.18);}
+.ov-row{display:flex;align-items:center;gap:36px;}
+.ov-icon-card{background:#fff;border-radius:32px;padding:50px 56px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.08);}
+.ov-icon-card--accent{background:var(--c-sage);}
+.ov-icon{font-size:110px;line-height:1;}
+.ov-icon-label{font-family:var(--font-head);font-weight:700;font-size:44px;color:var(--c-ink);}
+.ov-icon-card--accent .ov-icon-label{color:#fff;}
+.ov-vs{font-family:var(--font-head);font-weight:800;font-size:54px;color:var(--c-ink);}
+.ov-strike{font-family:var(--font-head);font-weight:800;font-size:64px;color:#fff;background:var(--c-navy);padding:24px 44px;border-radius:20px;text-decoration:line-through;text-decoration-thickness:6px;text-decoration-color:var(--c-terracotta);}
+.ov-cta{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.ov-cta-icon{font-size:150px;}
+.ov-cta-arrow{font-size:90px;color:var(--c-terracotta);}
+.ov-question{font-family:var(--font-head);font-weight:700;font-size:64px;color:var(--c-ink);text-align:center;line-height:1.3;padding:0 90px;}
+.ov-heart-small{font-size:90px;}
+.subtitle-layer{position:absolute;left:60px;right:120px;bottom:340px;text-align:center;opacity:0;}
+.subtitle-text{font-family:var(--font-body);font-weight:600;font-size:46px;line-height:1.3;color:#FFFFFF;text-shadow:0 2px 10px rgba(0,0,0,.65),0 0 3px rgba(0,0,0,.85);}
+.subtitle-text b{color:var(--c-terracotta);font-weight:800;}
+</style>
+</head>
+<body data-composition-id="main" data-start="0" data-duration="97.23" data-width="1080" data-height="1920">
+<div id="stage">
+<audio src="assets/omnivoice-7d48d3e4.wav" preload="auto" data-start="0" data-duration="97.23"></audio>
+<div id="camera">
+<div class="clip bg-layer" data-start="0" data-duration="9.77" data-track-index="1" data-bgwin="ruang_keluarga_0" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
+<rect x="0" y="0" width="1080" height="1300" fill="#F0E2CF"/>
+<rect x="650" y="180" width="300" height="380" rx="18" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="6"/>
+<rect x="650" y="180" width="300" height="380" rx="18" fill="none" stroke="#D9BE9B" stroke-width="6"/>
+<line x1="800" y1="180" x2="800" y2="560" stroke="#D9BE9B" stroke-width="6"/>
+<line x1="650" y1="370" x2="950" y2="370" stroke="#D9BE9B" stroke-width="6"/>
+<rect x="130" y="260" width="170" height="230" rx="14" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="5"/>
+<circle cx="215" cy="330" r="42" fill="none" stroke="#C9A779" stroke-width="5"/>
+<path d="M190 400 L240 360 L270 400" stroke="#C9A779" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="1300" width="1080" height="620" fill="#C9A779"/>
+<rect x="0" y="1300" width="1080" height="18" fill="#B08F5E"/>
+<ellipse cx="540" cy="1620" rx="430" ry="90" fill="#B5835A" opacity="0.35"/>
+<rect x="60" y="1380" width="420" height="220" rx="36" fill="#263D72"/>
+<rect x="60" y="1380" width="420" height="60" rx="30" fill="#2F4A86"/>
+<rect x="760" y="1400" width="260" height="60" rx="16" fill="#8A6A45"/>
+<rect x="760" y="1460" width="260" height="120" rx="10" fill="#9C7B52"/>
+</svg></div>
+<div class="clip bg-layer" data-start="10.02" data-duration="7.58" data-track-index="1" data-bgwin="minimalist_editorial_10.02" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
+<circle cx="200" cy="300" r="260" fill="#E8926B" opacity="0.12"/>
+<circle cx="920" cy="1600" r="300" fill="#6B8F71" opacity="0.12"/>
+</svg></div>
+<div class="clip bg-layer" data-start="17.83" data-duration="7.97" data-track-index="1" data-bgwin="ruang_keluarga_17.83" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
+<rect x="0" y="0" width="1080" height="1300" fill="#F0E2CF"/>
+<rect x="650" y="180" width="300" height="380" rx="18" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="6"/>
+<rect x="650" y="180" width="300" height="380" rx="18" fill="none" stroke="#D9BE9B" stroke-width="6"/>
+<line x1="800" y1="180" x2="800" y2="560" stroke="#D9BE9B" stroke-width="6"/>
+<line x1="650" y1="370" x2="950" y2="370" stroke="#D9BE9B" stroke-width="6"/>
+<rect x="130" y="260" width="170" height="230" rx="14" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="5"/>
+<circle cx="215" cy="330" r="42" fill="none" stroke="#C9A779" stroke-width="5"/>
+<path d="M190 400 L240 360 L270 400" stroke="#C9A779" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="1300" width="1080" height="620" fill="#C9A779"/>
+<rect x="0" y="1300" width="1080" height="18" fill="#B08F5E"/>
+<ellipse cx="540" cy="1620" rx="430" ry="90" fill="#B5835A" opacity="0.35"/>
+<rect x="60" y="1380" width="420" height="220" rx="36" fill="#263D72"/>
+<rect x="60" y="1380" width="420" height="60" rx="30" fill="#2F4A86"/>
+<rect x="760" y="1400" width="260" height="60" rx="16" fill="#8A6A45"/>
+<rect x="760" y="1460" width="260" height="120" rx="10" fill="#9C7B52"/>
+</svg></div>
+<div class="clip bg-layer" data-start="25.89" data-duration="12.21" data-track-index="1" data-bgwin="dapur_25.89" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<rect x="0" y="0" width="1080" height="1920" fill="#F2EDE6"/>
+<rect x="0" y="0" width="1080" height="900" fill="#E9E1D6"/>
+<g stroke="#D7CBB8" stroke-width="3">
+<line x1="0" y1="150" x2="1080" y2="150"/><line x1="0" y1="300" x2="1080" y2="300"/><line x1="0" y1="450" x2="1080" y2="450"/><line x1="0" y1="600" x2="1080" y2="600"/><line x1="0" y1="750" x2="1080" y2="750"/>
+<line x1="180" y1="0" x2="180" y2="900"/><line x1="360" y1="0" x2="360" y2="900"/><line x1="540" y1="0" x2="540" y2="900"/><line x1="720" y1="0" x2="720" y2="900"/><line x1="900" y1="0" x2="900" y2="900"/>
+</g>
+<rect x="650" y="250" width="280" height="340" rx="16" fill="#CFE3E6" opacity="0.6" stroke="#AEC9CC" stroke-width="6"/>
+<rect x="0" y="900" width="1080" height="140" fill="#B6834F"/>
+<rect x="0" y="1040" width="1080" height="880" fill="#8A6A45"/>
+<rect x="60" y="1080" width="280" height="300" rx="10" fill="#79563A" stroke="#5E4328" stroke-width="6"/>
+<rect x="380" y="1080" width="280" height="300" rx="10" fill="#79563A" stroke="#5E4328" stroke-width="6"/>
+<rect x="700" y="1080" width="280" height="300" rx="10" fill="#79563A" stroke="#5E4328" stroke-width="6"/>
+<circle cx="200" cy="1230" r="10" fill="#4A3522"/><circle cx="520" cy="1230" r="10" fill="#4A3522"/><circle cx="840" cy="1230" r="10" fill="#4A3522"/>
+<rect x="40" y="860" width="1000" height="48" rx="10" fill="#C9A779"/>
+</svg></div>
+<div class="clip bg-layer" data-start="38.18" data-duration="15" data-track-index="1" data-bgwin="ruang_keluarga_38.18" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
+<rect x="0" y="0" width="1080" height="1300" fill="#F0E2CF"/>
+<rect x="650" y="180" width="300" height="380" rx="18" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="6"/>
+<rect x="650" y="180" width="300" height="380" rx="18" fill="none" stroke="#D9BE9B" stroke-width="6"/>
+<line x1="800" y1="180" x2="800" y2="560" stroke="#D9BE9B" stroke-width="6"/>
+<line x1="650" y1="370" x2="950" y2="370" stroke="#D9BE9B" stroke-width="6"/>
+<rect x="130" y="260" width="170" height="230" rx="14" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="5"/>
+<circle cx="215" cy="330" r="42" fill="none" stroke="#C9A779" stroke-width="5"/>
+<path d="M190 400 L240 360 L270 400" stroke="#C9A779" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="1300" width="1080" height="620" fill="#C9A779"/>
+<rect x="0" y="1300" width="1080" height="18" fill="#B08F5E"/>
+<ellipse cx="540" cy="1620" rx="430" ry="90" fill="#B5835A" opacity="0.35"/>
+<rect x="60" y="1380" width="420" height="220" rx="36" fill="#263D72"/>
+<rect x="60" y="1380" width="420" height="60" rx="30" fill="#2F4A86"/>
+<rect x="760" y="1400" width="260" height="60" rx="16" fill="#8A6A45"/>
+<rect x="760" y="1460" width="260" height="120" rx="10" fill="#9C7B52"/>
+</svg></div>
+<div class="clip bg-layer" data-start="53.28" data-duration="11.22" data-track-index="1" data-bgwin="halaman_53.28" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<rect x="0" y="0" width="1080" height="1920" fill="#CFEAF2"/>
+<circle cx="860" cy="260" r="110" fill="#F7D97A"/>
+<rect x="0" y="1200" width="1080" height="720" fill="#8FBF77"/>
+<rect x="0" y="1180" width="1080" height="40" fill="#79A863"/>
+<g stroke="#6B8F56" stroke-width="10">
+<line x1="60" y1="1260" x2="60" y2="1420"/><line x1="220" y1="1240" x2="220" y2="1420"/><line x1="380" y1="1260" x2="380" y2="1420"/>
+<line x1="700" y1="1260" x2="700" y2="1420"/><line x1="860" y1="1240" x2="860" y2="1420"/><line x1="1020" y1="1260" x2="1020" y2="1420"/>
+</g>
+<line x1="20" y1="1300" x2="1060" y2="1300" stroke="#6B8F56" stroke-width="8"/>
+<circle cx="190" cy="980" r="95" fill="#6B8F71"/>
+<rect x="165" y="1060" width="50" height="160" fill="#8A6A45"/>
+<circle cx="150" cy="920" r="70" fill="#7FA081"/>
+<circle cx="250" cy="930" r="60" fill="#7FA081"/>
+</svg></div>
+<div class="clip bg-layer" data-start="64.71" data-duration="21.84" data-track-index="1" data-bgwin="ruang_keluarga_64.71" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
+<rect x="0" y="0" width="1080" height="1300" fill="#F0E2CF"/>
+<rect x="650" y="180" width="300" height="380" rx="18" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="6"/>
+<rect x="650" y="180" width="300" height="380" rx="18" fill="none" stroke="#D9BE9B" stroke-width="6"/>
+<line x1="800" y1="180" x2="800" y2="560" stroke="#D9BE9B" stroke-width="6"/>
+<line x1="650" y1="370" x2="950" y2="370" stroke="#D9BE9B" stroke-width="6"/>
+<rect x="130" y="260" width="170" height="230" rx="14" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="5"/>
+<circle cx="215" cy="330" r="42" fill="none" stroke="#C9A779" stroke-width="5"/>
+<path d="M190 400 L240 360 L270 400" stroke="#C9A779" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="1300" width="1080" height="620" fill="#C9A779"/>
+<rect x="0" y="1300" width="1080" height="18" fill="#B08F5E"/>
+<ellipse cx="540" cy="1620" rx="430" ry="90" fill="#B5835A" opacity="0.35"/>
+<rect x="60" y="1380" width="420" height="220" rx="36" fill="#263D72"/>
+<rect x="60" y="1380" width="420" height="60" rx="30" fill="#2F4A86"/>
+<rect x="760" y="1400" width="260" height="60" rx="16" fill="#8A6A45"/>
+<rect x="760" y="1460" width="260" height="120" rx="10" fill="#9C7B52"/>
+</svg></div>
+<div class="clip bg-layer" data-start="86.68" data-duration="5.61" data-track-index="1" data-bgwin="minimalist_cta_86.68" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<defs><linearGradient id="ctagrad" x1="0" y1="0" x2="0" y2="1" >
+<stop offset="0" stop-color="#F7EDE2"/><stop offset="1" stop-color="#EAD9C4"/>
+</linearGradient></defs>
+<rect x="0" y="0" width="1080" height="1920" fill="url(#ctagrad)"/>
+<circle cx="540" cy="860" r="420" fill="#E8926B" opacity="0.10"/>
+<circle cx="540" cy="860" r="300" fill="#E8926B" opacity="0.10"/>
+</svg></div>
+<div class="clip bg-layer" data-start="92.52" data-duration="4.71" data-track-index="1" data-bgwin="ruang_keluarga_92.52" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
+<rect x="0" y="0" width="1080" height="1300" fill="#F0E2CF"/>
+<rect x="650" y="180" width="300" height="380" rx="18" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="6"/>
+<rect x="650" y="180" width="300" height="380" rx="18" fill="none" stroke="#D9BE9B" stroke-width="6"/>
+<line x1="800" y1="180" x2="800" y2="560" stroke="#D9BE9B" stroke-width="6"/>
+<line x1="650" y1="370" x2="950" y2="370" stroke="#D9BE9B" stroke-width="6"/>
+<rect x="130" y="260" width="170" height="230" rx="14" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="5"/>
+<circle cx="215" cy="330" r="42" fill="none" stroke="#C9A779" stroke-width="5"/>
+<path d="M190 400 L240 360 L270 400" stroke="#C9A779" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="1300" width="1080" height="620" fill="#C9A779"/>
+<rect x="0" y="1300" width="1080" height="18" fill="#B08F5E"/>
+<ellipse cx="540" cy="1620" rx="430" ry="90" fill="#B5835A" opacity="0.35"/>
+<rect x="60" y="1380" width="420" height="220" rx="36" fill="#263D72"/>
+<rect x="60" y="1380" width="420" height="60" rx="30" fill="#2F4A86"/>
+<rect x="760" y="1400" width="260" height="60" rx="16" fill="#8A6A45"/>
+<rect x="760" y="1460" width="260" height="120" rx="10" fill="#9C7B52"/>
+</svg></div>
+<div class="clip lighting-layer" data-start="0" data-duration="97.23" data-track-index="5" id="lighting" style="z-index:6;"></div>
+<div class="clip character-layer" data-start="0" data-duration="97.23" data-track-index="10" id="ayah_layer" style="z-index:10;"><svg viewBox="-100 0 1000 1100">
+  <title>Harvey - HyperFrames SVG rig v4</title>
+  <g id="ayah_character" data-svg-origin="400 1062" fill="none" stroke="#17151A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="ayah_shadow" data-svg-origin="400 1062" stroke="none">
+      <ellipse cx="400" cy="1062" rx="190" ry="18" fill="#17151A" opacity="0.2" />
+    </g>
+    <g id="ayah_legs" data-svg-origin="400 620">
+      <g id="ayah_leg_left" data-svg-origin="351 630">
+        <path d="M306 608 L397 610 L391 835 L305 835Z" fill="#171922" />
+        <path d="M321 625 L325 810" stroke="#30333E" stroke-width="4" />
+        <g id="ayah_shin_left" data-svg-origin="348 830">
+          <path d="M305 814 L391 814 L387 1018 L302 1018Z" fill="#11141C" />
+          <path d="M323 835 L320 991" stroke="#30333E" stroke-width="4" />
+          <circle cx="348" cy="830" r="20" fill="#171922" />
+          <g id="ayah_foot_left" data-svg-origin="345 1010">
+            <path d="M303 1000 C324 1008 363 1008 387 999 L397 1043 C400 1054 389 1062 374 1062 L286 1062 C273 1062 269 1053 278 1041Z" fill="#090B10" />
+            <path d="M287 1045 L390 1045" stroke="#555B68" stroke-width="4" />
+          </g>
+        </g>
+      </g>
+      <g id="ayah_leg_right" data-svg-origin="449 630">
+        <path d="M402 610 L493 608 L496 835 L407 835Z" fill="#1C1E28" />
+        <path d="M477 625 L474 810" stroke="#30333E" stroke-width="4" />
+        <g id="ayah_shin_right" data-svg-origin="451 830">
+          <path d="M407 814 L496 814 L500 1018 L411 1018Z" fill="#11141C" />
+          <path d="M475 835 L480 991" stroke="#30333E" stroke-width="4" />
+          <circle cx="451" cy="830" r="20" fill="#1C1E28" />
+          <g id="ayah_foot_right" data-svg-origin="453 1010">
+            <path d="M411 1000 C435 1008 474 1008 496 999 L518 1041 C526 1054 516 1062 501 1062 L411 1062 C397 1062 394 1053 399 1042Z" fill="#090B10" />
+            <path d="M405 1045 L514 1045" stroke="#555B68" stroke-width="4" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="ayah_torso" data-svg-origin="400 620">
+      <path d="M300 352 C330 330 365 320 400 320 C440 320 476 332 505 354 L560 390 L536 638 C490 663 310 663 264 638 L240 390Z" fill="#10131B" />
+      <path d="M300 360 C333 337 367 329 400 329 C435 329 469 339 500 360 L473 430 L327 430Z" fill="#171C28" />
+      <path d="M340 355 L315 632 M460 355 L485 632" stroke="#343B4A" stroke-width="5" />
+      <path d="M393 365 L393 640 M407 365 L407 640" stroke="#697080" stroke-width="3" />
+      <path d="M330 426 C360 445 440 445 470 426" stroke="#252B38" stroke-width="5" />
+      <path d="M270 615 Q400 642 530 615" stroke="#303746" stroke-width="5" />
+      <path d="M380 355 L400 392 L420 355" fill="#090B10" />
+      <g id="ayah_neck" data-svg-origin="400 320">
+        <path d="M358 265 L442 265 L450 354 C430 378 370 378 350 354Z" fill="#D99B78" />
+        <path d="M365 320 Q400 346 435 320" stroke="#B87960" stroke-width="4" />
+        <g id="ayah_head" data-svg-origin="400 310">
+          <g id="ayah_ears" data-svg-origin="400 200">
+            <path d="M306 166 C277 143 263 176 275 222 C284 252 304 257 319 236Z" fill="#D99B78" />
+            <path d="M494 166 C523 143 537 176 525 222 C516 252 496 257 481 236Z" fill="#D99B78" />
+            <path d="M286 190 Q301 180 307 210 M514 190 Q499 180 493 210" stroke="#A96E57" stroke-width="4" />
+          </g>
+          <g id="ayah_hair_back" data-svg-origin="400 150">
+            <path d="M293 188 C278 112 314 47 393 38 C477 27 525 91 510 190 L489 231 L307 231Z" fill="#111016" />
+          </g>
+          <g id="ayah_face" data-svg-origin="400 180">
+            <path d="M303 142 C308 84 350 62 400 62 C457 62 493 91 497 150 L489 230 C483 286 446 321 400 325 C354 321 317 286 311 230Z" fill="#E5A782" />
+            <path d="M319 245 C337 281 364 301 400 303 C437 301 465 280 481 245" stroke="#D18F70" stroke-width="3" />
+            <path d="M326 155 Q354 142 382 153 M418 153 Q447 141 474 155" stroke="#C8876A" stroke-width="3" opacity="0.6" />
+          </g>
+          <g id="ayah_eyebrows" data-svg-origin="400 150">
+            <g id="ayah_eyebrows_neutral" opacity="1">
+              <path d="M331 158 Q354 139 382 151" stroke="#211A18" stroke-width="11" />
+              <path d="M419 151 Q448 137 473 158" stroke="#211A18" stroke-width="11" />
+            </g>
+            <g id="ayah_eyebrows_up" opacity="0">
+              <path d="M331 145 Q355 119 382 140" stroke="#211A18" stroke-width="11" />
+              <path d="M419 140 Q448 118 473 145" stroke="#211A18" stroke-width="11" />
+            </g>
+            <g id="ayah_eyebrows_down" opacity="0">
+              <path d="M331 165 Q355 153 382 165" stroke="#211A18" stroke-width="11" />
+              <path d="M419 165 Q448 153 473 165" stroke="#211A18" stroke-width="11" />
+            </g>
+          </g>
+          <g id="ayah_eyes" data-svg-origin="400 190">
+            <g id="ayah_eye_left" data-svg-origin="356 190">
+              <g id="ayah_eyes_open" opacity="1">
+                <path id="ayah_sclera_left" d="M326 188 Q355 158 384 188 Q357 219 326 188Z" fill="#FFF8F0" />
+                <ellipse id="ayah_pupil_left" cx="356" cy="188" rx="12" ry="16" fill="#30221D" stroke="none" />
+                <circle cx="361" cy="181" r="4" fill="#FFFFFF" stroke="none" />
+              </g>
+              <g id="ayah_eyes_half" opacity="0">
+                <path d="M326 188 Q355 174 384 188 Q357 204 326 188Z" fill="#FFF8F0" />
+                <ellipse cx="356" cy="188" rx="12" ry="9" fill="#30221D" stroke="none" />
+              </g>
+              <g id="ayah_eyes_closed" opacity="0">
+                <path d="M327 190 Q355 205 383 190" fill="none" stroke="#39251F" stroke-width="7" />
+              </g>
+            </g>
+            <g id="ayah_eye_right" data-svg-origin="444 190">
+              <g id="ayah_eyes_open_right" opacity="1">
+                <path id="ayah_sclera_right" d="M416 188 Q445 158 474 188 Q447 219 416 188Z" fill="#FFF8F0" />
+                <ellipse id="ayah_pupil_right" cx="444" cy="188" rx="12" ry="16" fill="#30221D" stroke="none" />
+                <circle cx="449" cy="181" r="4" fill="#FFFFFF" stroke="none" />
+              </g>
+              <g id="ayah_eyes_half_right" opacity="0">
+                <path d="M416 188 Q445 174 474 188 Q447 204 416 188Z" fill="#FFF8F0" />
+                <ellipse cx="444" cy="188" rx="12" ry="9" fill="#30221D" stroke="none" />
+              </g>
+              <g id="ayah_eyes_closed_right" opacity="0">
+                <path d="M417 190 Q445 205 473 190" fill="none" stroke="#39251F" stroke-width="7" />
+              </g>
+            </g>
+          </g>
+          <g id="ayah_nose" data-svg-origin="400 220">
+            <path d="M397 190 C393 213 384 235 389 242 C396 250 412 250 419 241" fill="none" stroke="#B97860" stroke-width="5" />
+            <path d="M389 244 Q400 250 411 244" stroke="#A96855" stroke-width="4" />
+          </g>
+          <g id="ayah_mouth" data-svg-origin="400 270">
+            <g id="ayah_mouth_neutral" opacity="1">
+              <path d="M369 272 Q400 282 431 272" stroke="#8F4E4C" stroke-width="6" />
+              <path d="M379 274 Q400 279 421 274" stroke="#C66E6E" stroke-width="3" />
+            </g>
+            <g id="ayah_mouth_open" opacity="0">
+              <path d="M374 269 Q400 300 426 269 Q423 310 400 310 Q377 307 374 269Z" fill="#682D36" />
+              <path d="M383 278 Q400 284 417 278" stroke="#F3C3B4" stroke-width="5" />
+            </g>
+            <g id="ayah_mouth_smile" opacity="0">
+              <path d="M366 269 Q400 305 434 269" stroke="#8F4E4C" stroke-width="7" />
+              <path d="M380 282 Q400 291 420 282" stroke="#F4D0C3" stroke-width="4" />
+            </g>
+            <g id="ayah_mouth_talking" opacity="0">
+              <path d="M378 270 Q400 291 422 270 Q420 296 400 298 Q380 296 378 270Z" fill="#733640" />
+              <path d="M387 278 Q400 283 413 278" stroke="#F5D2C4" stroke-width="4" />
+            </g>
+            <g id="ayah_mouth_surprised" opacity="0">
+              <ellipse cx="400" cy="282" rx="13" ry="20" fill="#6E3038" />
+            </g>
+            <g id="ayah_mouth_A" opacity="0">
+              <ellipse cx="400" cy="282" rx="20" ry="17" fill="#6E3038" />
+            </g>
+            <g id="ayah_mouth_E" opacity="0">
+              <path d="M374 278 Q400 266 426 278 Q400 296 374 278Z" fill="#6E3038" />
+            </g>
+            <g id="ayah_mouth_O" opacity="0">
+              <ellipse cx="400" cy="282" rx="12" ry="19" fill="#6E3038" />
+            </g>
+            <g id="ayah_mouth_M" opacity="0">
+              <path d="M372 277 Q400 286 428 277" stroke="#8F4E4C" stroke-width="8" />
+            </g>
+          </g>
+          <g id="ayah_hair_front" data-svg-origin="400 90">
+            <path d="M299 173 C288 123 302 78 345 57 C379 28 445 35 478 65 C500 83 510 117 503 155 C484 127 465 111 439 105 C405 96 376 104 350 125 C331 140 318 160 299 173Z" fill="#111016" />
+            <path d="M311 139 C338 78 393 56 449 70 C415 68 382 91 363 111 C347 127 331 140 311 151Z" fill="#29242A" stroke="none" />
+            <path d="M330 106 Q377 56 440 62 M350 125 Q400 77 472 91 M375 139 Q426 95 487 116" fill="none" stroke="#48434B" stroke-width="5" />
+            <path d="M307 165 Q302 132 323 101" fill="none" stroke="#08090D" stroke-width="8" />
+          </g>
+        </g>
+      </g>
+      <g id="ayah_arm_right" data-svg-origin="511 380">
+        <g id="ayah_upperarm_right" data-svg-origin="511 380">
+          <path d="M510 365 C555 372 578 404 585 455 L602 565 C605 592 589 608 568 608 C548 608 537 593 533 570 L508 465 C498 425 489 393 488 378Z" fill="#10131B" />
+          <path d="M524 392 C549 418 553 455 559 490" stroke="#303847" stroke-width="4" />
+          <circle cx="511" cy="380" r="19" fill="#10131B" />
+          <g id="ayah_forearm_right" data-svg-origin="570 588">
+            <path d="M568 580 C589 573 607 584 610 606 L626 690 C631 715 618 732 596 733 C575 733 565 719 561 698 L545 625 C540 604 547 588 568 580Z" fill="#10131B" />
+            <path d="M576 603 C586 628 592 660 599 690" stroke="#303847" stroke-width="4" />
+            <g id="ayah_hand_right" data-svg-origin="594 710">
+              <path d="M584 710 C592 696 610 699 615 715 L620 742 C624 758 614 776 600 780 C584 784 574 772 574 756 L572 732Z" fill="#D99B78" />
+              <path d="M589 728 L592 755 M603 726 L606 751" stroke="#A96E57" stroke-width="3" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g id="ayah_arm_left" data-svg-origin="289 380">
+        <g id="ayah_upperarm_left" data-svg-origin="289 380">
+          <path d="M290 365 C245 372 222 404 215 455 L198 565 C195 592 211 608 232 608 C252 608 263 593 267 570 L292 465 C302 425 311 393 312 378Z" fill="#10131B" />
+          <path d="M276 392 C251 418 247 455 241 490" stroke="#303847" stroke-width="4" />
+          <circle cx="289" cy="380" r="19" fill="#10131B" />
+          <g id="ayah_forearm_left" data-svg-origin="230 588">
+            <path d="M232 580 C211 573 193 584 190 606 L174 690 C169 715 182 732 204 733 C225 733 235 719 239 698 L255 625 C260 604 253 588 232 580Z" fill="#10131B" />
+            <path d="M224 603 C214 628 208 660 201 690" stroke="#303847" stroke-width="4" />
+            <g id="ayah_hand_left" data-svg-origin="206 710">
+              <path d="M216 710 C208 696 190 699 185 715 L180 742 C176 758 186 776 200 780 C216 784 226 772 226 756 L228 732Z" fill="#D99B78" />
+              <path d="M211 728 L208 755 M197 726 L194 751" stroke="#A96E57" stroke-width="3" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg></div>
+<div class="clip character-layer" data-start="0" data-duration="97.23" data-track-index="11" id="istri_layer" style="z-index:10;"><svg viewBox="-100 0 1000 1100">
+<title id="istri_title">Wanita berhijab — karakter rig 2D</title><desc id="istri_desc">Karakter kartun wanita berhijab dusty pink, berdiri netral, dengan layer rig untuk animasi GSAP.</desc>
+<defs><clipPath id="istri_clip_eye_left"><path d="M306 185 Q349 151 391 185 Q350 220 306 185Z"/></clipPath><clipPath id="istri_clip_eye_right"><path d="M409 185 Q451 151 494 185 Q451 220 409 185Z"/></clipPath></defs>
+<g id="istri_character" data-svg-origin="400 1062" fill="none" stroke="#3A3035" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <g id="istri_shadow" data-svg-origin="400 1062" stroke="none"><ellipse cx="400" cy="1063" rx="190" ry="20" fill="#332B30" opacity="0.20"/></g>
+  <g id="istri_legs" data-svg-origin="400 620" stroke-width="6">
+    <g id="istri_leg_left" data-svg-origin="340 620">
+      <path d="M318 605 Q365 594 394 617 L390 827 L315 827 L302 654Z" fill="#39323A"/>
+      <g id="istri_shin_left" data-svg-origin="340 840">
+        <path d="M315 805 L390 805 L385 1012 Q351 1030 315 1012Z" fill="#39323A"/>
+        <g id="istri_foot_left" data-svg-origin="340 1030">
+          <path d="M322 1002 Q351 1012 382 1003 L390 1038 Q390 1056 370 1060 L293 1062 Q281 1057 288 1044 L309 1016Z" fill="#262329"/>
+          <path d="M294 1048 Q336 1054 385 1046" fill="none" stroke="#151419" stroke-width="4"/>
+        </g>
+      </g>
+    </g>
+    <g id="istri_leg_right" data-svg-origin="460 620">
+      <path d="M406 617 Q443 594 489 605 L505 654 L492 827 L417 827Z" fill="#39323A"/>
+      <g id="istri_shin_right" data-svg-origin="460 840">
+        <path d="M417 805 L492 805 L492 1012 Q455 1030 420 1012Z" fill="#39323A"/>
+        <g id="istri_foot_right" data-svg-origin="460 1030">
+          <path d="M421 1003 Q452 1012 483 1002 L505 1017 L525 1044 Q531 1057 517 1060 L440 1062 Q419 1058 416 1038Z" fill="#262329"/>
+          <path d="M419 1046 Q465 1054 521 1048" fill="none" stroke="#151419" stroke-width="4"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="istri_torso" data-svg-origin="400 620">
+  <g id="istri_arm_right" data-svg-origin="500 370">
+    <g id="istri_upperarm_right" data-svg-origin="500 370">
+      <path d="M505 365 Q555 365 573 408 L602 548 Q607 576 582 584 Q555 591 546 565 L510 445 Q493 414 478 405Z" fill="#DDAEAE"/>
+      <path d="M505 365 Q555 365 573 408 L602 548 Q607 576 582 584" fill="none"/>
+      <ellipse cx="506" cy="385" rx="31" ry="29" fill="#DDAEAE" stroke="none"/>
+      <g id="istri_forearm_right" data-svg-origin="574 560">
+      <path d="M555 555 Q575 540 594 554 L626 733 Q631 758 606 765 Q581 771 573 746 L540 585Z" fill="#DDAEAE"/>
+      <ellipse cx="600" cy="746" rx="25" ry="20" fill="#DDAEAE" stroke="none"/>
+        <g id="istri_hand_right" data-svg-origin="600 745">
+      <path d="M581 744 Q592 726 611 735 Q629 745 623 767 L617 795 Q611 814 592 811 Q573 808 574 789Z" fill="#E9B9B5"/>
+      <path d="M592 764 Q600 778 594 794" fill="none" stroke="#B97E7A" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+    <path d="M300 348 Q340 326 400 326 Q460 326 500 348 Q550 372 566 442 L548 638 Q475 666 400 666 Q325 666 252 638 L234 442 Q250 372 300 348Z" fill="#DDAEAE"/>
+    <path d="M300 365 Q400 390 500 365" fill="none" stroke="#F5D6D2" stroke-width="7"/>
+    <path d="M252 638 Q400 661 548 638" fill="none" stroke="#B98587" stroke-width="4"/>
+    <path d="M365 398 Q400 414 435 398" fill="none" stroke="#F0C8C4" stroke-width="4"/>
+  <g id="istri_arm_left" data-svg-origin="300 370">
+    <g id="istri_upperarm_left" data-svg-origin="300 370">
+      <path d="M295 365 Q245 365 227 408 L198 548 Q193 576 218 584 Q245 591 254 565 L290 445 Q307 414 322 405Z" fill="#DDAEAE"/>
+      <ellipse cx="294" cy="385" rx="31" ry="29" fill="#DDAEAE" stroke="none"/>
+      <path d="M227 408 L198 548 Q193 576 218 584" fill="none"/>
+      <g id="istri_forearm_left" data-svg-origin="226 560">
+      <path d="M245 555 Q225 540 206 554 L174 733 Q169 758 194 765 Q219 771 227 746 L260 585Z" fill="#DDAEAE"/>
+      <ellipse cx="200" cy="746" rx="25" ry="20" fill="#DDAEAE" stroke="none"/>
+        <g id="istri_hand_left" data-svg-origin="200 745">
+      <path d="M219 744 Q208 726 189 735 Q171 745 177 767 L183 795 Q189 814 208 811 Q227 808 226 789Z" fill="#E9B9B5"/>
+      <path d="M208 764 Q200 778 206 794" fill="none" stroke="#C98E89" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="istri_neck" data-svg-origin="400 320">
+    <path d="M355 267 L445 267 L450 356 Q400 382 350 356Z" fill="#E9B9B5"/>
+  <g id="istri_head" data-svg-origin="400 310">
+    <g id="istri_ears" data-svg-origin="400 200">
+      <path d="M276 174 Q242 160 245 205 Q248 238 282 238Z" fill="#E9B9B5"/>
+      <path d="M524 174 Q558 160 555 205 Q552 238 518 238Z" fill="#E9B9B5"/>
+      <path d="M260 198 Q271 187 278 211 M540 198 Q529 187 522 211" fill="none" stroke="#C98E89" stroke-width="4"/>
+    </g>
+    <g id="istri_hair_back" data-svg-origin="400 180">
+      <path d="M253 168 Q242 45 400 30 Q558 45 547 168 Q553 235 538 300 L262 300 Q247 235 253 168Z" fill="#211B20"/>
+    </g>
+    <g id="istri_hijab_under" data-svg-origin="400 330"><path d="M280 250 L520 250 Q535 300 540 340 Q522 398 463 428 Q396 449 330 414 Q302 393 290 343 Q282 300 280 250Z" fill="#D8B5C0" stroke="none"/></g>
+    <g id="istri_face" data-svg-origin="400 190">
+      <path d="M279 135 Q300 75 400 75 Q500 75 521 135 L514 236 Q506 298 456 326 Q400 355 344 326 Q294 298 286 236Z" fill="#E9B9B5"/>
+      <path d="M296 251 Q310 302 355 325 Q400 345 445 325 Q490 302 504 251" fill="none" stroke="#D99E99" stroke-width="3" opacity="0.65"/>
+    </g>
+    <g id="istri_eyebrows" data-svg-origin="400 145">
+      <g id="istri_eyebrows_neutral" opacity="1" stroke="#49363A" stroke-width="9"><path d="M315 151 Q350 130 382 148"/><path d="M418 148 Q450 130 485 151"/></g>
+      <g id="istri_eyebrows_up" opacity="0" stroke="#49363A" stroke-width="9"><path d="M315 140 Q350 111 382 140"/><path d="M418 140 Q450 111 485 140"/></g>
+      <g id="istri_eyebrows_down" opacity="0" stroke="#49363A" stroke-width="9"><path d="M315 160 Q350 145 382 160"/><path d="M418 160 Q450 145 485 160"/></g>
+    </g>
+    <g id="istri_eyes" data-svg-origin="400 185">
+      <g id="istri_eyes_open" opacity="1">
+        <g id="istri_eye_left" data-svg-origin="350 184">
+          <path id="istri_sclera_left" d="M306 185 Q349 151 391 185 Q350 220 306 185Z" fill="#FFF9F3" stroke="#49363A" stroke-width="5"/>
+          <g clip-path="url(#istri_clip_eye_left)"><g id="istri_pupil_left" data-svg-origin="350 184"><ellipse cx="350" cy="184" rx="17" ry="21" fill="#30252A" stroke="none"/><circle cx="356" cy="176" r="6" fill="#FFFFFF" stroke="none"/></g></g>
+          <path d="M310 179 Q349 150 387 179" fill="none" stroke="#49363A" stroke-width="5"/>
+        </g>
+        <g id="istri_eye_right" data-svg-origin="451 184">
+          <path id="istri_sclera_right" d="M409 185 Q451 151 494 185 Q451 220 409 185Z" fill="#FFF9F3" stroke="#49363A" stroke-width="5"/>
+          <g clip-path="url(#istri_clip_eye_right)"><g id="istri_pupil_right" data-svg-origin="451 184"><ellipse cx="451" cy="184" rx="17" ry="21" fill="#30252A" stroke="none"/><circle cx="457" cy="176" r="6" fill="#FFFFFF" stroke="none"/></g></g>
+          <path d="M413 179 Q451 150 490 179" fill="none" stroke="#49363A" stroke-width="5"/>
+        </g>
+      </g>
+      <g id="istri_eyes_half" opacity="0"><path d="M307 184 Q349 165 391 184 M409 184 Q451 165 494 184" fill="none" stroke="#49363A" stroke-width="9"/><path d="M307 185 Q349 201 391 185 M409 185 Q451 201 494 185" fill="none" stroke="#49363A" stroke-width="4"/></g>
+      <g id="istri_eyes_closed" opacity="0"><path d="M310 184 Q350 207 389 184 M412 184 Q451 207 491 184" fill="none" stroke="#49363A" stroke-width="8"/></g>
+    </g>
+    <g id="istri_nose" data-svg-origin="400 210">
+      <path d="M397 193 Q389 222 382 239 Q399 250 418 239" fill="none" stroke="#C98E89" stroke-width="4"/>
+      <path d="M390 243 Q400 248 410 243" fill="none" stroke="#B97E7A" stroke-width="3"/>
+    </g>
+    <g id="istri_mouth" data-svg-origin="400 275">
+      <g id="istri_mouth_neutral" opacity="1"><path d="M355 278 Q400 289 445 278" fill="none" stroke="#A84F59" stroke-width="7"/></g>
+      <g id="istri_mouth_open" opacity="0"><path d="M360 274 Q400 310 440 274 Q435 316 400 317 Q365 316 360 274Z" fill="#8D3945"/><path d="M374 284 Q400 294 426 284" fill="none" stroke="#F3B5B2" stroke-width="5"/></g>
+      <g id="istri_mouth_smile" opacity="0"><path d="M351 273 Q400 322 449 273 Q441 319 400 321 Q359 319 351 273Z" fill="#B95D66"/><path d="M365 280 Q400 294 435 280" fill="none" stroke="#F7D4D0" stroke-width="5"/></g>
+      <g id="istri_mouth_talking" opacity="0"><path d="M365 276 Q400 300 435 276 Q429 308 400 309 Q371 308 365 276Z" fill="#8D3945"/></g>
+      <g id="istri_mouth_surprised" opacity="0"><ellipse cx="400" cy="291" rx="17" ry="25" fill="#8D3945"/><ellipse cx="400" cy="283" rx="9" ry="5" fill="#F4B9B4" stroke="none"/></g>
+      <g id="istri_mouth_A" opacity="0"><ellipse cx="400" cy="292" rx="24" ry="20" fill="#8D3945"/></g>
+      <g id="istri_mouth_E" opacity="0"><path d="M365 281 Q400 301 435 281 Q400 313 365 281Z" fill="#8D3945"/></g>
+      <g id="istri_mouth_O" opacity="0"><ellipse cx="400" cy="291" rx="15" ry="23" fill="#8D3945"/></g>
+      <g id="istri_mouth_M" opacity="0"><path d="M360 282 Q400 292 440 282" fill="none" stroke="#A84F59" stroke-width="9"/></g>
+    </g>
+    <g id="istri_headwear" data-svg-origin="400 40">
+      <path d="M239 173 Q225 45 400 25 Q575 45 561 173 Q545 139 523 124 Q493 76 400 77 Q307 76 277 124 Q255 139 239 173Z" fill="#D8B5C0"/>
+      <path d="M239 173 Q255 125 278 111 Q302 83 337 77 Q298 117 290 183 Q275 267 295 333 Q304 365 339 391 Q278 382 251 338 Q225 288 239 173Z" fill="#D8B5C0"/>
+      <path d="M561 173 Q545 125 522 111 Q498 83 463 77 Q502 117 510 183 Q525 267 505 333 Q496 365 461 391 Q522 382 549 338 Q575 288 561 173Z" fill="#D8B5C0"/>
+      <path d="M278 112 Q301 72 354 67 Q400 62 446 67 Q499 72 522 112" fill="none" stroke="#EBCFD5" stroke-width="7"/>
+      <path d="M530 141 Q552 219 537 297 Q528 348 485 382" fill="none" stroke="#C69EAA" stroke-width="5"/>
+      <path d="M278 149 Q262 237 281 311" fill="none" stroke="#EBCFD5" stroke-width="5"/>
+      <path d="M290 343 Q350 411 420 408 Q493 402 540 340 Q522 398 463 428 Q396 449 330 414 Q302 393 290 343Z" fill="#D8B5C0"/>
+      <path d="M320 370 Q400 425 490 370" fill="none" stroke="#C69EAA" stroke-width="4"/>
+    </g>
+  </g>
+  </g>
+  </g>
+</g>
+</svg></div>
+<div class="clip character-layer" data-start="0" data-duration="97.23" data-track-index="12" id="anak_layer" style="z-index:10;"><svg viewBox="-100 0 1000 1100">
+<title id="anak_title">Anak Alby — modular 2D character rig</title><desc id="anak_desc">A ten-year-old boy with short black hair, yellow shirt, navy shorts and white-blue sneakers. Flat vector artwork with modular facial and body groups.</desc>
+<g id="anak_character" data-svg-origin="400 1062">
+  <g id="anak_shadow" data-svg-origin="400 1062" fill="#18233A" stroke="none" opacity="0.16"><ellipse cx="400" cy="1063" rx="178" ry="19"/></g>
+  <g id="anak_body" data-svg-origin="400 610">
+    <g id="anak_legs" data-svg-origin="400 620">
+      <g id="anak_leg_left" data-svg-origin="340 620">
+        <path id="anak_shorts_left" d="M337 570 L405 575 L399 700 L388 739 Q367 752 337 735 L326 700 Z" fill="#263D72" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+        <path id="anak_thigh_left" d="M340 695 Q365 704 390 694 L384 838 Q380 862 355 862 Q332 857 331 835 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+        <g id="anak_shin_left" data-svg-origin="350 842">
+          <path d="M334 840 Q359 850 382 838 L378 1000 Q365 1016 341 1004 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+          <g id="anak_foot_left" data-svg-origin="350 1030">
+            <path d="M340 988 Q360 997 378 987 L388 1021 Q411 1027 420 1047 Q422 1060 408 1062 L318 1062 Q307 1057 314 1043 L331 1024 Z" fill="#F7F7F2" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M316 1048 Q358 1055 418 1047 L420 1058 Q413 1062 405 1062 L319 1062 Q309 1061 316 1048Z" fill="#4B78B8" stroke="#17243D" stroke-width="4"/>
+            <path d="M350 1017 L378 1025 M346 1028 L376 1036" fill="none" stroke="#4B78B8" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+      <g id="anak_leg_right" data-svg-origin="460 620">
+        <path id="anak_shorts_right" d="M395 575 L463 570 L474 700 L464 735 Q435 752 412 739 L401 700 Z" fill="#263D72" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+        <path id="anak_thigh_right" d="M412 694 Q438 704 463 695 L469 835 Q467 859 443 862 Q418 862 414 838 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+        <g id="anak_shin_right" data-svg-origin="450 842">
+          <path d="M414 838 Q438 850 466 840 L474 1001 Q457 1016 434 1004 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+          <g id="anak_foot_right" data-svg-origin="460 1030">
+            <path d="M434 988 Q455 997 474 987 L485 1023 Q510 1028 518 1047 Q521 1060 506 1062 L417 1062 Q406 1057 413 1043 L426 1024 Z" fill="#F7F7F2" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M414 1048 Q462 1055 516 1047 L518 1058 Q511 1062 503 1062 L418 1062 Q408 1061 414 1048Z" fill="#4B78B8" stroke="#17243D" stroke-width="4"/>
+            <path d="M447 1017 L475 1025 M443 1028 L473 1036" fill="none" stroke="#4B78B8" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="anak_torso" data-svg-origin="400 610">
+      <path id="anak_shirt_body" d="M321 300 Q350 278 380 278 L420 278 Q453 281 480 300 L512 553 Q514 590 482 607 Q400 631 318 607 Q286 590 289 553 Z" fill="#F2C94C" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M370 294 Q400 309 430 294" fill="none" stroke="#D9A92F" stroke-width="5" stroke-linecap="round"/>
+      <path d="M400 325 L400 564" fill="none" stroke="#D9A92F" stroke-width="3" opacity="0.65"/>
+      <path d="M339 430 Q355 422 371 430 M429 430 Q445 422 461 430" fill="none" stroke="#E3B53A" stroke-width="4" stroke-linecap="round"/>
+      <path id="anak_shirt_hem" d="M304 578 Q400 602 497 578" fill="none" stroke="#17243D" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="anak_neck" data-svg-origin="400 280">
+      <path d="M367 218 L433 218 L438 306 Q400 331 362 306 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+    <g id="anak_head" data-svg-origin="400 230">
+      <g id="anak_ears" data-svg-origin="400 165">
+        <path d="M278 148 Q245 130 248 174 Q251 208 286 208 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6"/>
+        <path d="M522 148 Q555 130 552 174 Q549 208 514 208 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6"/>
+        <path d="M263 169 Q273 157 281 177 M537 169 Q527 157 519 177" fill="none" stroke="#D99F7F" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g id="anak_hair_back" data-svg-origin="400 140"><path d="M276 167 Q252 76 326 57 Q402 22 478 57 Q550 83 524 175 L508 210 L291 210 Z" fill="#202333" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/></g>
+      <g id="anak_face" data-svg-origin="400 180">
+        <path d="M285 132 Q285 75 344 66 Q400 51 456 66 Q515 76 515 132 L506 206 Q497 270 443 292 Q400 310 357 292 Q303 270 294 206 Z" fill="#F4C9A8" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M312 222 Q329 236 348 225 M452 225 Q472 236 489 222" fill="none" stroke="#E9AE91" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+      </g>
+      <g id="anak_eyebrows" data-svg-origin="400 130">
+        <g id="anak_eyebrows_neutral" data-svg-origin="400 130" opacity="1" fill="none" stroke="#202333" stroke-width="9" stroke-linecap="round"><path d="M326 137 Q350 124 374 137"/><path d="M426 137 Q450 124 474 137"/></g>
+        <g id="anak_eyebrows_up" data-svg-origin="400 130" opacity="0" fill="none" stroke="#202333" stroke-width="9" stroke-linecap="round"><path d="M326 126 Q350 104 374 126"/><path d="M426 126 Q450 104 474 126"/></g>
+        <g id="anak_eyebrows_down" data-svg-origin="400 130" opacity="0" fill="none" stroke="#202333" stroke-width="9" stroke-linecap="round"><path d="M326 145 Q350 153 374 139"/><path d="M426 139 Q450 153 474 145"/></g>
+      </g>
+      <g id="anak_eyes" data-svg-origin="400 166">
+        <g id="anak_eye_left" data-svg-origin="350 166">
+          <g id="anak_eyes_open_left" data-svg-origin="350 170" opacity="1"><ellipse cx="350" cy="170" rx="19" ry="24" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="354" cy="174" rx="9" ry="13" fill="#3A536E"/><ellipse cx="357" cy="169" rx="4" ry="5" fill="#FFFFFF" stroke="none"/></g>
+          <g id="anak_eyes_half_left" data-svg-origin="350 170" opacity="0"><path d="M331 169 Q350 183 369 169" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="353" cy="173" rx="8" ry="8" fill="#3A536E"/></g>
+          <g id="anak_eyes_closed_left" data-svg-origin="350 170" opacity="0"><path d="M331 171 Q350 183 369 171" fill="none" stroke="#17243D" stroke-width="6" stroke-linecap="round"/></g>
+        </g>
+        <g id="anak_eye_right" data-svg-origin="450 166">
+          <g id="anak_eyes_open_right" data-svg-origin="450 170" opacity="1"><ellipse cx="450" cy="170" rx="19" ry="24" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="454" cy="174" rx="9" ry="13" fill="#3A536E"/><ellipse cx="457" cy="169" rx="4" ry="5" fill="#FFFFFF" stroke="none"/></g>
+          <g id="anak_eyes_half_right" data-svg-origin="450 170" opacity="0"><path d="M431 169 Q450 183 469 169" fill="#FFFFFF" stroke="#17243D" stroke-width="5"/><ellipse cx="453" cy="173" rx="8" ry="8" fill="#3A536E"/></g>
+          <g id="anak_eyes_closed_right" data-svg-origin="450 170" opacity="0"><path d="M431 171 Q450 183 469 171" fill="none" stroke="#17243D" stroke-width="6" stroke-linecap="round"/></g>
+        </g>
+      </g>
+      <g id="anak_nose" data-svg-origin="400 194"><path d="M395 179 Q389 204 400 207 Q411 208 415 199" fill="none" stroke="#D99F7F" stroke-width="5" stroke-linecap="round"/></g>
+      <g id="anak_mouth" data-svg-origin="400 246">
+        <g id="anak_mouth_neutral" data-svg-origin="400 250" opacity="1"><path d="M378 250 Q400 258 422 250" fill="none" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/></g>
+        <g id="anak_mouth_open" data-svg-origin="400 250" opacity="0"><path d="M380 244 Q400 235 420 244 Q420 269 400 270 Q380 269 380 244Z" fill="#713C45" stroke="#17243D" stroke-width="4"/><path d="M387 246 Q400 241 413 246" fill="none" stroke="#FFFFFF" stroke-width="4"/></g>
+        <g id="anak_mouth_smile" data-svg-origin="400 250" opacity="0"><path d="M372 244 Q400 277 428 244" fill="#FFFFFF" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/></g>
+        <g id="anak_mouth_talking" data-svg-origin="400 250" opacity="0"><path d="M381 244 Q400 235 419 244 Q416 264 400 264 Q384 264 381 244Z" fill="#A84F55" stroke="#17243D" stroke-width="4"/></g>
+        <g id="anak_mouth_surprised" data-svg-origin="400 250" opacity="0"><ellipse cx="400" cy="250" rx="12" ry="19" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="anak_viseme_A" data-svg-origin="400 250" opacity="0"><path d="M383 243 Q400 232 417 243 Q416 273 400 275 Q384 273 383 243Z" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="anak_viseme_E" data-svg-origin="400 250" opacity="0"><path d="M378 247 Q400 237 422 247 Q400 266 378 247Z" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="anak_viseme_I" data-svg-origin="400 250" opacity="0"><path d="M387 248 Q400 243 413 248 Q400 261 387 248Z" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="anak_viseme_O" data-svg-origin="400 250" opacity="0"><ellipse cx="400" cy="251" rx="13" ry="19" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="anak_viseme_U" data-svg-origin="400 250" opacity="0"><ellipse cx="400" cy="249" rx="10" ry="14" fill="#713C45" stroke="#17243D" stroke-width="4"/></g>
+        <g id="anak_viseme_M" data-svg-origin="400 250" opacity="0"><path d="M381 251 Q400 245 419 251" fill="none" stroke="#8E4D4B" stroke-width="7" stroke-linecap="round"/></g>
+        <g id="anak_viseme_FV" data-svg-origin="400 250" opacity="0"><path d="M379 248 Q400 255 421 248" fill="none" stroke="#8E4D4B" stroke-width="7" stroke-linecap="round"/><path d="M383 244 L417 244" stroke="#FFFFFF" stroke-width="4"/></g>
+        <g id="anak_viseme_L" data-svg-origin="400 250" opacity="0"><path d="M382 248 Q400 260 418 248" fill="none" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/><path d="M394 252 Q400 260 406 252" fill="#E77B79" stroke="none"/></g>
+        <g id="anak_viseme_rest" data-svg-origin="400 250" opacity="0"><path d="M378 250 Q400 258 422 250" fill="none" stroke="#8E4D4B" stroke-width="6" stroke-linecap="round"/></g>
+      </g>
+      <g id="anak_hair_front" data-svg-origin="400 78">
+        <path d="M282 150 Q268 104 295 78 Q324 47 365 58 Q391 28 426 54 Q464 38 493 73 Q527 102 510 153 Q486 128 467 119 Q447 141 423 120 Q401 144 378 120 Q352 146 331 124 Q308 146 282 150Z" fill="#202333" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M321 82 Q345 62 369 69 M432 68 Q456 59 478 83" fill="none" stroke="#46506A" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g id="anak_headwear" data-svg-origin="400 70" opacity="0"></g>
+    </g>
+    <g id="anak_arm_right" data-svg-origin="500 370">
+      <g id="anak_upperarm_right" data-svg-origin="500 370">
+        <path d="M474 316 Q502 298 526 322 L562 455 Q570 484 544 496 Q518 506 506 480 L470 376Z" fill="#F2C94C" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
+        <g id="anak_forearm_right" data-svg-origin="548 490">
+          <path d="M510 474 Q537 485 558 470 L592 604 Q599 630 575 641 Q550 650 539 625 L506 514Z" fill="#F2C94C" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
+          <g id="anak_hand_right" data-svg-origin="580 630">
+            <g id="anak_hand_open_right" data-svg-origin="580 630" opacity="1"><path d="M548 613 Q539 602 540 585 L545 557 Q548 547 556 553 L558 582 L563 540 Q566 529 575 535 L575 579 L583 545 Q590 537 596 547 L590 585 L600 563 Q609 559 612 570 L602 612 Q594 635 575 640Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
+            <g id="anak_hand_fist_right" data-svg-origin="580 630" opacity="0"><path d="M546 585 Q548 558 563 559 L603 566 Q618 571 610 600 Q604 625 579 630 L552 614Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/><path d="M557 574 L601 582 M554 588 L598 595" fill="none" stroke="#D99F7F" stroke-width="4"/></g>
+            <g id="anak_hand_point_right" data-svg-origin="580 630" opacity="0"><path d="M554 600 L560 558 Q563 547 572 551 L571 586 L596 575 Q607 574 609 584 Q610 594 596 603 L582 630 L558 620Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="anak_arm_left" data-svg-origin="300 370">
+      <g id="anak_upperarm_left" data-svg-origin="300 370">
+        <path d="M326 316 Q298 298 274 322 L238 455 Q230 484 256 496 Q282 506 294 480 L330 376Z" fill="#F2C94C" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
+        <g id="anak_forearm_left" data-svg-origin="252 490">
+          <path d="M290 474 Q263 485 242 470 L208 604 Q201 630 225 641 Q250 650 261 625 L294 514Z" fill="#F2C94C" stroke="#17243D" stroke-width="7" stroke-linejoin="round"/>
+          <g id="anak_hand_left" data-svg-origin="220 630">
+            <g id="anak_hand_open_left" data-svg-origin="220 630" opacity="1"><path d="M252 613 Q261 602 260 585 L255 557 Q252 547 244 553 L242 582 L237 540 Q234 529 225 535 L225 579 L217 545 Q210 537 204 547 L210 585 L200 563 Q191 559 188 570 L198 612 Q206 635 225 640Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
+            <g id="anak_hand_fist_left" data-svg-origin="220 630" opacity="0"><path d="M254 585 Q252 558 237 559 L197 566 Q182 571 190 600 Q196 625 221 630 L248 614Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/><path d="M243 574 L199 582 M246 588 L202 595" fill="none" stroke="#D99F7F" stroke-width="4"/></g>
+            <g id="anak_hand_point_left" data-svg-origin="220 630" opacity="0"><path d="M246 600 L240 558 Q237 547 228 551 L229 586 L204 575 Q193 574 191 584 Q190 594 204 603 L218 630 L242 620Z" fill="#F4C9A8" stroke="#17243D" stroke-width="6" stroke-linejoin="round"/></g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</g>
+</svg></div>
+<div class="clip overlay-layer" data-start="10.02" data-duration="7.58" data-track-index="20" data-ov="goal_vs_heart_10.02" style="z-index:20;"><div class="ov-row">
+<div class="ov-icon-card"><div class="ov-icon">&#9917;</div><div class="ov-icon-label">Gol</div></div>
+<div class="ov-vs">vs</div>
+<div class="ov-icon-card ov-icon-card--accent"><div class="ov-icon">&#10084;</div><div class="ov-icon-label">Sikap</div></div>
+</div></div>
+<div class="clip overlay-layer" data-start="20.12" data-duration="5.68" data-track-index="20" data-ov="angka_3_intro_20.12" style="z-index:20;"><div class="ov-number">3</div></div>
+<div class="clip overlay-layer" data-start="25.89" data-duration="3.51" data-track-index="20" data-ov="angka_1_25.89" style="z-index:20;"><div class="ov-number">1</div></div>
+<div class="clip overlay-layer" data-start="38.18" data-duration="3.02" data-track-index="20" data-ov="angka_2_38.18" style="z-index:20;"><div class="ov-number">2</div></div>
+<div class="clip overlay-layer" data-start="53.28" data-duration="3.22" data-track-index="20" data-ov="angka_3_53.28" style="z-index:20;"><div class="ov-number">3</div></div>
+<div class="clip overlay-layer" data-start="75.77" data-duration="2.92" data-track-index="20" data-ov="jangan_cuma_bilang_75.77" style="z-index:20;"><div class="ov-strike">CUMA BILANG</div></div>
+<div class="clip overlay-layer" data-start="86.68" data-duration="2.02" data-track-index="20" data-ov="cta_comment_86.68" style="z-index:20;"><div class="ov-cta"><div class="ov-cta-icon">&#128172;</div><div class="ov-cta-arrow">&#8595;</div></div></div>
+<div class="clip overlay-layer" data-start="88.85" data-duration="3.44" data-track-index="20" data-ov="cta_question_88.85" style="z-index:20;"><div class="ov-question">Kebiasaan baik apa<br>yang sudah Ayah contohkan?</div></div>
+<div class="clip overlay-layer" data-start="92.52" data-duration="4.71" data-track-index="20" data-ov="closing_heart_92.52" style="z-index:20;"><div class="ov-heart-small">&#10084;&#65039;</div></div>
+</div>
+<div class="clip subtitle-layer" data-start="0.11" data-duration="6.59" data-track-index="30" data-sub="1" style="z-index:30;"><div class="subtitle-text">Biar anak cowokmu gak tumbuh jadi <b>red flag</b> saat dewasa, mulailah membentuknya sejak kecil.</div></div>
+<div class="clip subtitle-layer" data-start="6.78" data-duration="2.99" data-track-index="30" data-sub="2" style="z-index:30;"><div class="subtitle-text">Banyak ayah khawatir anaknya gak jago bola.</div></div>
+<div class="clip subtitle-layer" data-start="10.02" data-duration="7.58" data-track-index="30" data-sub="3" style="z-index:30;"><div class="subtitle-text">Padahal kelak orang gak menilai berapa <b>gol</b> yang dicetak, tetapi bagaimana dia <b>memperlakukan orang lain</b>.</div></div>
+<div class="clip subtitle-layer" data-start="17.83" data-duration="2.05" data-track-index="30" data-sub="4" style="z-index:30;"><div class="subtitle-text">Kita ingin anak tumbuh <b>kuat</b>.</div></div>
+<div class="clip subtitle-layer" data-start="20.12" data-duration="5.68" data-track-index="30" data-sub="5" style="z-index:30;"><div class="subtitle-text">Ada <b>3 langkah</b> sederhana untuk membentuknya jadi laki-laki yang menghargai sesama.</div></div>
+<div class="clip subtitle-layer" data-start="25.89" data-duration="3.51" data-track-index="30" data-sub="6" style="z-index:30;"><div class="subtitle-text"><b>Pertama</b>, libatkan dia dalam pekerjaan rumah.</div></div>
+<div class="clip subtitle-layer" data-start="29.48" data-duration="8.62" data-track-index="30" data-sub="7" style="z-index:30;"><div class="subtitle-text">Ajak menyapu atau mencuci piring, jelaskan itu bukan tugas perempuan, melainkan <b>tanggung jawab semua</b> penghuni rumah.</div></div>
+<div class="clip subtitle-layer" data-start="38.18" data-duration="3.02" data-track-index="30" data-sub="8" style="z-index:30;"><div class="subtitle-text"><b>Kedua</b>, ajarkan keberanian meminta maaf.</div></div>
+<div class="clip subtitle-layer" data-start="41.38" data-duration="4.22" data-track-index="30" data-sub="9" style="z-index:30;"><div class="subtitle-text">Saat ayah salah, <b>minta maaflah</b> kepada anak atau istri.</div></div>
+<div class="clip subtitle-layer" data-start="45.77" data-duration="7.41" data-track-index="30" data-sub="10" style="z-index:30;"><div class="subtitle-text">Anak belajar laki-laki kuat bukan yang gengsi, tapi yang berani <b>bertanggung jawab</b>.</div></div>
+<div class="clip subtitle-layer" data-start="53.28" data-duration="3.22" data-track-index="30" data-sub="11" style="z-index:30;"><div class="subtitle-text"><b>Ketiga</b>, ajarkan dia menghormati kata tidak.</div></div>
+<div class="clip subtitle-layer" data-start="56.63" data-duration="4.97" data-track-index="30" data-sub="12" style="z-index:30;"><div class="subtitle-text">Saat temannya tidak mau bermain, ajari dia untuk <b>berhenti</b>.</div></div>
+<div class="clip subtitle-layer" data-start="61.6" data-duration="2.9" data-track-index="30" data-sub="13" style="z-index:30;"><div class="subtitle-text">Dia belajar <b>menghormati batasan</b> orang lain.</div></div>
+<div class="clip subtitle-layer" data-start="64.71" data-duration="3.19" data-track-index="30" data-sub="14" style="z-index:30;"><div class="subtitle-text">Ingat, cowok <b>green flag</b> tidak terbentuk begitu saja.</div></div>
+<div class="clip subtitle-layer" data-start="68.05" data-duration="2.84" data-track-index="30" data-sub="15" style="z-index:30;"><div class="subtitle-text">Anak belajar dari yang dilihat <b>setiap hari</b>.</div></div>
+<div class="clip subtitle-layer" data-start="71.12" data-duration="4.58" data-track-index="30" data-sub="16" style="z-index:30;"><div class="subtitle-text">Dia bisa meniru caramu memperlakukan <b>ibunya</b> dan orang di sekitarmu.</div></div>
+<div class="clip subtitle-layer" data-start="75.77" data-duration="2.92" data-track-index="30" data-sub="17" style="z-index:30;"><div class="subtitle-text">Jangan cuma <b>menyuruhnya</b> menjadi laki-laki baik.</div></div>
+<div class="clip subtitle-layer" data-start="79.02" data-duration="1.88" data-track-index="30" data-sub="18" style="z-index:30;"><div class="subtitle-text"><b>Tunjukkan</b> lewat sikapmu.</div></div>
+<div class="clip subtitle-layer" data-start="81.11" data-duration="5.44" data-track-index="30" data-sub="19" style="z-index:30;"><div class="subtitle-text">Teladan ayah hari ini bisa menjadi cara anak memperlakukan orang lain <b>saat dewasa</b>.</div></div>
+<div class="clip subtitle-layer" data-start="86.68" data-duration="2.02" data-track-index="30" data-sub="20" style="z-index:30;"><div class="subtitle-text">Coba <b>ceritakan</b> di komentar.</div></div>
+<div class="clip subtitle-layer" data-start="88.85" data-duration="3.44" data-track-index="30" data-sub="21" style="z-index:30;"><div class="subtitle-text">Kebiasaan baik apa yang sudah ayah contohkan di rumah?</div></div>
+<div class="clip subtitle-layer" data-start="92.52" data-duration="4.71" data-track-index="30" data-sub="22" style="z-index:30;"><div class="subtitle-text">Para istri ikut apresiasi suami yang terus memberi <b>teladan baik</b>.</div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+document.querySelectorAll("[data-svg-origin]").forEach(function(el){
+  el.style.transformOrigin = el.getAttribute("data-svg-origin").replace(" ", "px ") + "px";
+});
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#lighting", {backgroundColor:"#6B8F71"}, {backgroundColor:"#E8926B", duration:0.01, ease:"none"}, 79.02);
+tl.fromTo("#lighting", {backgroundColor:"#E8926B"}, {backgroundColor:"#6B8F71", duration:0.01, ease:"none"}, 86.68);
+tl.fromTo("#lighting", {backgroundColor:"#6B8F71"}, {backgroundColor:"#E8926B", duration:0.01, ease:"none"}, 92.52);
+tl.fromTo("#camera", {scale:1, x:0, y:0}, {scale:1.12, x:-40, y:0, duration:0.7, ease:"power2.inOut"}, 0.11);
+tl.fromTo("#camera", {scale:1.12, x:-40, y:0}, {scale:1, x:0, y:0, duration:0.7, ease:"power2.inOut"}, 6.78);
+tl.fromTo("#camera", {scale:1, x:0, y:0}, {scale:1.08, x:0, y:-10, duration:0.7, ease:"power2.inOut"}, 20.12);
+tl.fromTo("#camera", {scale:1.08, x:0, y:-10}, {scale:1.05, x:0, y:0, duration:0.7, ease:"power2.inOut"}, 25.89);
+tl.fromTo("#camera", {scale:1.05, x:0, y:0}, {scale:1, x:20, y:0, duration:0.7, ease:"power2.inOut"}, 29.48);
+tl.fromTo("#camera", {scale:1, x:20, y:0}, {scale:1.05, x:0, y:0, duration:0.7, ease:"power2.inOut"}, 38.18);
+tl.fromTo("#camera", {scale:1.05, x:0, y:0}, {scale:1.1, x:-60, y:20, duration:0.7, ease:"power2.inOut"}, 41.38);
+tl.fromTo("#camera", {scale:1.1, x:-60, y:20}, {scale:1.2, x:0, y:-20, duration:0.7, ease:"power2.inOut"}, 45.77);
+tl.fromTo("#camera", {scale:1.2, x:0, y:-20}, {scale:1.05, x:0, y:0, duration:0.7, ease:"power2.inOut"}, 53.28);
+tl.fromTo("#camera", {scale:1.05, x:0, y:0}, {scale:1, x:0, y:0, duration:0.7, ease:"power2.inOut"}, 56.63);
+tl.fromTo("#camera", {scale:1, x:0, y:0}, {scale:1.1, x:0, y:0, duration:0.7, ease:"power2.inOut"}, 64.71);
+tl.fromTo("#camera", {scale:1.1, x:0, y:0}, {scale:1, x:0, y:0, duration:0.7, ease:"power2.inOut"}, 68.05);
+tl.fromTo("#camera", {scale:1, x:0, y:0}, {scale:1.1, x:0, y:0, duration:0.7, ease:"power2.inOut"}, 75.77);
+tl.fromTo("#camera", {scale:1.1, x:0, y:0}, {scale:1.15, x:0, y:-10, duration:0.7, ease:"power2.inOut"}, 79.02);
+tl.fromTo("#camera", {scale:1.15, x:0, y:-10}, {scale:1, x:0, y:0, duration:0.7, ease:"power2.inOut"}, 81.11);
+tl.fromTo("#camera", {scale:1, x:0, y:0}, {scale:1.05, x:0, y:0, duration:0.7, ease:"power2.inOut"}, 92.52);
+tl.fromTo("#lighting", {opacity:0}, {opacity:0.28, duration:0.8, ease:"sine.inOut"}, 64.71);
+tl.fromTo("#lighting", {opacity:0.28}, {opacity:0, duration:0.8, ease:"sine.inOut"}, 71.12);
+tl.fromTo("#lighting", {opacity:0}, {opacity:0.22, duration:0.8, ease:"sine.inOut"}, 79.02);
+tl.fromTo("#lighting", {opacity:0.22}, {opacity:0.24, duration:0.8, ease:"sine.inOut"}, 81.11);
+tl.fromTo("#lighting", {opacity:0.24}, {opacity:0, duration:0.8, ease:"sine.inOut"}, 86.68);
+tl.fromTo("#lighting", {opacity:0}, {opacity:0.24, duration:0.8, ease:"sine.inOut"}, 92.52);
+tl.fromTo("#ayah_layer", {opacity:0, x:0, y:0, scale:1}, {opacity:1, x:-60, y:40, scale:1.18, duration:0.3, ease:"back.out(1.4)"}, 0.11);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 0.11);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 0.11);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 0.23);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 0.23);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 0.45);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 0.45);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 0.67);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 0.67);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 0.89);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 0.89);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 1.11);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 1.11);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 1.33);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 1.33);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 1.55);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 1.55);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 1.77);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 1.77);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 1.99);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 1.99);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 2.21);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 2.21);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 2.43);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 2.43);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 2.65);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 2.65);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 2.87);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 2.87);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 3.09);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 3.09);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 3.31);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 3.31);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 3.53);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 3.53);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 3.75);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 3.75);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 3.97);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 3.97);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 4.19);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 4.19);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 4.41);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 4.41);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 4.63);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 4.63);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 4.85);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 4.85);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 5.07);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 5.07);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 5.29);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 5.29);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 5.51);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 5.51);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 5.73);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 5.73);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 5.95);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 5.95);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 6.17);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 6.17);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 6.39);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 6.39);
+tl.fromTo("#anak_layer", {opacity:0, x:0, y:0, scale:1}, {opacity:1, x:260, y:170, scale:0.78, duration:0.3, ease:"back.out(1.4)"}, 0.11);
+tl.fromTo("#anak_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 0.11);
+tl.fromTo("#anak_mouth_smile", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 0.11);
+tl.fromTo("#ayah_layer", {opacity:1, x:-60, y:40, scale:1.18}, {opacity:1, x:-220, y:80, scale:0.95, duration:0.6, ease:"power2.inOut"}, 6.78);
+tl.fromTo("#ayah_eyes_open", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 6.78);
+tl.fromTo("#ayah_eyes_half", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 6.78);
+tl.fromTo("#ayah_eyes_open_right", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 6.78);
+tl.fromTo("#ayah_eyes_half_right", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 6.78);
+tl.fromTo("#ayah_eyebrows_neutral", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 6.78);
+tl.fromTo("#ayah_eyebrows_down", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 6.78);
+tl.fromTo("#anak_layer", {opacity:1, x:260, y:170, scale:0.78}, {opacity:1, x:200, y:160, scale:0.85, duration:0.6, ease:"power2.inOut"}, 6.78);
+tl.fromTo("#anak_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 6.78);
+tl.fromTo("#anak_mouth_smile", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 6.78);
+tl.fromTo("#anak_eyes_open_left", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 6.78);
+tl.fromTo("#anak_eyes_half_left", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 6.78);
+tl.fromTo("#anak_eyes_open_right", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 6.78);
+tl.fromTo("#anak_eyes_half_right", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 6.78);
+tl.fromTo("#anak_eyebrows_neutral", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 6.78);
+tl.fromTo("#anak_eyebrows_down", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 6.78);
+tl.fromTo("#ayah_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 10.02);
+tl.fromTo("#anak_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 10.02);
+tl.fromTo("#ayah_layer", {opacity:0, x:-220, y:80, scale:0.95}, {opacity:1, x:-180, y:60, scale:1, duration:0.3, ease:"back.out(1.4)"}, 17.83);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 17.83);
+tl.fromTo("#ayah_mouth_smile", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 17.83);
+tl.fromTo("#ayah_eyes_open", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 17.83);
+tl.fromTo("#ayah_eyes_half", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 17.83);
+tl.fromTo("#ayah_eyes_open_right", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 17.83);
+tl.fromTo("#ayah_eyes_half_right", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 17.83);
+tl.fromTo("#ayah_eyebrows_up", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 17.83);
+tl.fromTo("#ayah_eyebrows_down", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 17.83);
+tl.fromTo("#anak_layer", {opacity:0, x:200, y:160, scale:0.85}, {opacity:1, x:200, y:150, scale:0.9, duration:0.3, ease:"back.out(1.4)"}, 17.83);
+tl.fromTo("#anak_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 17.83);
+tl.fromTo("#anak_mouth_smile", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 17.83);
+tl.fromTo("#anak_eyes_open_left", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 17.83);
+tl.fromTo("#anak_eyes_half_left", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 17.83);
+tl.fromTo("#anak_eyes_open_right", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 17.83);
+tl.fromTo("#anak_eyes_half_right", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 17.83);
+tl.fromTo("#anak_eyebrows_up", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 17.83);
+tl.fromTo("#anak_eyebrows_down", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 17.83);
+tl.fromTo("#ayah_layer", {opacity:1, x:-180, y:60, scale:1}, {opacity:1, x:0, y:30, scale:1.15, duration:0.6, ease:"power2.inOut"}, 20.12);
+tl.fromTo("#ayah_mouth_smile", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 20.12);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 20.12);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 20.24);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 20.24);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 20.46);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 20.46);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 20.68);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 20.68);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 20.9);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 20.9);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 21.12);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 21.12);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 21.34);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 21.34);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 21.56);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 21.56);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 21.78);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 21.78);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 22);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 22);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 22.22);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 22.22);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 22.44);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 22.44);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 22.66);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 22.66);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 22.88);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 22.88);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 23.1);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 23.1);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 23.32);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 23.32);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 23.54);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 23.54);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 23.76);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 23.76);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 23.98);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 23.98);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 24.2);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 24.2);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 24.42);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 24.42);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 24.64);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 24.64);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 24.86);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 24.86);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 25.08);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 25.08);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 25.3);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 25.3);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 25.52);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 25.52);
+tl.fromTo("#anak_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 20.12);
+tl.fromTo("#ayah_layer", {opacity:1, x:0, y:30, scale:1.15}, {opacity:1, x:-60, y:40, scale:1.1, duration:0.6, ease:"power2.inOut"}, 25.89);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 25.89);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 25.89);
+tl.fromTo("#ayah_eyebrows_neutral", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 25.89);
+tl.fromTo("#ayah_eyebrows_up", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 25.89);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 26.01);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 26.01);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 26.23);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 26.23);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 26.45);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 26.45);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 26.67);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 26.67);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 26.89);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 26.89);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 27.11);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 27.11);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 27.33);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 27.33);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 27.55);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 27.55);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 27.77);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 27.77);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 27.99);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 27.99);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 28.21);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 28.21);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 28.43);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 28.43);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 28.65);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 28.65);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 28.87);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 28.87);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 29.09);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 29.09);
+tl.fromTo("#ayah_layer", {opacity:1, x:-60, y:40, scale:1.1}, {opacity:1, x:-230, y:90, scale:0.88, duration:0.6, ease:"power2.inOut"}, 29.48);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 29.48);
+tl.fromTo("#ayah_mouth_smile", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 29.48);
+tl.fromTo("#istri_layer", {opacity:0, x:0, y:0, scale:1}, {opacity:1, x:320, y:60, scale:0.8, duration:0.3, ease:"back.out(1.4)"}, 29.48);
+tl.fromTo("#istri_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 29.48);
+tl.fromTo("#istri_mouth_smile", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 29.48);
+tl.fromTo("#anak_layer", {opacity:0, x:200, y:150, scale:0.9}, {opacity:1, x:90, y:180, scale:0.78, duration:0.3, ease:"back.out(1.4)"}, 29.48);
+tl.fromTo("#anak_eyebrows_neutral", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 29.48);
+tl.fromTo("#anak_eyebrows_up", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 29.48);
+tl.fromTo("#ayah_layer", {opacity:1, x:-230, y:90, scale:0.88}, {opacity:1, x:0, y:30, scale:1.1, duration:0.6, ease:"power2.inOut"}, 38.18);
+tl.fromTo("#ayah_mouth_smile", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 38.18);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 38.18);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 38.3);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 38.3);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 38.52);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 38.52);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 38.74);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 38.74);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 38.96);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 38.96);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 39.18);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 39.18);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 39.4);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 39.4);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 39.62);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 39.62);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 39.84);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 39.84);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 40.06);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 40.06);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 40.28);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 40.28);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 40.5);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 40.5);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 40.72);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 40.72);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 40.94);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 40.94);
+tl.fromTo("#istri_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 38.18);
+tl.fromTo("#anak_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 38.18);
+tl.fromTo("#ayah_layer", {opacity:1, x:0, y:30, scale:1.1}, {opacity:1, x:-150, y:230, scale:0.92, duration:0.6, ease:"power2.inOut"}, 41.38);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 41.38);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 41.38);
+tl.fromTo("#ayah_eyes_open", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 41.38);
+tl.fromTo("#ayah_eyes_half", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 41.38);
+tl.fromTo("#ayah_eyes_open_right", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 41.38);
+tl.fromTo("#ayah_eyes_half_right", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 41.38);
+tl.fromTo("#ayah_eyebrows_neutral", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 41.38);
+tl.fromTo("#ayah_eyebrows_down", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 41.38);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 41.5);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 41.5);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 41.72);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 41.72);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 41.94);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 41.94);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 42.16);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 42.16);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 42.38);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 42.38);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 42.6);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 42.6);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 42.82);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 42.82);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 43.04);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 43.04);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 43.26);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 43.26);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 43.48);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 43.48);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 43.7);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 43.7);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 43.92);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 43.92);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 44.14);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 44.14);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 44.36);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 44.36);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 44.58);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 44.58);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 44.8);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 44.8);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 45.02);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 45.02);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 45.24);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 45.24);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 45.54);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 45.54);
+tl.fromTo("#ayah_torso", {rot:0}, {rot:-7, duration:0.4, ease:"power2.out"}, 41.48);
+tl.fromTo("#ayah_torso", {rot:-7}, {rot:0, duration:0.4, ease:"power2.inOut"}, 45.3);
+tl.fromTo("#istri_layer", {opacity:0, x:320, y:60, scale:0.8}, {opacity:1, x:360, y:70, scale:0.78, duration:0.3, ease:"back.out(1.4)"}, 41.38);
+tl.fromTo("#anak_layer", {opacity:0, x:90, y:180, scale:0.78}, {opacity:1, x:140, y:150, scale:0.85, duration:0.3, ease:"back.out(1.4)"}, 41.38);
+tl.fromTo("#anak_mouth_smile", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 41.38);
+tl.fromTo("#anak_mouth_surprised", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 41.38);
+tl.fromTo("#anak_eyebrows_neutral", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 41.38);
+tl.fromTo("#anak_eyebrows_up", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 41.38);
+tl.fromTo("#ayah_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 45.77);
+tl.fromTo("#istri_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 45.77);
+tl.fromTo("#anak_layer", {opacity:1, x:140, y:150, scale:0.85}, {opacity:1, x:0, y:40, scale:1.2, duration:0.6, ease:"power2.inOut"}, 45.77);
+tl.fromTo("#anak_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 45.77);
+tl.fromTo("#anak_mouth_surprised", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 45.77);
+tl.fromTo("#ayah_layer", {opacity:0, x:-150, y:230, scale:0.92}, {opacity:1, x:0, y:30, scale:1.1, duration:0.3, ease:"back.out(1.4)"}, 53.28);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 53.28);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 53.28);
+tl.fromTo("#ayah_eyes_open", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 53.28);
+tl.fromTo("#ayah_eyes_half", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 53.28);
+tl.fromTo("#ayah_eyes_open_right", {opacity:0}, {opacity:1, duration:0.15, ease:"none"}, 53.28);
+tl.fromTo("#ayah_eyes_half_right", {opacity:1}, {opacity:0, duration:0.15, ease:"none"}, 53.28);
+tl.fromTo("#ayah_eyebrows_neutral", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 53.28);
+tl.fromTo("#ayah_eyebrows_down", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 53.28);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 53.4);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 53.4);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 53.62);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 53.62);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 53.84);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 53.84);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 54.06);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 54.06);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 54.28);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 54.28);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 54.5);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 54.5);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 54.72);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 54.72);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 54.94);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 54.94);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 55.16);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 55.16);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 55.38);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 55.38);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 55.6);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 55.6);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 55.82);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 55.82);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 56.04);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 56.04);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 56.26);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 56.26);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 56.44);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 56.44);
+tl.fromTo("#anak_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 53.28);
+tl.fromTo("#ayah_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 56.63);
+tl.fromTo("#anak_layer", {opacity:0, x:0, y:40, scale:1.2}, {opacity:1, x:-40, y:120, scale:0.95, duration:0.3, ease:"back.out(1.4)"}, 56.63);
+tl.fromTo("#anak_eyebrows_up", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 56.63);
+tl.fromTo("#anak_eyebrows_down", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 56.63);
+tl.fromTo("#anak_hand_open_right", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 56.63);
+tl.fromTo("#anak_hand_point_right", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 56.63);
+tl.fromTo("#anak_layer", {opacity:1, x:-40, y:120, scale:0.95}, {opacity:1, x:0, y:120, scale:1, duration:0.6, ease:"power2.inOut"}, 61.6);
+tl.fromTo("#anak_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 61.6);
+tl.fromTo("#anak_mouth_smile", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 61.6);
+tl.fromTo("#anak_eyebrows_neutral", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 61.6);
+tl.fromTo("#anak_eyebrows_down", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 61.6);
+tl.fromTo("#ayah_layer", {opacity:0, x:0, y:30, scale:1.1}, {opacity:1, x:0, y:40, scale:1.15, duration:0.3, ease:"back.out(1.4)"}, 64.71);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 64.71);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 64.71);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 64.83);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 64.83);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 65.05);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 65.05);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 65.27);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 65.27);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 65.49);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 65.49);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 65.71);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 65.71);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 65.93);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 65.93);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 66.15);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 66.15);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 66.37);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 66.37);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 66.59);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 66.59);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 66.81);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 66.81);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 67.03);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 67.03);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 67.25);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 67.25);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 67.47);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 67.47);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 67.69);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 67.69);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 67.84);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 67.84);
+tl.fromTo("#anak_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 64.71);
+tl.fromTo("#ayah_layer", {opacity:1, x:0, y:40, scale:1.15}, {opacity:1, x:-240, y:70, scale:0.78, duration:0.6, ease:"power2.inOut"}, 68.05);
+tl.fromTo("#anak_layer", {opacity:0, x:0, y:120, scale:1}, {opacity:1, x:220, y:160, scale:0.8, duration:0.3, ease:"back.out(1.4)"}, 68.05);
+tl.fromTo("#anak_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 68.05);
+tl.fromTo("#anak_mouth_smile", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 68.05);
+tl.fromTo("#ayah_layer", {opacity:1, x:-240, y:70, scale:0.78}, {opacity:1, x:-180, y:60, scale:0.95, duration:0.6, ease:"power2.inOut"}, 71.12);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 71.12);
+tl.fromTo("#ayah_mouth_smile", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 71.12);
+tl.fromTo("#istri_layer", {opacity:0, x:360, y:70, scale:0.78}, {opacity:1, x:140, y:70, scale:0.95, duration:0.3, ease:"back.out(1.4)"}, 71.12);
+tl.fromTo("#anak_layer", {opacity:1, x:220, y:160, scale:0.8}, {opacity:1, x:330, y:170, scale:0.7, duration:0.6, ease:"power2.inOut"}, 71.12);
+tl.fromTo("#ayah_layer", {opacity:1, x:-180, y:60, scale:0.95}, {opacity:1, x:0, y:30, scale:1.15, duration:0.6, ease:"power2.inOut"}, 75.77);
+tl.fromTo("#ayah_mouth_smile", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 75.77);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 75.77);
+tl.fromTo("#ayah_eyebrows_neutral", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 75.77);
+tl.fromTo("#ayah_eyebrows_down", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 75.77);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 75.89);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 75.89);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 76.11);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 76.11);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 76.33);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 76.33);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 76.55);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 76.55);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 76.77);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 76.77);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 76.99);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 76.99);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 77.21);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 77.21);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 77.43);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 77.43);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 77.65);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 77.65);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 77.87);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 77.87);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 78.09);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 78.09);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 78.31);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 78.31);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 78.53);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 78.53);
+tl.fromTo("#istri_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 75.77);
+tl.fromTo("#anak_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 75.77);
+tl.fromTo("#ayah_layer", {opacity:1, x:0, y:30, scale:1.15}, {opacity:1, x:0, y:30, scale:1.18, duration:0.6, ease:"power2.inOut"}, 79.02);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 79.02);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 79.02);
+tl.fromTo("#ayah_eyebrows_up", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 79.02);
+tl.fromTo("#ayah_eyebrows_down", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 79.02);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 79.14);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 79.14);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 79.36);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 79.36);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 79.58);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 79.58);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 79.8);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 79.8);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 80.02);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 80.02);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 80.24);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 80.24);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 80.46);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 80.46);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 80.68);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 80.68);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 80.84);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 80.84);
+tl.fromTo("#ayah_arm_right", {rot:0}, {rot:-42, duration:0.45, ease:"power2.out"}, 79.17);
+tl.fromTo("#ayah_arm_right", {rot:-42}, {rot:0, duration:0.4, ease:"power2.inOut"}, 80.6);
+tl.fromTo("#ayah_layer", {opacity:1, x:0, y:30, scale:1.18}, {opacity:1, x:-150, y:50, scale:0.98, duration:0.6, ease:"power2.inOut"}, 81.11);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 81.11);
+tl.fromTo("#ayah_mouth_smile", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 81.11);
+tl.fromTo("#ayah_eyebrows_neutral", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 81.11);
+tl.fromTo("#ayah_eyebrows_up", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 81.11);
+tl.fromTo("#anak_layer", {opacity:0, x:330, y:170, scale:0.7}, {opacity:1, x:180, y:150, scale:0.82, duration:0.3, ease:"back.out(1.4)"}, 81.11);
+tl.fromTo("#anak_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 81.11);
+tl.fromTo("#anak_mouth_smile", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 81.11);
+tl.fromTo("#ayah_layer", {opacity:1, x:-150, y:50, scale:0.98}, {opacity:1, x:-80, y:60, scale:1.05, duration:0.6, ease:"power2.inOut"}, 86.68);
+tl.fromTo("#ayah_mouth_smile", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 86.68);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 86.68);
+tl.fromTo("#ayah_eyebrows_neutral", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 86.68);
+tl.fromTo("#ayah_eyebrows_up", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 86.68);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 86.8);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 86.8);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 87.02);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 87.02);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 87.24);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 87.24);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 87.46);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 87.46);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 87.68);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 87.68);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 87.9);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 87.9);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 88.12);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 88.12);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 88.34);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 88.34);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 88.64);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 88.64);
+tl.fromTo("#ayah_arm_right", {rot:0}, {rot:22, duration:0.45, ease:"power2.out"}, 86.83);
+tl.fromTo("#ayah_arm_right", {rot:22}, {rot:0, duration:0.35, ease:"power2.inOut"}, 88.5);
+tl.fromTo("#anak_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 86.68);
+tl.fromTo("#ayah_layer", {opacity:1, x:-80, y:60, scale:1.05}, {opacity:1, x:-240, y:90, scale:0.85, duration:0.6, ease:"power2.inOut"}, 88.85);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 88.85);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 88.85);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 88.97);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 88.97);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 89.19);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 89.19);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 89.41);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 89.41);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 89.63);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 89.63);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 89.85);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 89.85);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 90.07);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 90.07);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 90.29);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 90.29);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 90.51);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 90.51);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 90.73);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 90.73);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 90.95);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 90.95);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 91.17);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 91.17);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 91.39);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 91.39);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 91.61);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 91.61);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 91.83);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 91.83);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 92.05);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 92.05);
+tl.fromTo("#ayah_layer", {opacity:1, x:-240, y:90, scale:0.85}, {opacity:1, x:-130, y:40, scale:1, duration:0.6, ease:"power2.inOut"}, 92.52);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 92.52);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 92.52);
+tl.fromTo("#ayah_eyebrows_neutral", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 92.52);
+tl.fromTo("#ayah_eyebrows_up", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 92.52);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 92.64);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 92.64);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 92.86);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 92.86);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 93.08);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 93.08);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 93.3);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 93.3);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 93.52);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 93.52);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 93.74);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 93.74);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 93.96);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 93.96);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 94.18);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 94.18);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 94.4);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 94.4);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 94.62);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 94.62);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 94.84);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 94.84);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 95.06);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 95.06);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 95.28);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 95.28);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 95.5);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 95.5);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 95.72);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 95.72);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 95.94);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 95.94);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 96.16);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 96.16);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 96.38);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 96.38);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 96.6);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 96.6);
+tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 96.82);
+tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 96.82);
+tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 97.04);
+tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 97.04);
+tl.fromTo("#istri_layer", {opacity:0, x:140, y:70, scale:0.95}, {opacity:1, x:150, y:50, scale:1, duration:0.3, ease:"back.out(1.4)"}, 92.52);
+tl.fromTo("#istri_eyebrows_neutral", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 92.52);
+tl.fromTo("#istri_eyebrows_up", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 92.52);
+tl.fromTo("[data-bgwin="ruang_keluarga_0"]", {opacity:0}, {opacity:1, duration:0.02, ease:"none"}, 0);
+tl.fromTo("[data-bgwin="minimalist_editorial_10.02"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 10.02);
+tl.fromTo("[data-bgwin="ruang_keluarga_17.83"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 17.83);
+tl.fromTo("[data-bgwin="dapur_25.89"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 25.89);
+tl.fromTo("[data-bgwin="ruang_keluarga_38.18"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 38.18);
+tl.fromTo("[data-bgwin="halaman_53.28"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 53.28);
+tl.fromTo("[data-bgwin="ruang_keluarga_64.71"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 64.71);
+tl.fromTo("[data-bgwin="minimalist_cta_86.68"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 86.68);
+tl.fromTo("[data-bgwin="ruang_keluarga_92.52"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 92.52);
+tl.fromTo("[data-ov="goal_vs_heart_10.02"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 10.07);
+tl.fromTo("[data-ov="goal_vs_heart_10.02"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 17.35);
+tl.fromTo("[data-ov="angka_3_intro_20.12"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 20.17);
+tl.fromTo("[data-ov="angka_3_intro_20.12"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 25.55);
+tl.fromTo("[data-ov="angka_1_25.89"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 25.94);
+tl.fromTo("[data-ov="angka_1_25.89"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 29.15);
+tl.fromTo("[data-ov="angka_2_38.18"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 38.23);
+tl.fromTo("[data-ov="angka_2_38.18"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 40.95);
+tl.fromTo("[data-ov="angka_3_53.28"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 53.33);
+tl.fromTo("[data-ov="angka_3_53.28"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 56.25);
+tl.fromTo("[data-ov="jangan_cuma_bilang_75.77"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 75.82);
+tl.fromTo("[data-ov="jangan_cuma_bilang_75.77"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 78.44);
+tl.fromTo("[data-ov="cta_comment_86.68"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 86.73);
+tl.fromTo("[data-ov="cta_comment_86.68"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 88.45);
+tl.fromTo("[data-ov="cta_question_88.85"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 88.9);
+tl.fromTo("[data-ov="cta_question_88.85"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 92.04);
+tl.fromTo("[data-ov="closing_heart_92.52"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 92.57);
+tl.fromTo("[data-ov="closing_heart_92.52"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 96.98);
+tl.fromTo("[data-sub="1"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 0.11);
+tl.fromTo("[data-sub="1"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 6.58);
+tl.fromTo("[data-sub="2"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 6.78);
+tl.fromTo("[data-sub="2"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 9.65);
+tl.fromTo("[data-sub="3"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 10.02);
+tl.fromTo("[data-sub="3"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 17.48);
+tl.fromTo("[data-sub="4"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 17.83);
+tl.fromTo("[data-sub="4"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 19.76);
+tl.fromTo("[data-sub="5"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 20.12);
+tl.fromTo("[data-sub="5"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 25.68);
+tl.fromTo("[data-sub="6"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 25.89);
+tl.fromTo("[data-sub="6"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 29.28);
+tl.fromTo("[data-sub="7"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 29.48);
+tl.fromTo("[data-sub="7"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 37.98);
+tl.fromTo("[data-sub="8"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 38.18);
+tl.fromTo("[data-sub="8"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 41.08);
+tl.fromTo("[data-sub="9"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 41.38);
+tl.fromTo("[data-sub="9"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 45.48);
+tl.fromTo("[data-sub="10"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 45.77);
+tl.fromTo("[data-sub="10"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 53.06);
+tl.fromTo("[data-sub="11"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 53.28);
+tl.fromTo("[data-sub="11"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 56.38);
+tl.fromTo("[data-sub="12"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 56.63);
+tl.fromTo("[data-sub="12"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 61.48);
+tl.fromTo("[data-sub="13"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 61.6);
+tl.fromTo("[data-sub="13"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 64.38);
+tl.fromTo("[data-sub="14"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 64.71);
+tl.fromTo("[data-sub="14"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 67.78);
+tl.fromTo("[data-sub="15"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 68.05);
+tl.fromTo("[data-sub="15"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 70.77);
+tl.fromTo("[data-sub="16"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 71.12);
+tl.fromTo("[data-sub="16"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 75.58);
+tl.fromTo("[data-sub="17"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 75.77);
+tl.fromTo("[data-sub="17"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 78.57);
+tl.fromTo("[data-sub="18"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 79.02);
+tl.fromTo("[data-sub="18"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 80.78);
+tl.fromTo("[data-sub="19"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 81.11);
+tl.fromTo("[data-sub="19"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 86.43);
+tl.fromTo("[data-sub="20"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 86.68);
+tl.fromTo("[data-sub="20"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 88.58);
+tl.fromTo("[data-sub="21"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 88.85);
+tl.fromTo("[data-sub="21"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 92.17);
+tl.fromTo("[data-sub="22"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 92.52);
+tl.fromTo("[data-sub="22"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 97.11);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
