@@ -7,7 +7,7 @@
 <style>
 :root{
   --c-terracotta:#E8926B; --c-cream:#F7EDE2; --c-navy:#263D72; --c-sage:#6B8F71; --c-ink:#17151A;
-  --font-head:'Baloo 2','Poppins',sans-serif; --font-body:'Inter',sans-serif;
+  --font-head:'Inter',sans-serif; --font-body:'Inter',sans-serif;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:var(--font-body);}
@@ -40,9 +40,9 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 </head>
 <body data-composition-id="main" data-start="0" data-duration="97.23" data-width="1080" data-height="1920">
 <div id="stage">
-<audio src="assets/omnivoice-7d48d3e4.wav" preload="auto" data-start="0" data-duration="97.23"></audio>
+<audio id="voiceover" src="assets/omnivoice-7d48d3e4.wav" preload="auto" data-start="0" data-duration="97.23"></audio>
 <div id="camera">
-<div class="clip bg-layer" data-start="0" data-duration="9.77" data-track-index="1" data-bgwin="ruang_keluarga_0" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<div id="bg_ruang_keluarga_0" class="clip bg-layer" data-start="0" data-duration="9.77" data-track-index="1" data-bgwin="ruang_keluarga_0" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
 <rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
 <rect x="0" y="0" width="1080" height="1300" fill="#F0E2CF"/>
 <rect x="650" y="180" width="300" height="380" rx="18" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="6"/>
@@ -60,12 +60,12 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 <rect x="760" y="1400" width="260" height="60" rx="16" fill="#8A6A45"/>
 <rect x="760" y="1460" width="260" height="120" rx="10" fill="#9C7B52"/>
 </svg></div>
-<div class="clip bg-layer" data-start="10.02" data-duration="7.58" data-track-index="1" data-bgwin="minimalist_editorial_10.02" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<div id="bg_minimalist_editorial_10_02" class="clip bg-layer" data-start="10.02" data-duration="7.58" data-track-index="1" data-bgwin="minimalist_editorial_10.02" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
 <rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
 <circle cx="200" cy="300" r="260" fill="#E8926B" opacity="0.12"/>
 <circle cx="920" cy="1600" r="300" fill="#6B8F71" opacity="0.12"/>
 </svg></div>
-<div class="clip bg-layer" data-start="17.83" data-duration="7.97" data-track-index="1" data-bgwin="ruang_keluarga_17.83" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<div id="bg_ruang_keluarga_17_83" class="clip bg-layer" data-start="17.83" data-duration="7.97" data-track-index="1" data-bgwin="ruang_keluarga_17.83" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
 <rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
 <rect x="0" y="0" width="1080" height="1300" fill="#F0E2CF"/>
 <rect x="650" y="180" width="300" height="380" rx="18" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="6"/>
@@ -83,7 +83,7 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 <rect x="760" y="1400" width="260" height="60" rx="16" fill="#8A6A45"/>
 <rect x="760" y="1460" width="260" height="120" rx="10" fill="#9C7B52"/>
 </svg></div>
-<div class="clip bg-layer" data-start="25.89" data-duration="12.21" data-track-index="1" data-bgwin="dapur_25.89" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<div id="bg_dapur_25_89" class="clip bg-layer" data-start="25.89" data-duration="12.21" data-track-index="1" data-bgwin="dapur_25.89" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
 <rect x="0" y="0" width="1080" height="1920" fill="#F2EDE6"/>
 <rect x="0" y="0" width="1080" height="900" fill="#E9E1D6"/>
 <g stroke="#D7CBB8" stroke-width="3">
@@ -99,7 +99,7 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 <circle cx="200" cy="1230" r="10" fill="#4A3522"/><circle cx="520" cy="1230" r="10" fill="#4A3522"/><circle cx="840" cy="1230" r="10" fill="#4A3522"/>
 <rect x="40" y="860" width="1000" height="48" rx="10" fill="#C9A779"/>
 </svg></div>
-<div class="clip bg-layer" data-start="38.18" data-duration="15" data-track-index="1" data-bgwin="ruang_keluarga_38.18" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<div id="bg_ruang_keluarga_38_18" class="clip bg-layer" data-start="38.18" data-duration="15" data-track-index="1" data-bgwin="ruang_keluarga_38.18" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
 <rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
 <rect x="0" y="0" width="1080" height="1300" fill="#F0E2CF"/>
 <rect x="650" y="180" width="300" height="380" rx="18" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="6"/>
@@ -117,7 +117,7 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 <rect x="760" y="1400" width="260" height="60" rx="16" fill="#8A6A45"/>
 <rect x="760" y="1460" width="260" height="120" rx="10" fill="#9C7B52"/>
 </svg></div>
-<div class="clip bg-layer" data-start="53.28" data-duration="11.22" data-track-index="1" data-bgwin="halaman_53.28" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<div id="bg_halaman_53_28" class="clip bg-layer" data-start="53.28" data-duration="11.22" data-track-index="1" data-bgwin="halaman_53.28" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
 <rect x="0" y="0" width="1080" height="1920" fill="#CFEAF2"/>
 <circle cx="860" cy="260" r="110" fill="#F7D97A"/>
 <rect x="0" y="1200" width="1080" height="720" fill="#8FBF77"/>
@@ -132,7 +132,7 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 <circle cx="150" cy="920" r="70" fill="#7FA081"/>
 <circle cx="250" cy="930" r="60" fill="#7FA081"/>
 </svg></div>
-<div class="clip bg-layer" data-start="64.71" data-duration="21.84" data-track-index="1" data-bgwin="ruang_keluarga_64.71" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<div id="bg_ruang_keluarga_64_71" class="clip bg-layer" data-start="64.71" data-duration="21.84" data-track-index="1" data-bgwin="ruang_keluarga_64.71" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
 <rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
 <rect x="0" y="0" width="1080" height="1300" fill="#F0E2CF"/>
 <rect x="650" y="180" width="300" height="380" rx="18" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="6"/>
@@ -150,7 +150,7 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 <rect x="760" y="1400" width="260" height="60" rx="16" fill="#8A6A45"/>
 <rect x="760" y="1460" width="260" height="120" rx="10" fill="#9C7B52"/>
 </svg></div>
-<div class="clip bg-layer" data-start="86.68" data-duration="5.61" data-track-index="1" data-bgwin="minimalist_cta_86.68" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<div id="bg_minimalist_cta_86_68" class="clip bg-layer" data-start="86.68" data-duration="5.61" data-track-index="1" data-bgwin="minimalist_cta_86.68" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
 <defs><linearGradient id="ctagrad" x1="0" y1="0" x2="0" y2="1" >
 <stop offset="0" stop-color="#F7EDE2"/><stop offset="1" stop-color="#EAD9C4"/>
 </linearGradient></defs>
@@ -158,7 +158,7 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 <circle cx="540" cy="860" r="420" fill="#E8926B" opacity="0.10"/>
 <circle cx="540" cy="860" r="300" fill="#E8926B" opacity="0.10"/>
 </svg></div>
-<div class="clip bg-layer" data-start="92.52" data-duration="4.71" data-track-index="1" data-bgwin="ruang_keluarga_92.52" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<div id="bg_ruang_keluarga_92_52" class="clip bg-layer" data-start="92.52" data-duration="4.71" data-track-index="1" data-bgwin="ruang_keluarga_92.52" style="z-index:1;"><svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
 <rect x="0" y="0" width="1080" height="1920" fill="#F7EDE2"/>
 <rect x="0" y="0" width="1080" height="1300" fill="#F0E2CF"/>
 <rect x="650" y="180" width="300" height="380" rx="18" fill="#EAD9C4" stroke="#D9BE9B" stroke-width="6"/>
@@ -608,42 +608,42 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
   </g>
 </g>
 </svg></div>
-<div class="clip overlay-layer" data-start="10.02" data-duration="7.58" data-track-index="20" data-ov="goal_vs_heart_10.02" style="z-index:20;"><div class="ov-row">
+<div id="ov_goal_vs_heart_10_02" class="clip overlay-layer" data-start="10.02" data-duration="7.58" data-track-index="20" data-ov="goal_vs_heart_10.02" style="z-index:20;"><div class="ov-row">
 <div class="ov-icon-card"><div class="ov-icon">&#9917;</div><div class="ov-icon-label">Gol</div></div>
 <div class="ov-vs">vs</div>
 <div class="ov-icon-card ov-icon-card--accent"><div class="ov-icon">&#10084;</div><div class="ov-icon-label">Sikap</div></div>
 </div></div>
-<div class="clip overlay-layer" data-start="20.12" data-duration="5.68" data-track-index="20" data-ov="angka_3_intro_20.12" style="z-index:20;"><div class="ov-number">3</div></div>
-<div class="clip overlay-layer" data-start="25.89" data-duration="3.51" data-track-index="20" data-ov="angka_1_25.89" style="z-index:20;"><div class="ov-number">1</div></div>
-<div class="clip overlay-layer" data-start="38.18" data-duration="3.02" data-track-index="20" data-ov="angka_2_38.18" style="z-index:20;"><div class="ov-number">2</div></div>
-<div class="clip overlay-layer" data-start="53.28" data-duration="3.22" data-track-index="20" data-ov="angka_3_53.28" style="z-index:20;"><div class="ov-number">3</div></div>
-<div class="clip overlay-layer" data-start="75.77" data-duration="2.92" data-track-index="20" data-ov="jangan_cuma_bilang_75.77" style="z-index:20;"><div class="ov-strike">CUMA BILANG</div></div>
-<div class="clip overlay-layer" data-start="86.68" data-duration="2.02" data-track-index="20" data-ov="cta_comment_86.68" style="z-index:20;"><div class="ov-cta"><div class="ov-cta-icon">&#128172;</div><div class="ov-cta-arrow">&#8595;</div></div></div>
-<div class="clip overlay-layer" data-start="88.85" data-duration="3.44" data-track-index="20" data-ov="cta_question_88.85" style="z-index:20;"><div class="ov-question">Kebiasaan baik apa<br>yang sudah Ayah contohkan?</div></div>
-<div class="clip overlay-layer" data-start="92.52" data-duration="4.71" data-track-index="20" data-ov="closing_heart_92.52" style="z-index:20;"><div class="ov-heart-small">&#10084;&#65039;</div></div>
+<div id="ov_angka_3_intro_20_12" class="clip overlay-layer" data-start="20.12" data-duration="5.68" data-track-index="20" data-ov="angka_3_intro_20.12" style="z-index:20;"><div class="ov-number">3</div></div>
+<div id="ov_angka_1_25_89" class="clip overlay-layer" data-start="25.89" data-duration="3.51" data-track-index="20" data-ov="angka_1_25.89" style="z-index:20;"><div class="ov-number">1</div></div>
+<div id="ov_angka_2_38_18" class="clip overlay-layer" data-start="38.18" data-duration="3.02" data-track-index="20" data-ov="angka_2_38.18" style="z-index:20;"><div class="ov-number">2</div></div>
+<div id="ov_angka_3_53_28" class="clip overlay-layer" data-start="53.28" data-duration="3.22" data-track-index="20" data-ov="angka_3_53.28" style="z-index:20;"><div class="ov-number">3</div></div>
+<div id="ov_jangan_cuma_bilang_75_77" class="clip overlay-layer" data-start="75.77" data-duration="2.92" data-track-index="20" data-ov="jangan_cuma_bilang_75.77" style="z-index:20;"><div class="ov-strike">CUMA BILANG</div></div>
+<div id="ov_cta_comment_86_68" class="clip overlay-layer" data-start="86.68" data-duration="2.02" data-track-index="20" data-ov="cta_comment_86.68" style="z-index:20;"><div class="ov-cta"><div class="ov-cta-icon">&#128172;</div><div class="ov-cta-arrow">&#8595;</div></div></div>
+<div id="ov_cta_question_88_85" class="clip overlay-layer" data-start="88.85" data-duration="3.44" data-track-index="20" data-ov="cta_question_88.85" style="z-index:20;"><div class="ov-question">Kebiasaan baik apa<br>yang sudah Ayah contohkan?</div></div>
+<div id="ov_closing_heart_92_52" class="clip overlay-layer" data-start="92.52" data-duration="4.71" data-track-index="20" data-ov="closing_heart_92.52" style="z-index:20;"><div class="ov-heart-small">&#10084;&#65039;</div></div>
 </div>
-<div class="clip subtitle-layer" data-start="0.11" data-duration="6.59" data-track-index="30" data-sub="1" style="z-index:30;"><div class="subtitle-text">Biar anak cowokmu gak tumbuh jadi <b>red flag</b> saat dewasa, mulailah membentuknya sejak kecil.</div></div>
-<div class="clip subtitle-layer" data-start="6.78" data-duration="2.99" data-track-index="30" data-sub="2" style="z-index:30;"><div class="subtitle-text">Banyak ayah khawatir anaknya gak jago bola.</div></div>
-<div class="clip subtitle-layer" data-start="10.02" data-duration="7.58" data-track-index="30" data-sub="3" style="z-index:30;"><div class="subtitle-text">Padahal kelak orang gak menilai berapa <b>gol</b> yang dicetak, tetapi bagaimana dia <b>memperlakukan orang lain</b>.</div></div>
-<div class="clip subtitle-layer" data-start="17.83" data-duration="2.05" data-track-index="30" data-sub="4" style="z-index:30;"><div class="subtitle-text">Kita ingin anak tumbuh <b>kuat</b>.</div></div>
-<div class="clip subtitle-layer" data-start="20.12" data-duration="5.68" data-track-index="30" data-sub="5" style="z-index:30;"><div class="subtitle-text">Ada <b>3 langkah</b> sederhana untuk membentuknya jadi laki-laki yang menghargai sesama.</div></div>
-<div class="clip subtitle-layer" data-start="25.89" data-duration="3.51" data-track-index="30" data-sub="6" style="z-index:30;"><div class="subtitle-text"><b>Pertama</b>, libatkan dia dalam pekerjaan rumah.</div></div>
-<div class="clip subtitle-layer" data-start="29.48" data-duration="8.62" data-track-index="30" data-sub="7" style="z-index:30;"><div class="subtitle-text">Ajak menyapu atau mencuci piring, jelaskan itu bukan tugas perempuan, melainkan <b>tanggung jawab semua</b> penghuni rumah.</div></div>
-<div class="clip subtitle-layer" data-start="38.18" data-duration="3.02" data-track-index="30" data-sub="8" style="z-index:30;"><div class="subtitle-text"><b>Kedua</b>, ajarkan keberanian meminta maaf.</div></div>
-<div class="clip subtitle-layer" data-start="41.38" data-duration="4.22" data-track-index="30" data-sub="9" style="z-index:30;"><div class="subtitle-text">Saat ayah salah, <b>minta maaflah</b> kepada anak atau istri.</div></div>
-<div class="clip subtitle-layer" data-start="45.77" data-duration="7.41" data-track-index="30" data-sub="10" style="z-index:30;"><div class="subtitle-text">Anak belajar laki-laki kuat bukan yang gengsi, tapi yang berani <b>bertanggung jawab</b>.</div></div>
-<div class="clip subtitle-layer" data-start="53.28" data-duration="3.22" data-track-index="30" data-sub="11" style="z-index:30;"><div class="subtitle-text"><b>Ketiga</b>, ajarkan dia menghormati kata tidak.</div></div>
-<div class="clip subtitle-layer" data-start="56.63" data-duration="4.97" data-track-index="30" data-sub="12" style="z-index:30;"><div class="subtitle-text">Saat temannya tidak mau bermain, ajari dia untuk <b>berhenti</b>.</div></div>
-<div class="clip subtitle-layer" data-start="61.6" data-duration="2.9" data-track-index="30" data-sub="13" style="z-index:30;"><div class="subtitle-text">Dia belajar <b>menghormati batasan</b> orang lain.</div></div>
-<div class="clip subtitle-layer" data-start="64.71" data-duration="3.19" data-track-index="30" data-sub="14" style="z-index:30;"><div class="subtitle-text">Ingat, cowok <b>green flag</b> tidak terbentuk begitu saja.</div></div>
-<div class="clip subtitle-layer" data-start="68.05" data-duration="2.84" data-track-index="30" data-sub="15" style="z-index:30;"><div class="subtitle-text">Anak belajar dari yang dilihat <b>setiap hari</b>.</div></div>
-<div class="clip subtitle-layer" data-start="71.12" data-duration="4.58" data-track-index="30" data-sub="16" style="z-index:30;"><div class="subtitle-text">Dia bisa meniru caramu memperlakukan <b>ibunya</b> dan orang di sekitarmu.</div></div>
-<div class="clip subtitle-layer" data-start="75.77" data-duration="2.92" data-track-index="30" data-sub="17" style="z-index:30;"><div class="subtitle-text">Jangan cuma <b>menyuruhnya</b> menjadi laki-laki baik.</div></div>
-<div class="clip subtitle-layer" data-start="79.02" data-duration="1.88" data-track-index="30" data-sub="18" style="z-index:30;"><div class="subtitle-text"><b>Tunjukkan</b> lewat sikapmu.</div></div>
-<div class="clip subtitle-layer" data-start="81.11" data-duration="5.44" data-track-index="30" data-sub="19" style="z-index:30;"><div class="subtitle-text">Teladan ayah hari ini bisa menjadi cara anak memperlakukan orang lain <b>saat dewasa</b>.</div></div>
-<div class="clip subtitle-layer" data-start="86.68" data-duration="2.02" data-track-index="30" data-sub="20" style="z-index:30;"><div class="subtitle-text">Coba <b>ceritakan</b> di komentar.</div></div>
-<div class="clip subtitle-layer" data-start="88.85" data-duration="3.44" data-track-index="30" data-sub="21" style="z-index:30;"><div class="subtitle-text">Kebiasaan baik apa yang sudah ayah contohkan di rumah?</div></div>
-<div class="clip subtitle-layer" data-start="92.52" data-duration="4.71" data-track-index="30" data-sub="22" style="z-index:30;"><div class="subtitle-text">Para istri ikut apresiasi suami yang terus memberi <b>teladan baik</b>.</div></div>
+<div id="sub_1" class="clip subtitle-layer" data-start="0.11" data-duration="6.59" data-track-index="30" data-sub="1" style="z-index:30;"><div class="subtitle-text">Biar anak cowokmu gak tumbuh jadi <b>red flag</b> saat dewasa, mulailah membentuknya sejak kecil.</div></div>
+<div id="sub_2" class="clip subtitle-layer" data-start="6.78" data-duration="2.99" data-track-index="30" data-sub="2" style="z-index:30;"><div class="subtitle-text">Banyak ayah khawatir anaknya gak jago bola.</div></div>
+<div id="sub_3" class="clip subtitle-layer" data-start="10.02" data-duration="7.58" data-track-index="30" data-sub="3" style="z-index:30;"><div class="subtitle-text">Padahal kelak orang gak menilai berapa <b>gol</b> yang dicetak, tetapi bagaimana dia <b>memperlakukan orang lain</b>.</div></div>
+<div id="sub_4" class="clip subtitle-layer" data-start="17.83" data-duration="2.05" data-track-index="30" data-sub="4" style="z-index:30;"><div class="subtitle-text">Kita ingin anak tumbuh <b>kuat</b>.</div></div>
+<div id="sub_5" class="clip subtitle-layer" data-start="20.12" data-duration="5.68" data-track-index="30" data-sub="5" style="z-index:30;"><div class="subtitle-text">Ada <b>3 langkah</b> sederhana untuk membentuknya jadi laki-laki yang menghargai sesama.</div></div>
+<div id="sub_6" class="clip subtitle-layer" data-start="25.89" data-duration="3.51" data-track-index="30" data-sub="6" style="z-index:30;"><div class="subtitle-text"><b>Pertama</b>, libatkan dia dalam pekerjaan rumah.</div></div>
+<div id="sub_7" class="clip subtitle-layer" data-start="29.48" data-duration="8.62" data-track-index="30" data-sub="7" style="z-index:30;"><div class="subtitle-text">Ajak menyapu atau mencuci piring, jelaskan itu bukan tugas perempuan, melainkan <b>tanggung jawab semua</b> penghuni rumah.</div></div>
+<div id="sub_8" class="clip subtitle-layer" data-start="38.18" data-duration="3.02" data-track-index="30" data-sub="8" style="z-index:30;"><div class="subtitle-text"><b>Kedua</b>, ajarkan keberanian meminta maaf.</div></div>
+<div id="sub_9" class="clip subtitle-layer" data-start="41.38" data-duration="4.22" data-track-index="30" data-sub="9" style="z-index:30;"><div class="subtitle-text">Saat ayah salah, <b>minta maaflah</b> kepada anak atau istri.</div></div>
+<div id="sub_10" class="clip subtitle-layer" data-start="45.77" data-duration="7.41" data-track-index="30" data-sub="10" style="z-index:30;"><div class="subtitle-text">Anak belajar laki-laki kuat bukan yang gengsi, tapi yang berani <b>bertanggung jawab</b>.</div></div>
+<div id="sub_11" class="clip subtitle-layer" data-start="53.28" data-duration="3.22" data-track-index="30" data-sub="11" style="z-index:30;"><div class="subtitle-text"><b>Ketiga</b>, ajarkan dia menghormati kata tidak.</div></div>
+<div id="sub_12" class="clip subtitle-layer" data-start="56.63" data-duration="4.97" data-track-index="30" data-sub="12" style="z-index:30;"><div class="subtitle-text">Saat temannya tidak mau bermain, ajari dia untuk <b>berhenti</b>.</div></div>
+<div id="sub_13" class="clip subtitle-layer" data-start="61.6" data-duration="2.9" data-track-index="30" data-sub="13" style="z-index:30;"><div class="subtitle-text">Dia belajar <b>menghormati batasan</b> orang lain.</div></div>
+<div id="sub_14" class="clip subtitle-layer" data-start="64.71" data-duration="3.19" data-track-index="30" data-sub="14" style="z-index:30;"><div class="subtitle-text">Ingat, cowok <b>green flag</b> tidak terbentuk begitu saja.</div></div>
+<div id="sub_15" class="clip subtitle-layer" data-start="68.05" data-duration="2.84" data-track-index="30" data-sub="15" style="z-index:30;"><div class="subtitle-text">Anak belajar dari yang dilihat <b>setiap hari</b>.</div></div>
+<div id="sub_16" class="clip subtitle-layer" data-start="71.12" data-duration="4.58" data-track-index="30" data-sub="16" style="z-index:30;"><div class="subtitle-text">Dia bisa meniru caramu memperlakukan <b>ibunya</b> dan orang di sekitarmu.</div></div>
+<div id="sub_17" class="clip subtitle-layer" data-start="75.77" data-duration="2.92" data-track-index="30" data-sub="17" style="z-index:30;"><div class="subtitle-text">Jangan cuma <b>menyuruhnya</b> menjadi laki-laki baik.</div></div>
+<div id="sub_18" class="clip subtitle-layer" data-start="79.02" data-duration="1.88" data-track-index="30" data-sub="18" style="z-index:30;"><div class="subtitle-text"><b>Tunjukkan</b> lewat sikapmu.</div></div>
+<div id="sub_19" class="clip subtitle-layer" data-start="81.11" data-duration="5.44" data-track-index="30" data-sub="19" style="z-index:30;"><div class="subtitle-text">Teladan ayah hari ini bisa menjadi cara anak memperlakukan orang lain <b>saat dewasa</b>.</div></div>
+<div id="sub_20" class="clip subtitle-layer" data-start="86.68" data-duration="2.02" data-track-index="30" data-sub="20" style="z-index:30;"><div class="subtitle-text">Coba <b>ceritakan</b> di komentar.</div></div>
+<div id="sub_21" class="clip subtitle-layer" data-start="88.85" data-duration="3.44" data-track-index="30" data-sub="21" style="z-index:30;"><div class="subtitle-text">Kebiasaan baik apa yang sudah ayah contohkan di rumah?</div></div>
+<div id="sub_22" class="clip subtitle-layer" data-start="92.52" data-duration="4.71" data-track-index="30" data-sub="22" style="z-index:30;"><div class="subtitle-text">Para istri ikut apresiasi suami yang terus memberi <b>teladan baik</b>.</div></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script>
@@ -952,8 +952,8 @@ tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"n
 tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 45.24);
 tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 45.54);
 tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 45.54);
-tl.fromTo("#ayah_torso", {rot:0}, {rot:-7, duration:0.4, ease:"power2.out"}, 41.48);
-tl.fromTo("#ayah_torso", {rot:-7}, {rot:0, duration:0.4, ease:"power2.inOut"}, 45.3);
+tl.fromTo("#ayah_torso", {rotation:0}, {rotation:-7, duration:0.4, ease:"power2.out"}, 41.48);
+tl.fromTo("#ayah_torso", {rotation:-7}, {rotation:0, duration:0.4, ease:"power2.inOut"}, 45.3);
 tl.fromTo("#istri_layer", {opacity:0, x:320, y:60, scale:0.8}, {opacity:1, x:360, y:70, scale:0.78, duration:0.3, ease:"back.out(1.4)"}, 41.38);
 tl.fromTo("#anak_layer", {opacity:0, x:90, y:180, scale:0.78}, {opacity:1, x:140, y:150, scale:0.85, duration:0.3, ease:"back.out(1.4)"}, 41.38);
 tl.fromTo("#anak_mouth_smile", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 41.38);
@@ -1115,8 +1115,8 @@ tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"n
 tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 80.68);
 tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 80.84);
 tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 80.84);
-tl.fromTo("#ayah_arm_right", {rot:0}, {rot:-42, duration:0.45, ease:"power2.out"}, 79.17);
-tl.fromTo("#ayah_arm_right", {rot:-42}, {rot:0, duration:0.4, ease:"power2.inOut"}, 80.6);
+tl.fromTo("#ayah_arm_right", {rotation:0}, {rotation:-42, duration:0.45, ease:"power2.out"}, 79.17);
+tl.fromTo("#ayah_arm_right", {rotation:-42}, {rotation:0, duration:0.4, ease:"power2.inOut"}, 80.6);
 tl.fromTo("#ayah_layer", {opacity:1, x:0, y:30, scale:1.18}, {opacity:1, x:-150, y:50, scale:0.98, duration:0.6, ease:"power2.inOut"}, 81.11);
 tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 81.11);
 tl.fromTo("#ayah_mouth_smile", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 81.11);
@@ -1148,8 +1148,8 @@ tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"n
 tl.fromTo("#ayah_mouth_talking", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 88.34);
 tl.fromTo("#ayah_mouth_neutral", {opacity:0}, {opacity:1, duration:0.08, ease:"none"}, 88.64);
 tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 88.64);
-tl.fromTo("#ayah_arm_right", {rot:0}, {rot:22, duration:0.45, ease:"power2.out"}, 86.83);
-tl.fromTo("#ayah_arm_right", {rot:22}, {rot:0, duration:0.35, ease:"power2.inOut"}, 88.5);
+tl.fromTo("#ayah_arm_right", {rotation:0}, {rotation:22, duration:0.45, ease:"power2.out"}, 86.83);
+tl.fromTo("#ayah_arm_right", {rotation:22}, {rotation:0, duration:0.35, ease:"power2.inOut"}, 88.5);
 tl.fromTo("#anak_layer", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.in"}, 86.68);
 tl.fromTo("#ayah_layer", {opacity:1, x:-80, y:60, scale:1.05}, {opacity:1, x:-240, y:90, scale:0.85, duration:0.6, ease:"power2.inOut"}, 88.85);
 tl.fromTo("#ayah_mouth_neutral", {opacity:1}, {opacity:0, duration:0.08, ease:"none"}, 88.85);
@@ -1234,77 +1234,77 @@ tl.fromTo("#ayah_mouth_talking", {opacity:1}, {opacity:0, duration:0.08, ease:"n
 tl.fromTo("#istri_layer", {opacity:0, x:140, y:70, scale:0.95}, {opacity:1, x:150, y:50, scale:1, duration:0.3, ease:"back.out(1.4)"}, 92.52);
 tl.fromTo("#istri_eyebrows_neutral", {opacity:1}, {opacity:0, duration:0.2, ease:"none"}, 92.52);
 tl.fromTo("#istri_eyebrows_up", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 92.52);
-tl.fromTo("[data-bgwin="ruang_keluarga_0"]", {opacity:0}, {opacity:1, duration:0.02, ease:"none"}, 0);
-tl.fromTo("[data-bgwin="minimalist_editorial_10.02"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 10.02);
-tl.fromTo("[data-bgwin="ruang_keluarga_17.83"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 17.83);
-tl.fromTo("[data-bgwin="dapur_25.89"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 25.89);
-tl.fromTo("[data-bgwin="ruang_keluarga_38.18"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 38.18);
-tl.fromTo("[data-bgwin="halaman_53.28"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 53.28);
-tl.fromTo("[data-bgwin="ruang_keluarga_64.71"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 64.71);
-tl.fromTo("[data-bgwin="minimalist_cta_86.68"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 86.68);
-tl.fromTo("[data-bgwin="ruang_keluarga_92.52"]", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 92.52);
-tl.fromTo("[data-ov="goal_vs_heart_10.02"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 10.07);
-tl.fromTo("[data-ov="goal_vs_heart_10.02"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 17.35);
-tl.fromTo("[data-ov="angka_3_intro_20.12"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 20.17);
-tl.fromTo("[data-ov="angka_3_intro_20.12"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 25.55);
-tl.fromTo("[data-ov="angka_1_25.89"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 25.94);
-tl.fromTo("[data-ov="angka_1_25.89"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 29.15);
-tl.fromTo("[data-ov="angka_2_38.18"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 38.23);
-tl.fromTo("[data-ov="angka_2_38.18"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 40.95);
-tl.fromTo("[data-ov="angka_3_53.28"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 53.33);
-tl.fromTo("[data-ov="angka_3_53.28"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 56.25);
-tl.fromTo("[data-ov="jangan_cuma_bilang_75.77"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 75.82);
-tl.fromTo("[data-ov="jangan_cuma_bilang_75.77"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 78.44);
-tl.fromTo("[data-ov="cta_comment_86.68"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 86.73);
-tl.fromTo("[data-ov="cta_comment_86.68"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 88.45);
-tl.fromTo("[data-ov="cta_question_88.85"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 88.9);
-tl.fromTo("[data-ov="cta_question_88.85"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 92.04);
-tl.fromTo("[data-ov="closing_heart_92.52"]", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 92.57);
-tl.fromTo("[data-ov="closing_heart_92.52"]", {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 96.98);
-tl.fromTo("[data-sub="1"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 0.11);
-tl.fromTo("[data-sub="1"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 6.58);
-tl.fromTo("[data-sub="2"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 6.78);
-tl.fromTo("[data-sub="2"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 9.65);
-tl.fromTo("[data-sub="3"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 10.02);
-tl.fromTo("[data-sub="3"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 17.48);
-tl.fromTo("[data-sub="4"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 17.83);
-tl.fromTo("[data-sub="4"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 19.76);
-tl.fromTo("[data-sub="5"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 20.12);
-tl.fromTo("[data-sub="5"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 25.68);
-tl.fromTo("[data-sub="6"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 25.89);
-tl.fromTo("[data-sub="6"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 29.28);
-tl.fromTo("[data-sub="7"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 29.48);
-tl.fromTo("[data-sub="7"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 37.98);
-tl.fromTo("[data-sub="8"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 38.18);
-tl.fromTo("[data-sub="8"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 41.08);
-tl.fromTo("[data-sub="9"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 41.38);
-tl.fromTo("[data-sub="9"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 45.48);
-tl.fromTo("[data-sub="10"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 45.77);
-tl.fromTo("[data-sub="10"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 53.06);
-tl.fromTo("[data-sub="11"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 53.28);
-tl.fromTo("[data-sub="11"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 56.38);
-tl.fromTo("[data-sub="12"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 56.63);
-tl.fromTo("[data-sub="12"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 61.48);
-tl.fromTo("[data-sub="13"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 61.6);
-tl.fromTo("[data-sub="13"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 64.38);
-tl.fromTo("[data-sub="14"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 64.71);
-tl.fromTo("[data-sub="14"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 67.78);
-tl.fromTo("[data-sub="15"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 68.05);
-tl.fromTo("[data-sub="15"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 70.77);
-tl.fromTo("[data-sub="16"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 71.12);
-tl.fromTo("[data-sub="16"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 75.58);
-tl.fromTo("[data-sub="17"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 75.77);
-tl.fromTo("[data-sub="17"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 78.57);
-tl.fromTo("[data-sub="18"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 79.02);
-tl.fromTo("[data-sub="18"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 80.78);
-tl.fromTo("[data-sub="19"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 81.11);
-tl.fromTo("[data-sub="19"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 86.43);
-tl.fromTo("[data-sub="20"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 86.68);
-tl.fromTo("[data-sub="20"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 88.58);
-tl.fromTo("[data-sub="21"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 88.85);
-tl.fromTo("[data-sub="21"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 92.17);
-tl.fromTo("[data-sub="22"]", {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 92.52);
-tl.fromTo("[data-sub="22"]", {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 97.11);
+tl.fromTo('[data-bgwin=\"ruang_keluarga_0\"]', {opacity:0}, {opacity:1, duration:0.02, ease:"none"}, 0);
+tl.fromTo('[data-bgwin=\"minimalist_editorial_10.02\"]', {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 10.02);
+tl.fromTo('[data-bgwin=\"ruang_keluarga_17.83\"]', {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 17.83);
+tl.fromTo('[data-bgwin=\"dapur_25.89\"]', {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 25.89);
+tl.fromTo('[data-bgwin=\"ruang_keluarga_38.18\"]', {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 38.18);
+tl.fromTo('[data-bgwin=\"halaman_53.28\"]', {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 53.28);
+tl.fromTo('[data-bgwin=\"ruang_keluarga_64.71\"]', {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 64.71);
+tl.fromTo('[data-bgwin=\"minimalist_cta_86.68\"]', {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 86.68);
+tl.fromTo('[data-bgwin=\"ruang_keluarga_92.52\"]', {opacity:0}, {opacity:1, duration:0.35, ease:"sine.out"}, 92.52);
+tl.fromTo('[data-ov=\"goal_vs_heart_10.02\"]', {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 10.07);
+tl.fromTo('[data-ov=\"goal_vs_heart_10.02\"]', {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 17.35);
+tl.fromTo('[data-ov=\"angka_3_intro_20.12\"]', {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 20.17);
+tl.fromTo('[data-ov=\"angka_3_intro_20.12\"]', {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 25.55);
+tl.fromTo('[data-ov=\"angka_1_25.89\"]', {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 25.94);
+tl.fromTo('[data-ov=\"angka_1_25.89\"]', {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 29.15);
+tl.fromTo('[data-ov=\"angka_2_38.18\"]', {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 38.23);
+tl.fromTo('[data-ov=\"angka_2_38.18\"]', {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 40.95);
+tl.fromTo('[data-ov=\"angka_3_53.28\"]', {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 53.33);
+tl.fromTo('[data-ov=\"angka_3_53.28\"]', {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 56.25);
+tl.fromTo('[data-ov=\"jangan_cuma_bilang_75.77\"]', {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 75.82);
+tl.fromTo('[data-ov=\"jangan_cuma_bilang_75.77\"]', {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 78.44);
+tl.fromTo('[data-ov=\"cta_comment_86.68\"]', {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 86.73);
+tl.fromTo('[data-ov=\"cta_comment_86.68\"]', {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 88.45);
+tl.fromTo('[data-ov=\"cta_question_88.85\"]', {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 88.9);
+tl.fromTo('[data-ov=\"cta_question_88.85\"]', {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 92.04);
+tl.fromTo('[data-ov=\"closing_heart_92.52\"]', {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(1.6)"}, 92.57);
+tl.fromTo('[data-ov=\"closing_heart_92.52\"]', {opacity:1, scale:1}, {opacity:0, scale:0.92, duration:0.25, ease:"power2.in"}, 96.98);
+tl.fromTo('[data-sub=\"1\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 0.11);
+tl.fromTo('[data-sub=\"1\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 6.58);
+tl.fromTo('[data-sub=\"2\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 6.78);
+tl.fromTo('[data-sub=\"2\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 9.65);
+tl.fromTo('[data-sub=\"3\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 10.02);
+tl.fromTo('[data-sub=\"3\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 17.48);
+tl.fromTo('[data-sub=\"4\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 17.83);
+tl.fromTo('[data-sub=\"4\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 19.76);
+tl.fromTo('[data-sub=\"5\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 20.12);
+tl.fromTo('[data-sub=\"5\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 25.68);
+tl.fromTo('[data-sub=\"6\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 25.89);
+tl.fromTo('[data-sub=\"6\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 29.28);
+tl.fromTo('[data-sub=\"7\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 29.48);
+tl.fromTo('[data-sub=\"7\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 37.98);
+tl.fromTo('[data-sub=\"8\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 38.18);
+tl.fromTo('[data-sub=\"8\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 41.08);
+tl.fromTo('[data-sub=\"9\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 41.38);
+tl.fromTo('[data-sub=\"9\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 45.48);
+tl.fromTo('[data-sub=\"10\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 45.77);
+tl.fromTo('[data-sub=\"10\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 53.06);
+tl.fromTo('[data-sub=\"11\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 53.28);
+tl.fromTo('[data-sub=\"11\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 56.38);
+tl.fromTo('[data-sub=\"12\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 56.63);
+tl.fromTo('[data-sub=\"12\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 61.48);
+tl.fromTo('[data-sub=\"13\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 61.6);
+tl.fromTo('[data-sub=\"13\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 64.38);
+tl.fromTo('[data-sub=\"14\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 64.71);
+tl.fromTo('[data-sub=\"14\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 67.78);
+tl.fromTo('[data-sub=\"15\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 68.05);
+tl.fromTo('[data-sub=\"15\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 70.77);
+tl.fromTo('[data-sub=\"16\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 71.12);
+tl.fromTo('[data-sub=\"16\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 75.58);
+tl.fromTo('[data-sub=\"17\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 75.77);
+tl.fromTo('[data-sub=\"17\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 78.57);
+tl.fromTo('[data-sub=\"18\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 79.02);
+tl.fromTo('[data-sub=\"18\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 80.78);
+tl.fromTo('[data-sub=\"19\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 81.11);
+tl.fromTo('[data-sub=\"19\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 86.43);
+tl.fromTo('[data-sub=\"20\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 86.68);
+tl.fromTo('[data-sub=\"20\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 88.58);
+tl.fromTo('[data-sub=\"21\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 88.85);
+tl.fromTo('[data-sub=\"21\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 92.17);
+tl.fromTo('[data-sub=\"22\"]', {opacity:0}, {opacity:1, duration:0.2, ease:"sine.out"}, 92.52);
+tl.fromTo('[data-sub=\"22\"]', {opacity:1}, {opacity:0, duration:0.18, ease:"sine.in"}, 97.11);
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;
 </script>
